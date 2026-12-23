@@ -7,7 +7,7 @@ export function Petals({effects,paused=false}:{effects:Settings["effects"];pause
 }
 /** Real-size paper surfaces, separate hinge, liner, pocket and wax; no portrait assets. */
 export function InvitationEnvelope({w,opening=false}:{w:Settings;opening?:boolean}){
- return <div className={"physical-envelope "+(opening?"is-opening ":"")+"opening-"+w.effects.opening+(w.effects.hoverTilt?" tilt-enabled":"")} style={{"--open-time":w.effects.openingDuration+"s"} as CSSProperties} aria-hidden="true">
+ return <div className={"physical-envelope "+(opening?"is-opening ":"")+"opening-"+w.effects.opening+(w.effects.hoverTilt&&w.effects.motionProfile!=="minimal"?" tilt-enabled":"")} style={{"--open-time":w.effects.openingDuration+"s"} as CSSProperties} aria-hidden="true">
   <div className="envelope-camera">
    <div className="envelope-body">
     <div className="paper-back"/><div className="paper-liner"/>

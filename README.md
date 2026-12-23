@@ -1,8 +1,8 @@
-# TU — The Wedding Experience v1.6.0
+# TU — The Wedding Experience v1.7.0
 
 Quốc Tuấn & Kiều Uyên · Quiet Luxury × Cinematic Romance.
 Next.js App Router, TypeScript, Tailwind CSS, Three.js, GSAP, Motion, Lenis, Zod.
-Rose Couture Edition: a refined rose/plum palette, 16 coordinated themes, five distinct invitation opening styles, local-only live design controls, photorealistic rose-petal sprite, stationery ceremony cards and an icon-only music control. All guest and administration workflows are retained.
+Haute Couture Edition: 19 coordinated themes, five refined physical invitation covers and four alternative entry experiences, neutral configuration-first bootstrap, material-aware stage, adaptive motion and an improved local Quick Settings panel. All guest and administration workflows are retained.
 
 ## Run immediately (no account or DB required)
 
@@ -25,6 +25,13 @@ Open http://localhost:3000. No .env is necessary. Local is the default even for 
 
 `/?guest=Anh%20Minh` is a display-name preview, not access control. Use a generated token for invitation-specific RSVP.
 
+## v1.7 — Haute Couture
+- No default-theme flash: the initial page is a neutral, non-themed TU bootstrap. Runtime /api/settings confirms demo/live mode, local settings are schema-validated only in demo, and the selected background/paper is decoded with a bounded 450ms wait. Then the configured cover is mounted once. Production failure shows retry rather than a wrong/default invitation.
+- 9 options: Rose Gatefold, Silk Ribbon, Vellum Reveal, Couture Folio, Wax Envelope 3D; full-screen Grand Theatre, Monogram Lumière, opt-in Portrait Première (uses configured hero image), and Direct Editorial (skips the intro and never autoplays music).
+- Choose Satin Couture, Linen Atelier or Studio Gradient, plus motion profile Refined / Balanced / Minimal. Auto envelope prefers CSS on touch/constrained devices; explicitly choose Three.js if wanted. Reduced motion always wins.
+- Body mounts only after opening animation, while cover holds until hero decode or a bounded fallback. Slideshow uses two slots and tracks the actual decoded image per slot.
+- See [Haute Couture architecture](docs/HAUTE-COUTURE.md). Existing settings and theme names preserved; new settings fields get defaults automatically.
+
 ## Quick Settings — local development
 
 Click the settings gear on the closed cover (top right) or opened website (bottom left). This makes changes immediately visible without switching pages. Select any cover, palette, layout, typography, ceremony layout, background music or motion effects. Save persists the settings on the current browser and shares them with /studio. Close without saving to continue previewing, reload to return to the saved version, or use Undo. Replay returns to the opening screen without reloading. On mobile the sheet can be closed to view the full design.
@@ -35,14 +42,14 @@ See [Rose Couture usage and architecture](docs/ROSE-COUTURE.md).
 
 ## Design studio
 
-1. Open /studio → Thiết kế. Choose from 16 palettes, including Rosewood Couture, Peony Silk, Dusty Rose Époque, Burgundy Velvet, Lavender Pearl and Mocha Satin. Theme applies to the whole website. Select Auto layout (theme default), Editorial, Classic or Modern. Customize primary/background, accent, heading/body font, type scale, body size, spacing and portrait shape.
-2. Choose one of five opening styles in **Kiểu màn hình mở** and choose Stationery Suite or Classic Cards for the ceremony. Adjust seal, monogram, accent, typography, paper; preview the envelope with **Thử mở thiệp**, and the themed event cards below.
+1. Open /studio → Thiết kế. Choose from 19 palettes, including Rosewood Couture, Peony Silk, Dusty Rose Époque, Burgundy Velvet, Lavender Pearl and Mocha Satin. Theme applies to the whole website. Select Auto layout (theme default), Editorial, Classic or Modern. Customize primary/background, accent, heading/body font, type scale, body size, spacing and portrait shape.
+2. Choose one of nine opening styles in **Kiểu màn hình mở** and choose Stationery Suite or Classic Cards for the ceremony. Adjust seal, monogram, accent, typography, paper; preview the envelope with **Thử mở thiệp**, and the themed event cards below.
 3. Choose Atelier 3D, Classic or Instant; opening duration, Auto/WebGL/CSS engine, adaptive/low/high quality, dolly/orbit/overhead, warm/neutral/dramatic light, physical shadows, 30/60 FPS target, tilt, cinematic / static / video, shot duration and crossfade, motion direction and intensity, grading, vignette, letterbox, hero entrance, scroll, petals and music. Reduced motion overrides animations.
 4. Save up to 20 named design presets. Export or import validated JSON design files (theme, layout, type and effects; not guest data or media). Apply a saved preset, then **Xuất bản** to persist theme and effect settings. Restore loads the most recently published settings, not a history of all releases.
 5. Content → Góc quay Cinematic: choose up to eight extra shots. If empty, hero uses gallery order. The supplied shots are simulated pan/zoom framings of still images, not filmed camera angles. Film mode uses a separate video (without concurrent animated slideshow). 
-6. Clicking the actual seal or main button opens the invitation. Dragging upward on the interactive seal scrubs the actual layered CSS scene, then completes after threshold release; short drag resets. Both pointer types and keyboard button work. Configure gesture mode, 0.7–15 seconds opening duration, 0.1–1.5 seconds handoff. Opening Foley has been removed, including for migrated settings. The four new covers are CSS 3D; only Wax Envelope uses WebGL. Before opening, no couple image or video is rendered; the photographic textures are the original AI-generated linen backdrop and rose petal sprite. The closed cover stays lightweight CSS 3D. For Wax Envelope, Atelier defaults to real Three.js WebGL meshes with thickness, materials, engraved wax texture, shadow and camera motion. Classic/CSS, unsupported/failed WebGL, Instant and reduced motion have safe fallback paths. The 3D scene is procedural, not a ray-traced physical simulation.
+6. Clicking the actual seal or main button opens the invitation. Dragging upward on the interactive seal scrubs the actual layered CSS scene, then completes after threshold release; short drag resets. Both pointer types and keyboard button work. Configure gesture mode, 0.7–15 seconds opening duration, 0.1–1.5 seconds handoff. Opening Foley has been removed, including for migrated settings. The four physical CSS covers remain composited; only Wax Envelope supports WebGL. Grand Theatre, Monogram Lumière, Portrait Première and Direct Editorial provide non-stationery entry. Before opening in a stationery/monogram/theatre mode, no couple image or video is rendered (Portrait Première opts into the hero photo); the photographic textures are the original AI-generated linen backdrop and rose petal sprite. The closed stationery cover stays lightweight CSS 3D. For Wax Envelope, Atelier defaults to real Three.js WebGL meshes with thickness, materials, engraved wax texture, shadow and camera motion. Classic/CSS, unsupported/failed WebGL, Instant and reduced motion have safe fallback paths. The 3D scene is procedural, not a ray-traced physical simulation.
 7. No loading popup. The closed cover remains until GPU renders; the opened scene holds until body mounts; theme-coordinated opacity fade replaces the scene. Original 6 demo tracks (including a new 45-second Vietnamese-style instrumental ballad) can be selected and previewed in Content; upload licensed real songs via Media. Demo QR encodes only a non-payment text and only displays when demo=true + demoQR=true, never as actual bank details.
-8. Default uses native scrolling and decode-gated two-slot crossfade/pan/zoom, no per-scroll hero transforms. Hero movement and video pause offscreen or on request. Three.js and WeddingBody are imported after opening, GPU resources disposed after scene ends. No guaranteed FPS on every device. See docs/WEBGL-ARCHITECTURE.md and docs/SIGNATURE-DESIGN-SYSTEM.md.
+8. Default uses native scrolling and decode-gated two-slot crossfade/pan/zoom, no per-scroll hero transforms. Hero movement and video pause offscreen or on request. Three.js is imported on explicit opening; WeddingBody may warm on desktop hover but mounts only at handoff, GPU resources disposed after scene ends. No guaranteed FPS on every device. See docs/WEBGL-ARCHITECTURE.md and docs/SIGNATURE-DESIGN-SYSTEM.md.
 
 ## Storage
 
@@ -51,7 +58,7 @@ Local mode is intentionally public and has no authentication; do not enter priva
 
 ## Production on Vercel + Supabase
 
-1. Create Supabase project. Run `supabase/schema.sql`, `migration-v1.1.sql`, `migration-v1.2.sql`, `migration-v1.3.sql` in order on a fresh DB. Existing v1.2 DB only needs v1.3; existing v1.3 needs no SQL migration for v1.4–v1.6 (settings JSON defaults). Migration creates private `tu-wedding-media` bucket if storage schema exists, and extends media metadata. Verify bucket privacy and project upload limits (plan/global limit may be below 100 MB).
+1. Create Supabase project. Run `supabase/schema.sql`, `migration-v1.1.sql`, `migration-v1.2.sql`, `migration-v1.3.sql` in order on a fresh DB. Existing v1.2 DB only needs v1.3; existing v1.3 needs no SQL migration for v1.4–v1.7 (settings JSON defaults). Migration creates private `tu-wedding-media` bucket if storage schema exists, and extends media metadata. Verify bucket privacy and project upload limits (plan/global limit may be below 100 MB).
 2. Copy .env.example to .env.local for local staging or set the variables in Vercel Environment Variables:
 
 ```dotenv
@@ -88,7 +95,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Optional CHROMIUM_PATH for installed Chrome-compatible executable. DB tests use real PostgreSQL WASM (PGlite) with migration replay; they cannot verify hosted Storage REST. Playwright desktop/mobile emulation includes legacy features and v1.6 quick settings, covers, interactive drag, whole-page theme, QR demo and WebGL render/fallback, motion, presets, storage. See docs/TEST-REPORT.md. Historical technical reference in docs/README-v1.2-archive.md is **not** current setup instructions.
+Optional CHROMIUM_PATH for installed Chrome-compatible executable. DB tests use real PostgreSQL WASM (PGlite) with migration replay; they cannot verify hosted Storage REST. Playwright desktop/mobile emulation includes legacy features and v1.7 quick settings, covers, interactive drag, whole-page theme, QR demo and WebGL render/fallback, motion, presets, storage. See docs/TEST-REPORT.md. Historical technical reference in docs/README-v1.2-archive.md is **not** current setup instructions.
 
 ## Source map
 

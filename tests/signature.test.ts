@@ -2,9 +2,9 @@ import {describe,it,expect} from "vitest";
 import {settingsSchema,defaultSettings,upgradeSettings,designSchema} from "../src/lib/studio";
 import {themes,palettes,designClasses,designStyle,demoTracks} from "../src/lib/design-tokens";
 import {existsSync} from "node:fs";
-describe("v1.6 couture design",()=>{
+describe("v1.7 haute couture design",()=>{
  it("extracts a full palette and maps every theme to a valid layout",()=>{
-  expect(themes).toHaveLength(16);
+  expect(themes).toHaveLength(19);
   for(const theme of themes){const w={...defaultSettings,theme};const style=designStyle(w) as Record<string,string>;expect(style["--paper"]).toBe(palettes[theme].paper);expect(style["--olive"]).toBe(palettes[theme].primary);expect(designClasses(w)).toContain("layout-"+palettes[theme].layout);}
  });
  it("preserves explicit overrides",()=>{const w=structuredClone(defaultSettings);w.invitation.layout="modern";w.invitation.customPalette=true;w.invitation.primaryColor="#90636d";w.invitation.pageColor="#fff0f3";expect(designClasses(w)).toContain("layout-modern");expect(designStyle(w)).toMatchObject({"--paper":"#fff0f3","--olive":"#90636d"});});

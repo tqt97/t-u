@@ -3,13 +3,14 @@ import {Petals} from "./InvitationScene";
 import OpeningPlayer from "./OpeningPlayer";
 import {CoutureCover} from "./CoutureCover";
 import type {QuickSettingsProps} from "./QuickSettings";
-import {designClasses,designStyle} from "@/lib/design-tokens";
+import {browserProfile,envelopeEngine} from "@/lib/motion-policy";
+import {designClasses,designStyle,paperCovers} from "@/lib/design-tokens";
 import {useMediaSource} from "./useMediaSource";
 import {useCallback,useEffect,useRef,useState,type ComponentType} from "react";
 import {ArrowUpRight,Hand,Pause,Play,Settings2,Music2,VolumeX} from "lucide-react";
 import {useReportWebVitals} from "next/web-vitals";
 import type {Settings} from "@/lib/studio";
-import {loadGuestSettings,resolveGuestToken,trackGuest} from "@/lib/guest-settings";
+import {loadGuestSettings,resolveGuestToken,trackGuest,warmArrivalMaterial} from "@/lib/guest-settings";
 import type {GuestInvitation,WeddingBodyProps} from "./WeddingBody";
 
 const isClosed=(w:Settings)=>w.thankYou.enabled||(w.thankYou.autoAfterWedding&&Date.now()>=Date.parse(w.events[1].end));
@@ -30,6 +31,8 @@ export default function WeddingExperience({initialSettings}:{initialSettings:Set
  const [webgl,setWebgl]=useState(false);
  const [Body,setBody]=useState<ComponentType<WeddingBodyProps>|null>(null);
  const [bodyError,setBodyError]=useState(false);
+ const [heroReady,setHeroReady]=useState(false);
+ const markHeroReady=useCallback(()=>setHeroReady(true),[]);
  const [guest,setGuest]=useState("Bạn & gia đình");
  const [playing,setPlaying]=useState(false);
  const [audioError,setAudioError]=useState(false);
@@ -43,6 +46,8 @@ export default function WeddingExperience({initialSettings}:{initialSettings:Set
  const configLoaded=useRef(false);
  const interaction=useRef(false);
  const gestureProgress=useRef(0);
+ const bodyPromise=useRef<Promise<typeof import("./WeddingBody")>|null>(null);
+ const warmBody=useCallback(()=>{if(!bodyPromise.current)bodyPromise.current=import("./WeddingBody").catch(e=>{bodyPromise.current=null;throw e});return bodyPromise.current},[]);
  useEffect(()=>{currentSettings.current=w},[w]);
  useEffect(()=>()=>{if(openingTimer.current)clearTimeout(openingTimer.current)},[]);
  useEffect(()=>{const mq=matchMedia("(prefers-reduced-motion: reduce)");const update=()=>setReduced(mq.matches);const t=setTimeout(update,0);mq.addEventListener("change",update);return()=>{clearTimeout(t);mq.removeEventListener("change",update)}},[]);
@@ -65,11 +70,16 @@ export default function WeddingExperience({initialSettings}:{initialSettings:Set
    catch{if(active)setInvite({token,maxGuests:6,invalid:true,loading:false})}
   };
   void resolve();
-  void loadGuestSettings().then(({settings,mode})=>{if(active){setLocalMode(mode==="demo");currentSettings.current=settings;configLoaded.current=true;setW(settings);setAfter(isClosed(settings));if(settings.analytics)viewTimer=setTimeout(()=>void trackGuest(settings,"view"),250)}})
+  void loadGuestSettings().then(async ({settings,mode})=>{await warmArrivalMaterial(settings);if(active){setLocalMode(mode==="demo");currentSettings.current=settings;configLoaded.current=true;setW(settings);setAfter(isClosed(settings));setSettingsReady(true);
+   if(settings.effects.coverStyle==="direct"){
+    interaction.current=true;setOpening(true);setOpened(true);
+    void warmBody().then(m=>{if(active)setBody(()=>m.default)}).catch(()=>{if(active)setBodyError(true)});
+   }
+   if(settings.analytics)viewTimer=setTimeout(()=>void trackGuest(settings,"view"),250)}})
    .catch(()=>{if(active)setSettingsError(true)}).finally(()=>{if(active)setSettingsReady(true)});
   const sw=setTimeout(()=>{if("serviceWorker" in navigator)void navigator.serviceWorker.register("/sw.js").catch(()=>{})},1200);
   return()=>{active=false;clearTimeout(sw);if(viewTimer)clearTimeout(viewTimer)};
- },[]);
+ },[warmBody]);
  const finish=useCallback(()=>{if(openingTimer.current)clearTimeout(openingTimer.current);setOpened(true);window.scrollTo(0,0)},[]);
  const startCss=useCallback(()=>{setWebgl(false);setCssOpening(true);if(openingTimer.current)clearTimeout(openingTimer.current);openingTimer.current=setTimeout(finish,w.effects.openingDuration*1000*(1-gestureProgress.current))},[finish,w.effects.openingDuration]);
  function openInvitation(progress=0){
@@ -77,9 +87,9 @@ export default function WeddingExperience({initialSettings}:{initialSettings:Set
   interaction.current=true;gestureProgress.current=progress;setQuickOpen(false);setOpening(true);if(w.analytics)void trackGuest(w,"open");
   let muted=false;try{muted=localStorage.getItem("qu-music")==="off"}catch{}
   if(!muted&&w.effects.musicAutoplay&&audio.current?.paused)void toggleMusic();
-  void import("./WeddingBody").then(m=>setBody(()=>m.default)).catch(()=>{setBodyError(true);setWebgl(false);setCssOpening(false);if(openingTimer.current)clearTimeout(openingTimer.current)});
-  if(reduced||matchMedia("(prefers-reduced-motion: reduce)").matches||w.effects.opening==="instant"){finish();return}
-  if(w.effects.coverStyle!=="envelope"||progress>0||w.effects.openingEngine==="css"||w.effects.opening==="classic"){startCss();return}
+  void warmBody().then(m=>setBody(()=>m.default)).catch(()=>{setBodyError(true);setWebgl(false);setCssOpening(false);setOpening(false);interaction.current=false;if(openingTimer.current)clearTimeout(openingTimer.current)});
+  if(reduced||matchMedia("(prefers-reduced-motion: reduce)").matches||w.effects.opening==="instant"||w.effects.coverStyle==="direct"){finish();return}
+  if(w.effects.coverStyle!=="envelope"||progress>0||envelopeEngine(w.effects,browserProfile())==="css"){startCss();return}
   setWebgl(true);
   // Guaranteed escape even if context creation or imports stall.
   openingTimer.current=setTimeout(finish,w.effects.openingDuration*1000+7500);
@@ -87,25 +97,32 @@ export default function WeddingExperience({initialSettings}:{initialSettings:Set
  const closeQuick=useCallback(()=>setQuickOpen(false),[]);
  const changeQuick=useCallback((next:Settings)=>{if(!localMode)return;setW(next);setAfter(isClosed(next))},[localMode]);
  function showQuick(){if(!localMode||opening&&!coverGone)return;setQuickOpen(true);if(!Quick)void import("./QuickSettings").then(m=>setQuick(()=>m.default)).catch(()=>setQuickOpen(false))}
- function replay(){if(!localMode)return;if(openingTimer.current)clearTimeout(openingTimer.current);interaction.current=false;gestureProgress.current=0;setOpened(false);setCoverGone(false);setOpening(false);setCssOpening(false);setWebgl(false);setBodyError(false);setQuickOpen(false);window.scrollTo(0,0)}
- const ready=Boolean(opened&&Body);
+ function replay(){if(!localMode)return;if(openingTimer.current)clearTimeout(openingTimer.current);interaction.current=false;gestureProgress.current=0;setOpened(false);setCoverGone(false);setOpening(false);setCssOpening(false);setWebgl(false);setBodyError(false);setHeroReady(false);setQuickOpen(false);window.scrollTo(0,0)}
+ const mounted=Boolean(opened&&Body);
+ const ready=mounted&&heroReady;
+ useEffect(()=>{if(!mounted||heroReady)return;const t=setTimeout(()=>setHeroReady(true),1600);return()=>clearTimeout(t)},[mounted,heroReady]);
  useEffect(()=>{if(!ready)return;const t=setTimeout(()=>{setCoverGone(true);setWebgl(false);setCssOpening(false)},w.effects.handoffDuration*1000);return()=>clearTimeout(t)},[ready,w.effects.handoffDuration]);
- return <div className={designClasses(w)} style={designStyle(w)}>
+ if(!settingsReady||settingsError)return <main className="wedding-bootstrap" data-boot="pending" aria-busy={!settingsError}><span className="bootstrap-mark">TU</span>{settingsError?<><p role="alert">Không tải được cấu hình thiệp cưới.</p><button className="bootstrap-retry" onClick={()=>location.reload()}>Thử tải lại</button></>:<span role="status">Đang chuẩn bị thiệp cưới</span>}</main>;
+ const direct=w.effects.coverStyle==="direct"&&opening;
+ const paper=paperCovers.some(s=>s===w.effects.coverStyle);
+ return <div className={designClasses(w)} style={designStyle(w)} data-settings-ready="true">
   <audio ref={audio} src={musicSrc||undefined} preload="none" loop onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setAudioError(true)}/>
-  {!coverGone&&<div className={"intro-screen tu-intro"+(cssOpening?" intro-opening":"")+(ready?" cover-exit":"")+(opening?" opening-busy":"")} style={{"--open-time":w.effects.openingDuration+"s","--handoff":w.effects.handoffDuration+"s"} as React.CSSProperties} aria-hidden={ready||undefined}>
+  {!coverGone&&direct&&<div className={"wedding-bootstrap direct-bootstrap"+(ready?" cover-exit":"")} style={{"--handoff":w.effects.handoffDuration+"s"} as React.CSSProperties}><span className="bootstrap-mark">{w.monogram}</span>{bodyError?<><p role="alert">Chưa tải được nội dung.</p><button className="bootstrap-retry" onClick={()=>location.reload()}>Thử tải lại</button></>:<span role="status">Đang mở trang cưới</span>}</div>}
+  {!coverGone&&!direct&&<div className={"intro-screen tu-intro entry-"+w.effects.coverStyle+(cssOpening?" intro-opening":"")+(ready?" cover-exit":"")+(opening?" opening-busy":"")} style={{"--open-time":w.effects.openingDuration+"s","--handoff":w.effects.handoffDuration+"s"} as React.CSSProperties} aria-hidden={ready||undefined}>
     <div className="intro-paper tu-paper">
       {w.effects.introPetals&&!reduced&&<Petals effects={w.effects} paused={introPaused||opening}/>}
       <div className="intro-top"><span className="monogram" aria-label={w.monogram}><span>{w.monogram[0]}</span><span>{w.monogram.slice(1)}</span></span><span className="eyebrow">AN INVITATION TO LOVE</span></div>
-      <div className="intro-inner"><span className="eyebrow">{w.invitation.headline}</span><h1>{guest}</h1><p>{w.invitation.subtitle}</p>
+      <div className="intro-inner" onPointerEnter={()=>{if(matchMedia("(pointer:fine)").matches)void warmBody().catch(()=>{})}}><span className="eyebrow">{w.invitation.headline}</span><h1>{guest}</h1><p>{w.invitation.subtitle}</p>
         <CoutureCover w={w} opening={cssOpening} onOpen={openInvitation} disabled={opening||invite.loading||!settingsReady||settingsError}/>
-        <button className="button dark open-button" onClick={()=>openInvitation()} disabled={opening||invite.loading||!settingsReady||settingsError||bodyError}>{bodyError?"Chưa tải được nội dung":settingsError?"Chưa tải được thiệp":invite.loading||!settingsReady?"Đang kiểm tra thiệp...":w.invitation.button}<ArrowUpRight size={18}/></button>
-        {(settingsError||bodyError)&&<button className="button outline" onClick={()=>location.reload()}>Thử tải lại</button>}<span className="music-hint"><Hand size={13}/> {w.effects.coverStyle!=="envelope"?"Chạm để mở thiệp":w.effects.openingGesture==="tap"?"Chạm để mở thiệp":w.effects.openingGesture==="drag"?"Kéo dấu sáp lên để mở":"Chạm hoặc kéo dấu sáp lên"}</span>{invite.invalid&&!invite.loading&&<p className="invite-warning" role="status">Thiệp riêng không hợp lệ. Bạn vẫn có thể xem nội dung công khai.</p>}
+        <button className="button dark open-button" onClick={()=>openInvitation()} disabled={opening||invite.loading||!settingsReady||settingsError||bodyError}>{bodyError?"Chưa tải được nội dung":settingsError?"Chưa tải được thiệp":invite.loading||!settingsReady?"Đang kiểm tra thiệp...":paper?w.invitation.button:"Bắt đầu trải nghiệm"}<ArrowUpRight size={18}/></button>
+        {(settingsError||bodyError)&&<button className="button outline" onClick={()=>location.reload()}>Thử tải lại</button>}<span className="music-hint"><Hand size={13}/> {!paper?"Chạm để bắt đầu":w.effects.coverStyle!=="envelope"?"Chạm để mở thiệp":w.effects.openingGesture==="tap"?"Chạm để mở thiệp":w.effects.openingGesture==="drag"?"Kéo dấu sáp lên để mở":"Chạm hoặc kéo dấu sáp lên"}</span>{invite.invalid&&!invite.loading&&<p className="invite-warning" role="status">Thiệp riêng không hợp lệ. Bạn vẫn có thể xem nội dung công khai.</p>}
       </div>
       {w.effects.introPetals&&w.effects.petals!=="none"&&!reduced&&<button className="intro-pause" aria-label={introPaused?"Tiếp tục hoa rơi":"Dừng hoa rơi"} onClick={()=>setIntroPaused(p=>!p)}>{introPaused?<Play size={14}/>:<Pause size={14}/>}</button>}<div className="intro-footer"><span>WITH LOVE, ALWAYS.</span><span>{w.dateLabel}</span></div>
+      {cssOpening&&!ready&&<button className="css-skip" onClick={finish}>Bỏ qua hiệu ứng</button>}
       {webgl&&<OpeningPlayer w={w} onFinish={finish} onFallback={startCss}/>}
     </div>
   </div>}
-  {Body&&opening&&<div inert={!ready} aria-hidden={!ready||undefined}><Body revealed={ready} w={w} guest={guest} invite={invite} after={after} reduced={reduced} playing={playing} audioError={audioError} toggleMusic={toggleMusic}/></div>}
+  {Body&&opened&&<div inert={!ready} aria-hidden={!ready||undefined}><Body revealed={ready} onHeroReady={markHeroReady} w={w} guest={guest} invite={invite} after={after} reduced={reduced} playing={playing} audioError={audioError} toggleMusic={toggleMusic}/></div>}
   {(!opening||coverGone)&&<button className={"couture-music"+(playing?" is-playing":"")} onClick={toggleMusic} aria-label={playing?"Tắt nhạc nền":"Bật nhạc nền"} aria-pressed={playing} title={playing?"Tạm dừng nhạc":"Phát nhạc nền"}><span className="music-jewel"><Music2 size={22}/></span><span className="music-state">{audioError?<VolumeX size={13}/>:playing?<Pause size={13}/>:<Play size={13}/>}</span></button>}
   {localMode&&(!opening||coverGone)&&<button className={"quick-trigger"+(coverGone?" quick-trigger-opened":"")} aria-label="Tinh chỉnh giao diện" aria-expanded={quickOpen} title="Tinh chỉnh giao diện (Local)" onClick={quickOpen?closeQuick:showQuick}><Settings2 size={21}/></button>}
   {localMode&&quickOpen&&Quick&&<Quick w={w} onChange={changeQuick} onClose={closeQuick} onReplay={replay} playing={playing} onMusic={toggleMusic}/>}

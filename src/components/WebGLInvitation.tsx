@@ -42,8 +42,8 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
   const release=()=>{ended=true;cancelAnimationFrame(frame);if(deadline)clearTimeout(deadline);observer?.disconnect();if(renderer&&lossHandler)renderer.domElement.removeEventListener("webglcontextlost",lossHandler);resources.forEach(r=>r.dispose());renderer?.dispose();renderer?.forceContextLoss();renderer?.domElement.remove()};
   try{
    const low=w.effects.webglQuality==="low"||(w.effects.webglQuality==="adaptive"&&(matchMedia("(max-width: 760px)").matches||navigator.hardwareConcurrency<=4));
-   const shadow=w.effects.webglShadows;
-   renderer=new THREE.WebGLRenderer({alpha:true,antialias:w.effects.webglQuality!=="low",powerPreference:"high-performance",failIfMajorPerformanceCaveat:false});
+   const shadow=w.effects.webglShadows&&!low;
+   renderer=new THREE.WebGLRenderer({alpha:true,antialias:!low,powerPreference:"high-performance",failIfMajorPerformanceCaveat:false});
    const r=renderer;r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.96;r.shadowMap.enabled=shadow;r.shadowMap.type=THREE.PCFSoftShadowMap;
    const maxRatio=Math.min(devicePixelRatio,low?(w.effects.webglQuality==="low"?1:1.15):1.65);r.domElement.setAttribute("aria-hidden","true");r.domElement.className="invitation-webgl-canvas";
    lossHandler=e=>{e.preventDefault();complete(true)};r.domElement.addEventListener("webglcontextlost",lossHandler);target.appendChild(r.domElement);
@@ -89,8 +89,8 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    const baseDistance=()=>Math.max(7.35,6.6/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect));
    const coverWidth=target.closest(".tu-paper")?.querySelector<HTMLElement>(".physical-envelope")?.offsetWidth||0;
    const coverDistance=()=>coverWidth?W*target.clientWidth/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect*coverWidth):baseDistance();
-   const resize=()=>{const width=target.clientWidth,height=target.clientHeight;if(!width||!height)return;cam.aspect=width/height;cam.updateProjectionMatrix();const maxPixels=low?320_000:1_200_000;r.setPixelRatio(Math.min(maxRatio,Math.sqrt(maxPixels/(width*height))));r.setSize(width,height,false)};resize();observer=new ResizeObserver(resize);observer.observe(target);
-   const duration=w.effects.openingDuration*1000;let start=performance.now();let last=-Infinity;let slowFrames=0;let adapted=false;
+   const resize=()=>{const width=target.clientWidth,height=target.clientHeight;if(!width||!height)return;cam.aspect=width/height;cam.updateProjectionMatrix();const maxPixels=low?260_000:1_000_000;r.setPixelRatio(Math.min(maxRatio,Math.sqrt(maxPixels/(width*height))));r.setSize(width,height,false)};resize();observer=new ResizeObserver(resize);observer.observe(target);
+   const duration=w.effects.openingDuration*1000;let start=performance.now();let last=-Infinity;let slowFrames=0;let adapted=false;let previousBend=-1;
    const draw=(now:number)=>{
     if(ended)return;
     try{
@@ -105,8 +105,7 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
       flap.rotation.x=-Math.PI*.98*pose.hinge;
       card.position.y=2.35*pose.extract-.62*pose.lift;card.position.z=.079+.67*pose.lift;card.rotation.x=-.04*pose.lift;
       const bend=.12*Math.sin(Math.PI*pose.extract)*(1-pose.lift);
-      for(let i=0;i<cardPositions.count;i++){const y=cardBase[i*3+1];cardPositions.setZ(i,cardBase[i*3+2]+bend*(y/(H/2))**2)}
-      cardPositions.needsUpdate=true;cardGeo.computeVertexNormals();
+      if(Math.abs(previousBend-bend)>.002){for(let i=0;i<cardPositions.count;i++){const y=cardBase[i*3+1];cardPositions.setZ(i,cardBase[i*3+2]+bend*(y/(H/2))**2)}cardPositions.needsUpdate=true;cardGeo.computeVertexNormals();previousBend=bend;}
       const dolly=1-.1*smoothStep(.02,.33,t)+.12*pose.extract-.08*pose.lift;
       const aimY=.55*pose.extract+.55*pose.lift;
       cam.position.set(orbit?1.45*Math.sin(t*Math.PI):top?0:.48*(1-pose.lift),top?aimY:aimY-.30*(1-pose.lift),base*dolly);

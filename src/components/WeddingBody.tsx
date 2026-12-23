@@ -30,8 +30,8 @@ function Calendar({w}:{w:Settings}){
  return <div className="calendar"><h3>Tháng {month} / {year}</h3><div className="calendar-grid">{["T2","T3","T4","T5","T6","T7","CN"].map(d=><span className="weekday" key={d}>{d}</span>)}{Array.from({length:offset},(_,i)=><span key={"empty"+i}/>)}{Array.from({length},(_,i)=><span key={i} className={i+1===day?"wedding-day":""} aria-label={i+1===day?"Ngày cưới "+day:undefined}>{i+1}</span>)}</div></div>;
 }
 export type GuestInvitation={token?:string;maxGuests:number;invalid:boolean;loading:boolean};
-export interface WeddingBodyProps{revealed?:boolean;w:Settings;guest:string;invite:GuestInvitation;after:boolean;reduced:boolean;playing:boolean;audioError:boolean;toggleMusic:()=>void}
-export default function WeddingBody({revealed=true,w,guest,invite,after,reduced,audioError}:WeddingBodyProps){
+export interface WeddingBodyProps{revealed?:boolean;onHeroReady?:()=>void;w:Settings;guest:string;invite:GuestInvitation;after:boolean;reduced:boolean;playing:boolean;audioError:boolean;toggleMusic:()=>void}
+export default function WeddingBody({revealed=true,onHeroReady,w,guest,invite,after,reduced,audioError}:WeddingBodyProps){
  const [photo,setPhoto]=useState(0);
  const [heroVisible,setHeroVisible]=useState(true);
  const [motionPaused,setMotionPaused]=useState(false);
@@ -46,7 +46,7 @@ export default function WeddingBody({revealed=true,w,guest,invite,after,reduced,
   observer.observe(heroRef.current);return()=>observer.disconnect();
  },[]);
  useEffect(()=>{
-  if(reduced)return;
+  if(reduced||!revealed)return;
   let cancelled=false;let cleanup:()=>void=()=>{};
   // No scroll-triggered hero transform, no video + photo animation contention.
   if(w.effects.scrollReveal){
@@ -58,14 +58,14 @@ export default function WeddingBody({revealed=true,w,guest,invite,after,reduced,
   let destroyLenis:()=>void=()=>{};
   if(w.effects.smoothScroll&&matchMedia("(pointer:fine)").matches)void import("lenis").then(({default:Lenis})=>{if(cancelled)return;const lenis=new Lenis({autoRaf:true,anchors:true});destroyLenis=()=>lenis.destroy()});
   return()=>{cancelled=true;cleanup();destroyLenis()};
- },[reduced,w.effects.scrollReveal,w.effects.smoothScroll]);
+ },[reduced,revealed,w.effects.scrollReveal,w.effects.smoothScroll]);
  const movePhoto=useCallback((delta:number)=>setPhoto(p=>(p+delta+w.gallery.length)%w.gallery.length),[w.gallery.length]);
  function openPhoto(index:number){setPhoto(index);dialog.current?.showModal();}
  useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(!dialog.current?.open)return;if(e.key==="ArrowRight")movePhoto(1);if(e.key==="ArrowLeft")movePhoto(-1)};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler)},[movePhoto]);
  return <>
   <main ref={main}>
     <section className="hero" id="home" ref={heroRef}>
-      <CinematicHero w={w} paused={motionPaused||!revealed} reduced={reduced} visible={heroVisible}/>
+      <CinematicHero key={JSON.stringify([w.hero,w.cinemaShots,w.gallery.map(g=>g.src),w.effects.hero,w.effects.motionProfile])} onReady={onHeroReady} w={w} paused={motionPaused||!revealed} reduced={reduced} visible={heroVisible}/>
       <div className="hero-shade"/>{w.effects.heroPetals&&!reduced&&<Petals effects={w.effects} paused={motionPaused||!heroVisible||!revealed}/>}<nav className="hero-nav"><a href="#home" aria-label="Trang đầu"><Monogram value={w.monogram}/></a><div>{sections.map(([id,name])=><a href={"#"+id} key={id}>{name}</a>)}</div><a href="#rsvp" className="nav-rsvp">RSVP <ArrowUpRight size={13}/></a></nav>
       <div className={"hero-copy"+(!w.effects.heroEntrance||reduced||!revealed?" no-entrance":"")}><span className="eyebrow">THE WEDDING OF</span><h1 tabIndex={-1} id="hero-title">{w.groom}<span>&amp;</span>{w.bride}</h1><div className="hero-line"/><p>{w.dateLabel}</p><span className="hero-tagline">The beginning of our forever.</span><a href="#couple" className="scroll-link" aria-label="Cuộn xuống"><ArrowDown size={21}/></a></div>
       {!reduced&&(w.effects.hero!=="still"||w.effects.heroPetals)&&<button className="motion-toggle" onClick={()=>setMotionPaused(p=>!p)} aria-pressed={motionPaused}>{motionPaused?<Play size={15}/>:<Pause size={15}/>} {motionPaused?"Tiếp tục hiệu ứng":"Dừng hiệu ứng"}</button>}

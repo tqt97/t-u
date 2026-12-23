@@ -7,4 +7,4 @@ export async function generateMetadata():Promise<Metadata>{
  const title="TU — "+w.groom+" & "+w.bride+" — The Wedding Experience";
  return {title,robots:{index:!w.demo,follow:!w.demo},openGraph:{title,description:w.invitation.subtitle,images:[w.hero]}};
 }
-export default function Page(){return <><link rel="preload" as="image" href="/textures/paper-grain.webp"/><link rel="preload" as="image" href="/textures/linen-mobile.webp" media="(max-width: 600px) and (orientation: portrait)"/><link rel="preload" as="image" href="/textures/linen-stage.webp" media="not all and (max-width: 600px) and (orientation: portrait)"/><WeddingExperience initialSettings={defaultSettings}/></>;}
+export default function Page(){return <><link rel="preload" as="fetch" href="/api/settings" crossOrigin="anonymous"/><link rel="preload" as="image" href="/textures/haute-silk-mobile.webp" media="(max-width: 600px) and (orientation: portrait)"/><link rel="preload" as="image" href="/textures/haute-silk.webp" media="not all and (max-width: 600px) and (orientation: portrait)"/><WeddingExperience initialSettings={defaultSettings}/></>;}

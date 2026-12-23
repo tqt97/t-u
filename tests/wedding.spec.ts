@@ -163,7 +163,7 @@ test("Excel XLSX import",async({page})=>{
 test("TU physical envelope, theme presets, effects and no early portraits",async({page})=>{
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto("/");await useEnvelope(page);await expect(page.locator(".wax-seal")).toHaveText("TU");await expect(page.locator(".tu-intro img")).toHaveCount(0);await expect(page.locator(".physical-flap")).toBeVisible();
- await expect(page.locator(".tu-petals i")).toHaveCount(10);
+ await expect(page.locator(".tu-petals i")).toHaveCount(8);
  await page.goto("/studio");await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
  await page.getByLabel("Theme",{exact:true}).selectOption("rose");await page.getByLabel("Kiểu mở").selectOption("instant");
  await page.getByLabel("Hiệu ứng Hero").selectOption("still");await page.getByLabel("Loại cánh hoa").selectOption("none");
@@ -206,7 +206,7 @@ test("Three.js loads only on opening, renders real canvas and releases it",async
  await page.emulateMedia({reducedMotion:"no-preference"});
  const scripts:string[]=[];page.on("request",r=>{if(r.resourceType()==="script")scripts.push(r.url())});
  await page.goto("/");
- await page.evaluate(async()=>{const {settings}=await (await fetch("/api/settings")).json();settings.effects.coverStyle="envelope";settings.effects.openingDuration=4;settings.effects.webglQuality="low";localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]}))});
+ await page.evaluate(async()=>{const {settings}=await (await fetch("/api/settings")).json();settings.effects.coverStyle="envelope";settings.effects.openingDuration=4;settings.effects.webglQuality="low";settings.effects.openingEngine="webgl";localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]}))});
  await page.reload();await expect(page.locator(".physical-envelope")).toBeVisible();
  await expect(page.locator("canvas")).toHaveCount(0);
  const count=scripts.length;
@@ -223,7 +223,7 @@ test("Three.js loads only on opening, renders real canvas and releases it",async
 test("WebGL unsupported falls back to CSS and still opens",async({page})=>{
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type.includes("webgl"))return null;return Reflect.apply(original,this,[type,...args])} as typeof original});
- await page.goto("/");await useEnvelope(page);
+ await page.goto("/");await useEnvelope(page);await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem("qu-studio-v12")!);d.settings.effects.openingEngine="webgl";localStorage.setItem("qu-studio-v12",JSON.stringify(d))});await page.reload();
  await page.getByRole("button",{name:"Mở thiệp cưới"}).click();
  await expect(page.locator(".physical-envelope")).toHaveClass(/is-opening/,{timeout:10000});
  await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:20000});
@@ -298,4 +298,78 @@ test("new folio opens smoothly without foley or WebGL request",async({page})=>{
  await expect(page.locator("#hero-title")).toBeVisible();
  expect(requests.some(r=>r.includes("/music/open-"))).toBe(false);
  await expect(page.locator("canvas.invitation-webgl-canvas")).toHaveCount(0);
+});
+
+test("v1.7 no default theme or cover paints before saved settings resolve",async({page,request})=>{
+ const data=await (await request.get("/api/settings")).json();
+ const saved=structuredClone(data.settings);saved.theme="noir";saved.effects.coverStyle="folio";saved.effects.stageSurface="studio";
+ await page.addInitScript(settings=>{
+  localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]}));
+  const seen:string[]=[];(window as typeof window&{__seenThemes?:string[]}).__seenThemes=seen;
+  new MutationObserver(()=>{const root=document.querySelector(".wedding-root");if(root)seen.push(root.className)}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+ },saved);
+ await page.route("**/api/settings",async route=>{await new Promise(r=>setTimeout(r,900));await route.fulfill({json:data})});
+ await page.goto("/",{waitUntil:"domcontentloaded"});
+ await expect(page.locator(".wedding-bootstrap")).toBeVisible();
+ await expect(page.locator(".wedding-root")).toHaveCount(0);
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-noir/);
+ await expect(page.locator(".cover-folio")).toBeVisible();
+ const seen=await page.evaluate(()=>(window as typeof window&{__seenThemes?:string[]}).__seenThemes||[]);
+ expect(seen.some(c=>c.includes("theme-couture"))).toBe(false);
+ await expect(page.locator(".wedding-bootstrap")).toHaveCount(0);
+});
+
+test("v1.7 all eight interactive arrivals animate and hand off to decoded hero",async({page,request})=>{
+ test.setTimeout(90000);
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ const data=await (await request.get("/api/settings")).json();
+ await page.goto("/");
+ for(const type of ["gatefold","ribbon","vellum","folio","envelope","curtain","monogram","portrait"]){
+  await page.evaluate(({settings,type})=>{const s=structuredClone(settings);s.effects.coverStyle=type;s.effects.openingEngine="css";s.effects.openingDuration=.7;s.effects.handoffDuration=.1;s.effects.musicAutoplay=false;s.effects.introPetals=false;localStorage.setItem("qu-studio-v12",JSON.stringify({settings:s,assets:[],tables:[],ops:[],audit:[],analytics:[]}))},{settings:data.settings,type});
+  await page.reload();
+  await expect(page.locator(type==="envelope"?".physical-envelope":".cover-"+type)).toBeVisible();
+  await page.locator(".open-button").click();
+  await expect(page.locator(type==="envelope"?".physical-envelope.is-opening":".cover-"+type+".artwork-opening")).toBeAttached();
+  await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:12000});
+  await expect(page.locator("#hero-title")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});
+test("v1.7 direct entry skips invitation and never starts autoplay",async({page,request})=>{
+ const data=await (await request.get("/api/settings")).json();
+ const s=data.settings;s.effects.coverStyle="direct";
+ await page.addInitScript(settings=>localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]})),s);
+ await page.goto("/");
+ await expect(page.locator(".intro-screen")).toHaveCount(0);
+ await expect(page.locator("#hero-title")).toBeVisible();
+ await expect(page.locator(".direct-bootstrap")).toHaveCount(0);
+ expect(await page.locator("audio").evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+ await expect(page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true})).toBeVisible();
+});
+
+test("v1.7 Quick Settings new scene and motion controls persist in Studio",async({page})=>{
+ await page.goto("/");
+ await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
+ const panel=page.getByRole("region",{name:"Tinh chỉnh giao diện"});
+ await panel.getByRole("button",{name:/Grand Theatre/}).click();
+ await panel.getByLabel("Bề mặt sân khấu").selectOption("studio");
+ await panel.getByLabel("Chế độ chuyển động").selectOption("minimal");
+ await panel.getByLabel("Font nội dung").selectOption("serif");
+ await panel.getByRole("button",{name:"Lưu",exact:true}).click();
+ await expect(panel.locator(".quick-footer [role=status]")).toContainText("Đã lưu");
+ await page.reload();
+ await expect(page.locator(".wedding-root")).toHaveClass(/stage-studio.*motion-minimal/);
+ await expect(page.locator(".cover-curtain")).toBeVisible();
+ await page.goto("/studio");
+ await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
+ await expect(page.getByLabel("Kiểu màn hình mở")).toHaveValue("curtain");
+ await expect(page.getByLabel("Bề mặt sân khấu")).toHaveValue("studio");
+ await expect(page.getByLabel("Chế độ chuyển động")).toHaveValue("minimal");
+});
+test("v1.7 failed runtime settings remains neutral with retry, never paints defaults",async({page})=>{
+ await page.route("**/api/settings",r=>r.fulfill({status:503,json:{error:"unavailable"}}));
+ await page.goto("/");
+ await expect(page.locator(".wedding-bootstrap").getByRole("alert")).toContainText("Không tải được cấu hình");
+ await expect(page.locator(".wedding-root")).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Thử tải lại"})).toBeVisible();
 });

@@ -1,14 +1,17 @@
 import type {CSSProperties} from "react";
 import type {Settings} from "./studio";
 export const themeNames = {
- ivory:"Ivory Luxury",emerald:"Royal Emerald",noir:"Modern Black",rose:"Blush Romance",champagne:"Champagne Atelier",terracotta:"Tuscan Sunset",midnight:"Midnight Blue",sage:"Garden Sage",porcelain:"French Porcelain",rosewood:"Rosewood Couture",peony:"Peony Silk",dustyrose:"Dusty Rose Époque",burgundy:"Burgundy Velvet",lilac:"Lavender Pearl",mocha:"Mocha Satin",couture:"Rose Couture"
+ ivory:"Ivory Luxury",emerald:"Royal Emerald",noir:"Modern Black",rose:"Blush Romance",champagne:"Champagne Atelier",terracotta:"Tuscan Sunset",midnight:"Midnight Blue",sage:"Garden Sage",porcelain:"French Porcelain",rosewood:"Rosewood Couture",peony:"Peony Silk",dustyrose:"Dusty Rose Époque",burgundy:"Burgundy Velvet",lilac:"Lavender Pearl",mocha:"Mocha Satin",couture:"Rose Couture",imperial:"Imperial Rose",nocturne:"Nocturne Velvet",gilded:"Champagne Pearl"
 } as const;
 export type Theme=keyof typeof themeNames;
 export const themes=Object.keys(themeNames) as [Theme,...Theme[]];
 type Palette={paper:string;surface:string;ink:string;primary:string;muted:string;accent:string;line:string;scene:string;envelope:[string,string,string];wax:[string,string];layout:"editorial"|"classic"|"modern";petals:"ivory"|"rose"|"gold"};
 const p=(paper:string,surface:string,ink:string,primary:string,muted:string,accent:string,line:string,scene:string,envelope:Palette["envelope"],wax:Palette["wax"],layout:Palette["layout"],petals:Palette["petals"]="ivory"):Palette=>({paper,surface,ink,primary,muted,accent,line,scene,envelope,wax,layout,petals});
 export const palettes:Record<Theme,Palette>={
- couture:p("#fcf3f2","#fffaf8","#452d35","#733c50","#765761","#a57580","#ddc0c5","#f3e1e1",["#f3d9dd","#e7b8c3","#b17f91"],["#d9aa9c","#945e66"],"editorial","rose"),
+ couture:p("#faf0ef","#fffbf7","#42242e","#683346","#73515a","#ad806a","#d8b6b6","#e8c9cf",["#f0d4d8","#d9a3b5","#9c6178"],["#dcb294","#8e4b58"],"editorial","rose"),
+ imperial:p("#f7e8e9","#fff8f4","#3f202b","#68263e","#75505b","#ae805b","#d6b5b8","#e5c0cc",["#e6b5c9","#bd7896","#71334e"],["#e6be90","#986448"],"classic","rose"),
+ nocturne:p("#ece4e9","#f9f3f5","#32212c","#422335","#72556a","#aa8965","#c9b0be","#b88eaa",["#9b6c88","#613f57","#342132"],["#debd83","#85603d"],"editorial","gold"),
+ gilded:p("#f7f0e4","#fffdf6","#423323","#6b5035","#766750","#ae8b53","#d8c9ac","#e6d4b4",["#f6e8ca","#d8bf90","#a68a58"],["#ead09a","#8f6c3a"],"editorial","ivory"),
  ivory:p("#f8f5ee","#fffdf8","#312b24","#514331","#716658","#a48a57","#d9cdb6","#e6dccb",["#f5ead5","#e4d3b4","#c1a77f"],["#b98c52","#76512b"],"editorial"),
  emerald:p("#e7ebe3","#f8fbf5","#182d23","#15372c","#4c6256","#8e7549","#a3b5a7","#d6dfd5",["#577668","#315647","#183a2e"],["#caa96a","#806238"],"classic"),
  noir:p("#e9e6e1","#faf8f4","#252422","#20201f","#56554f","#957b4d","#b7afa0","#d8d2c9",["#4c4b47","#292a28","#161716"],["#c4a16d","#735130"],"modern","gold"),
@@ -26,7 +29,7 @@ export const palettes:Record<Theme,Palette>={
  mocha:p("#f1e7df","#fff9f3","#49362f","#695043","#77665a","#ac886c","#d6c1b1","#e2d1c3",["#d8b8a2","#b58f77","#8a6554"],["#d0aa79","#88623d"],"editorial","gold")
 };
 export function designClasses(w:Settings){
- const i=w.invitation;return `wedding-root theme-${w.theme} paper-${i.paper} font-${i.font} layout-${i.layout==="auto"?palettes[w.theme].layout:i.layout} highlight-${i.highlightFont} density-${i.density} frame-${i.frame} bodyfont-${i.bodyFont}`;
+ const i=w.invitation;return `wedding-root theme-${w.theme} paper-${i.paper} font-${i.font} layout-${i.layout==="auto"?palettes[w.theme].layout:i.layout} highlight-${i.highlightFont} density-${i.density} frame-${i.frame} bodyfont-${i.bodyFont} stage-${w.effects.stageSurface} motion-${w.effects.motionProfile}`;
 }
 export function designStyle(w:Settings):CSSProperties{
  const t=palettes[w.theme], i=w.invitation, custom=i.customPalette;
@@ -42,6 +45,8 @@ export const demoTracks=[
  {src:"/music/binh-yen-co-nhau.mp3",title:"Bình yên có nhau",artist:"TU – ambient ballad demo gốc"}
 ] as const;
 
-export const coverStyles=["gatefold","ribbon","vellum","folio","envelope"] as const;
-export const coverNames:Record<typeof coverStyles[number],string>={gatefold:"Rose Gatefold",ribbon:"Silk Ribbon",vellum:"Vellum Reveal",folio:"Couture Folio",envelope:"Wax Envelope 3D"};
-export const coverDescriptions:Record<typeof coverStyles[number],string>={gatefold:"Hai cánh thiệp mở đối xứng",ribbon:"Dải lụa được tháo nhẹ",vellum:"Thiệp trượt khỏi lớp vellum",folio:"Thiệp bìa cứng mở như sách",envelope:"Phong bì 3D và dấu sáp"};
+export const paperCovers=["gatefold","ribbon","vellum","folio","envelope"] as const;
+export const welcomeCovers=["curtain","monogram","portrait","direct"] as const;
+export const coverStyles=[...paperCovers,...welcomeCovers] as const;
+export const coverNames:Record<typeof coverStyles[number],string>={gatefold:"Rose Gatefold",ribbon:"Silk Ribbon",vellum:"Vellum Reveal",folio:"Couture Folio",envelope:"Wax Envelope 3D",curtain:"Grand Theatre",monogram:"Monogram Lumière",portrait:"Portrait Première",direct:"Direct Editorial"};
+export const coverDescriptions:Record<typeof coverStyles[number],string>={gatefold:"Hai cánh giấy ép kim mở đối xứng",ribbon:"Nơ satin tháo nhẹ từng lớp",vellum:"Lớp giấy mờ trượt khỏi thiệp",folio:"Bìa cứng mở lộ trang giấy",envelope:"Phong bì 3D và dấu sáp",curtain:"Rèm sân khấu mở vào câu chuyện",monogram:"Monogram ánh kim và màn sáng",portrait:"Khung ảnh điện ảnh mở vào lễ cưới",direct:"Vào thẳng nội dung, không màn mở"};

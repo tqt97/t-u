@@ -1,0 +1,23 @@
+{
+  "version": "1.6.0",
+  "audit": "13.9.1",
+  "formFactor": "mobile",
+  "url": "http://127.0.0.1:3010/",
+  "scope": "Production local-mode closed cover (standard headless Chromium, no forced software ANGLE; pre-final music placement CSS polish)",
+  "scores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "lcpMs": 919.566,
+    "cls": 0.002115439119019142,
+    "tbtMs": 184.71699999999998,
+    "fcpMs": 919.566
+  },
+  "notes": [
+    "Noindex is intentional.",
+    "Synthetic score, not device/field performance."
+  ]
+}

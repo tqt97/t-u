@@ -50,3 +50,10 @@
 - [ ] Verify no opening Foley; review music volume, icon-only accessible play/pause and rights-cleared recording.
 - [ ] Read both ceremony cards at 320px and landscape; verify date, time, address and live direction link.
 - [ ] Verify rose petal texture, pause/reduced motion, mobile animation and no layout overflow.
+
+## v1.7 Haute Couture release acceptance
+- [ ] Slow /api/settings and inspect that saved theme/style is the first visible wedding root; live mode ignores local edits.
+- [ ] Verify all 9 arrivals, 3 stage options, selected custom colors, motion modes, direct entry without autoplay.
+- [ ] Test CSS skip, explicit WebGL, adaptive touch CSS, unsupported context and reduced motion; test genuine low-end Android/Safari/Zalo.
+- [ ] Test portrait with actual licensed hero image, image load failure and cinematic decode gate.
+- [ ] Re-run Lighthouse on staging; confirm mobile texture chosen, no default asset flash, no real guest data shared in local mode.

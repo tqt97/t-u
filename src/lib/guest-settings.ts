@@ -3,7 +3,7 @@ const key="qu-studio-v12";
 
 /** Server returns validated settings. Only edited local data needs the schema bundle. */
 export async function loadGuestSettings():Promise<{settings:Settings;mode:"demo"|"live"}>{
- const res=await fetch("/api/settings",{cache:"no-store",signal:AbortSignal.timeout(5000)});
+ const res=await fetch("/api/settings",{signal:AbortSignal.timeout(5000)});
  if(!res.ok)throw Error("Không tải được cấu hình.");
  const data=await res.json() as {mode:string;settings:Settings};
  if(data.mode==="demo"){
@@ -39,4 +39,17 @@ export async function resolveGuestToken(token:string){
  if(!res.ok)throw Error("Invalid invite");
  const found=body.mode==="demo"?(await import("./demo")).findDemoInvite(token):body.invitation;
  if(!found)throw Error("Invalid invite");return found as {name:string;max_guests:number};
+}
+
+/** Decode only the chosen arrival background before committing its first frame.
+ * The timeout keeps slow or missing assets from blocking the invitation. */
+export async function warmArrivalMaterial(settings:Settings){
+ if(settings.effects.coverStyle==="direct")return;
+ const portrait=matchMedia("(max-width:600px) and (orientation:portrait)").matches;
+ const surface=settings.effects.stageSurface;
+ const urls=surface==="silk"?[portrait?"/textures/haute-silk-mobile.webp":"/textures/haute-silk.webp"]:surface==="linen"?["/textures/linen-stage.webp"]:[];
+ if(["gatefold","ribbon","vellum","folio","envelope"].includes(settings.effects.coverStyle))urls.push("/textures/paper-grain.webp");
+ if(!urls.length)return;
+ let timeout:ReturnType<typeof setTimeout>|undefined;
+ try{await Promise.race([Promise.all(urls.map(url=>{const img=new Image();img.src=url;return img.decode().catch(()=>{})})),new Promise<void>(resolve=>{timeout=setTimeout(resolve,450)})])}finally{if(timeout)clearTimeout(timeout)}
 }

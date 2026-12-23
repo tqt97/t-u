@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.7.0 — Haute Couture
+- Configuration-first neutral bootstrap: no original-theme or original-cover flash, selected stage decode with bounded timeout and production fail-closed retry.
+- Refined five physical stationery covers with layered foil, richer material, hinge/back panels, cast contact shadows and smoother CSS transform timeline.
+- Grand Theatre (full-screen curtain), Monogram Lumière, Portrait Première, Direct Editorial.
+- 19 coordinated themes, satin photo backdrop with separate mobile WebP, configurable three stage surfaces and three motion profiles.
+- Quick Settings groups physical/nonphysical choices and adds paper, body font, density, camera motion/intensity and handoff controls.
+- Adaptive CSS-first auto envelope for touch/low-resource devices, explicit Three.js retained; WebGL pixel/shadow/normal-update optimization.
+- Deferred body mount, decode-gated handoff and serialized slot-specific cinematic transitions. No new SQL migration.
+
+
 ## v1.6.0 — Rose Couture
 - Default soft rose/plum/rose-gold palette, 16 coordinated themes and five selectable opening covers.
 - Four distinct CSS 3D stationery animations plus legacy Wax Envelope WebGL/drag.

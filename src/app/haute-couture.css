@@ -1,0 +1,187 @@
+/* v1.7 Haute Couture: neutral boot, tactile material, alternate arrivals, GPU-friendly timing. */
+.wedding-bootstrap{position:fixed;inset:0;z-index:70;display:grid;align-content:center;justify-items:center;gap:18px;background:#f8f4ef;color:#5e5148;text-align:center;padding:24px;min-height:100svh;font:400 12px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+.bootstrap-mark{font:italic 400 clamp(72px,15vw,130px)/.95 "Cormorant Garamond Variable",Georgia,serif;letter-spacing:-.15em;padding-right:.12em;color:#9d816a}
+.wedding-bootstrap [role=status]{letter-spacing:.06em;color:#6b5e56}
+.bootstrap-retry{background:#604f43;color:#fff9f1;padding:13px 25px;border:1px solid #604f43}
+.direct-bootstrap{background:var(--paper);color:var(--olive)}.direct-bootstrap .bootstrap-mark{color:var(--gold)}
+/* The photographic silk stays stationary: one raster background, no filter or animation on it. */
+.wedding-root.stage-silk:is(.paper-linen,.paper-smooth,.paper-gold) .tu-intro .tu-paper{background-color:var(--scene);background-image:linear-gradient(130deg,color-mix(in srgb,var(--scene) 55%,transparent),color-mix(in srgb,var(--paper) 35%,transparent)),url('/textures/haute-silk.webp');background-position:center 75%;background-size:cover;background-blend-mode:normal,luminosity}
+.wedding-root.stage-linen:is(.paper-linen,.paper-smooth,.paper-gold) .tu-intro .tu-paper{background-color:var(--scene);background-image:radial-gradient(ellipse at 48% 28%,#fff8,transparent 72%),url('/textures/linen-stage.webp');background-blend-mode:normal,soft-light;background-position:center;background-size:cover}
+.wedding-root.stage-studio:is(.paper-linen,.paper-smooth,.paper-gold) .tu-intro .tu-paper{background-color:var(--scene);background-image:radial-gradient(ellipse at 45% 20%,var(--ivory),transparent 68%),linear-gradient(150deg,var(--paper),var(--scene));background-blend-mode:normal}
+.wedding-root .tu-intro .tu-paper:before{border-color:color-mix(in srgb,var(--gold) 70%,transparent);inset:clamp(10px,1.9vw,28px);outline:1px solid color-mix(in srgb,var(--ivory) 42%,transparent);outline-offset:4px}
+.wedding-root .tu-intro .intro-top{gap:14px}
+.wedding-root .tu-intro .intro-top .monogram{font-size:clamp(34px,4vw,51px);font-weight:400}
+.wedding-root .tu-intro .intro-inner>.eyebrow{letter-spacing:.23em;font-size:clamp(10px,1.1vw,12px);font-weight:500}
+.wedding-root .tu-intro .intro-inner h1{font-weight:500;font-size:clamp(36px,5.5vw,77px);letter-spacing:-.035em;line-height:1.02;margin:.12em 0 .12em;text-wrap:balance}
+.wedding-root .tu-intro .intro-inner>p{font-size:clamp(12px,1.15vw,14px);font-weight:400;color:var(--ink);line-height:1.6}
+.wedding-root .tu-intro .open-button{background:linear-gradient(110deg,var(--olive),color-mix(in srgb,var(--olive) 88%,#231319));box-shadow:0 5px 13px #2d15232b,inset 0 1px 0 #ffffff30;border:1px solid color-mix(in srgb,var(--gold) 42%,var(--olive));border-radius:2px;min-height:49px;font-weight:500;letter-spacing:.045em;padding-inline:27px}
+.wedding-root .tu-intro .music-hint{font-size:11px;letter-spacing:.03em}
+.wedding-root .couture-interaction{width:min(88vw,600px,72vh);margin:clamp(18px,4.4vh,39px) 0}
+.couture-art{perspective:1400px;isolation:auto}
+.art-base{transform:rotateZ(-3.5deg) rotateX(8deg) rotateY(-3deg);transform-style:preserve-3d}
+.art-base:before{display:none}
+.art-ground-shadow{position:absolute;inset:0;transform:translate3d(11px,22px,-16px) scale(1.04);background:radial-gradient(ellipse at 48% 48%,#2e172747 0%,#2e172722 53%,transparent 75%);pointer-events:none}
+.art-card,.art-gate,.art-book{border:1px solid color-mix(in srgb,var(--env-dark) 62%,var(--gold));border-radius:1px;background-image:linear-gradient(130deg,#fff9,transparent 32%,#3b14200d 84%),url('/textures/paper-grain.webp');background-size:auto,160px 160px;background-blend-mode:normal,soft-light;box-shadow:0 1px 0 var(--ivory),0 2px 0 var(--border),0 3px 0 var(--env-dark),0 7px 12px #2c15252b}
+.art-card{outline:1px solid color-mix(in srgb,var(--gold) 66%,var(--ivory));outline-offset:-10px}
+.art-card:before,.art-book:before{border-color:color-mix(in srgb,var(--gold) 76%,var(--ivory));inset:17px}
+.art-card strong{font-weight:500;letter-spacing:-.035em}
+.foil-type{color:var(--gold);background:linear-gradient(115deg,color-mix(in srgb,var(--gold) 75%,#402817) 7%,#f4dfb3 34%,var(--gold) 49%,#f2d6a5 66%,color-mix(in srgb,var(--gold) 78%,#593823) 90%);background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.art-gate{transform-style:preserve-3d;background-color:var(--env-light);background-image:linear-gradient(120deg,#fff7,transparent 25%,#4e26352a 92%),url('/textures/paper-grain.webp');box-shadow:0 2px 0 var(--env-dark),inset 0 1px 1px #fff9,0 4px 7px #34162628}
+.gate-right{background-color:var(--env-mid)}
+.art-gate:before{inset:6%;border:1px solid color-mix(in srgb,var(--gold) 75%,#67452a);outline:1px solid color-mix(in srgb,var(--ivory) 52%,transparent);outline-offset:3px;box-shadow:inset 0 1px #fff6}
+.art-gate:after{inset:16% 16%;border:1px solid color-mix(in srgb,var(--gold) 65%,var(--env-mid));border-radius:49% 49% 2px 2px;box-shadow:inset 0 1px #fff6,0 1px #83566b28}
+.panel-foil{position:absolute;inset:23% 27% 12%;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:50% 50% 0 0;box-shadow:0 -1px #fff6;transform:translateZ(1px)}
+.panel-foil:before,.panel-foil:after{content:"";position:absolute;width:8px;height:8px;top:43%;border:1px solid var(--gold);transform:rotate(45deg);background:var(--env-light)}
+.panel-foil:before{left:-4px}.panel-foil:after{right:-4px}
+.panel-back{position:absolute;inset:0;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden;background:linear-gradient(120deg,var(--env-light),var(--env-mid));border:1px solid var(--gold);pointer-events:none}
+.art-medallion,.art-vellum-seal{border-radius:46% 52% 48% 49% / 52% 46% 51% 48%;background:radial-gradient(ellipse at 27% 18%,#ffebcbba 0%,transparent 39%),radial-gradient(circle at 46% 46%,var(--wax-light) 43%,var(--wax-dark) 49%,var(--wax-light) 56%,var(--wax-dark) 74%);box-shadow:1px 6px 8px #34192d68,inset 0 2px 2px #fff8,inset 0 -3px 4px #4d29304d;outline:1px solid #754b473b}
+.art-medallion span,.art-vellum-seal span{color:#fff1d7;text-shadow:1px 1px 1px #5a2a396b,-1px -1px #aa775f55}
+.art-medallion:before,.art-vellum-seal:before{border:1px solid #fff4;box-shadow:0 1px #4a25364a;inset:13%}
+.art-band{background:linear-gradient(180deg,#8d536755,var(--env-dark) 5%,var(--env-light) 24%,var(--env-mid) 50%,var(--env-dark) 78%,var(--env-light) 93%,var(--env-dark));box-shadow:0 4px 8px #3817244a;border-block:1px solid #fff8}
+.art-ribbon i{background:linear-gradient(120deg,var(--env-dark) 0%,var(--env-mid) 15%,var(--env-light) 34%,var(--env-light) 49%,var(--env-mid) 60%,var(--env-dark) 92%);box-shadow:inset 5px 2px 7px #ffffff4d,inset -7px -5px 10px #57253a5e,0 4px 7px #43202c65;border-radius:78% 28% 41% 65%;position:relative}
+.art-ribbon i:after{content:"";position:absolute;inset:12% 8%;border-top:1px solid #fff9;border-radius:75% 30% 45% 65%}
+.art-ribbon-tail{background:linear-gradient(90deg,var(--env-dark),var(--env-light) 20%,var(--env-mid) 65%,var(--env-dark) 100%);box-shadow:1px 4px 6px #2d122b33}
+.art-sleeve{background:linear-gradient(115deg,#fff3,#fffceacc 35%,#fff9f5ba 70%,#fff9),url('/textures/paper-grain.webp');background-blend-mode:normal,soft-light;border:1px solid #fff9;box-shadow:1px 5px 7px #4e2a3a29,inset 0 0 0 3px #fff7}
+.art-sleeve:before{content:"";position:absolute;inset:5px;border:1px solid #fff8;pointer-events:none}
+.art-leaves{position:absolute;inset:1% 0 -1% 1%;transform:translateZ(4px);background:repeating-linear-gradient(0deg,#eee5d9 0 1px,#bfae9d 1px 2px);box-shadow:3px 5px 0 var(--env-dark),5px 9px 12px #41213733}
+.art-book{background-color:var(--env-mid);background-image:linear-gradient(135deg,#ffffff42,transparent 32%,#35273121),url('/textures/paper-grain.webp');transform-style:preserve-3d;box-shadow:2px 4px 0 var(--env-dark),3px 7px 0 var(--border),5px 9px 12px #46203644}
+.art-book .art-monogram{font-weight:400;letter-spacing:-.12em}
+.art-book-spine{box-shadow:1px 0 2px #41253544}
+.wedding-root .physical-envelope .paper-back,.wedding-root .physical-envelope .paper-pocket,.wedding-root .physical-envelope .flap-face{background-image:linear-gradient(130deg,#fff5,transparent 30%,#3f17201c),url('/textures/paper-grain.webp');background-size:auto,160px 160px;background-blend-mode:normal,soft-light}
+.wedding-root .physical-envelope .wax-seal{outline:1px solid #8d665d66;box-shadow:1px 7px 8px #2d162b5e,inset 2px 3px 5px #ffe9bd80,inset -3px -4px 6px #41240d63}
+.wedding-root .physical-envelope .wax-seal span{color:#fff0d2;text-shadow:1px 1px 2px #3e222d}
+.artwork-opening .art-base{animation:haute-camera var(--open-time) cubic-bezier(.2,.65,.2,1) both}
+.artwork-opening .gate-left{animation:haute-gate-left var(--open-time) cubic-bezier(.25,.72,.19,1) both}
+.artwork-opening .gate-right{animation:haute-gate-right var(--open-time) cubic-bezier(.25,.72,.19,1) both}
+.artwork-opening .art-book{animation:haute-book var(--open-time) cubic-bezier(.25,.72,.19,1) both}
+.artwork-opening .art-medallion,.artwork-opening .art-vellum-seal{animation:haute-medallion var(--open-time) ease-in-out both}
+.artwork-opening .art-ribbon{animation:haute-ribbon var(--open-time) cubic-bezier(.22,.61,.36,1) both}
+.artwork-opening .art-sleeve{animation:haute-vellum var(--open-time) cubic-bezier(.3,.65,.2,1) both}
+.artwork-opening .art-card{will-change:transform}
+@keyframes haute-camera{0%{transform:rotateZ(-3.5deg) rotateX(8deg) rotateY(-3deg)}20%{transform:rotateZ(-2deg) rotateX(5deg) rotateY(-2deg) scale(1.015)}100%{transform:rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale(1.045)}}
+@keyframes haute-gate-left{0%,16%{transform:translateZ(6px) rotateY(0)}86%,100%{transform:translateZ(5px) rotateY(-165deg)}}
+@keyframes haute-gate-right{0%,19%{transform:translateZ(5px) rotateY(0)}89%,100%{transform:translateZ(4px) rotateY(165deg)}}
+@keyframes haute-medallion{0%,8%{transform:translate3d(-50%,-50%,13px);opacity:1}25%{transform:translate3d(-48%,-57%,34px) rotate(-8deg);opacity:1}50%,100%{transform:translate3d(-15%,-100%,70px) rotate(-18deg);opacity:0}}
+@keyframes haute-book{0%,12%{transform:translateZ(8px) rotateY(0)}86%,100%{transform:translateZ(5px) rotateY(-165deg)}}
+@keyframes haute-ribbon{0%{transform:translate3d(-50%,-50%,9px)}28%{transform:translate3d(-52%,-46%,17px) scaleX(1.09) rotate(-5deg)}70%,100%{transform:translate3d(-35%,92%,9px) scale(.85) rotate(9deg);opacity:0}}
+@keyframes haute-vellum{0%,16%{transform:translateZ(7px)}58%{transform:translate3d(0,58%,9px);opacity:.88}85%,100%{transform:translate3d(0,100%,7px);opacity:0}}
+/* Non-stationery arrivals. Curtains move using transform, not clip-path or animated filter. */
+.welcome-art{position:relative;width:100%;aspect-ratio:1.72;isolation:isolate}
+.theatre-stage,.lumiere-stage,.premiere-stage{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
+.theatre-stage{background:radial-gradient(ellipse at 50% 36%,var(--ivory),var(--scene) 85%);box-shadow:0 15px 26px #32192d30;border:1px solid var(--gold)}
+.theatre-mark,.theatre-crest,.lumiere-mark,.premiere-mark{font:italic 400 clamp(70px,13vw,150px)/1 var(--serif);letter-spacing:-.14em;padding-right:.12em;color:var(--olive)}
+.theatre-drape{position:absolute;width:50.4%;height:100%;top:0;background-color:var(--olive);background-image:linear-gradient(100deg,#fff2,transparent 15%,#13071390 27%,transparent 44%,#ffffff26 56%,#1307137a 70%,transparent 90%),repeating-linear-gradient(92deg,#fff1 0%,#0004 7%,#fff2 12%,#0005 21%);box-shadow:0 6px 15px #1c0d1766;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent)}
+.drape-left{left:0;transform-origin:left center}.drape-right{right:0;transform-origin:right center}
+.theatre-crest{z-index:3;font-size:clamp(57px,10vw,110px)}
+.artwork-opening .drape-left{animation:drape-left var(--open-time) cubic-bezier(.22,.66,.22,1) both}
+.artwork-opening .drape-right{animation:drape-right var(--open-time) cubic-bezier(.22,.66,.22,1) both}
+.artwork-opening .theatre-crest{animation:crest-release var(--open-time) ease both}
+@keyframes drape-left{0%,12%{transform:translateX(0) scaleX(1)}95%,100%{transform:translateX(-91%) scaleX(.9)}}
+@keyframes drape-right{0%,12%{transform:translateX(0) scaleX(1)}95%,100%{transform:translateX(91%) scaleX(.9)}}
+@keyframes crest-release{0%,8%{opacity:1;transform:scale(1)}45%,100%{opacity:0;transform:scale(1.1)}}
+.lumiere-stage{overflow:visible;grid-template-rows:1fr auto;align-content:center;justify-content:center;padding:6%}
+.lumiere-ring{position:absolute;top:50%;left:50%;width:44%;aspect-ratio:1;transform:translate(-50%,-53%);border:1px solid var(--gold);border-radius:50%;box-shadow:0 0 0 4px #ffffff28}
+.ring-two{width:50%;border-color:color-mix(in srgb,var(--gold) 50%,transparent);transform:translate(-50%,-53%) rotate(3deg)}
+.lumiere-mark{font-size:clamp(90px,17vw,180px);align-self:center;position:relative}
+.lumiere-date,.premiere-date{font-size:11px;font-weight:500;letter-spacing:.23em;color:var(--olive);text-align:center;position:relative}
+.artwork-opening .lumiere-ring{animation:ring-out var(--open-time) ease-out both}
+.artwork-opening .lumiere-mark,.artwork-opening .lumiere-date{animation:lumiere-in var(--open-time) cubic-bezier(.22,.61,.36,1) both}
+@keyframes ring-out{0%,15%{transform:translate(-50%,-53%) scale(1);opacity:1}100%{transform:translate(-50%,-53%) scale(1.7);opacity:0}}
+@keyframes lumiere-in{0%{transform:scale(1);opacity:1}65%{transform:scale(1.15);opacity:1}100%{transform:scale(1.32);opacity:0}}
+.premiere-stage{inset:0 9%;border-radius:50% 50% 3px 3px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;background:var(--scene);box-shadow:0 11px 24px #40223729}
+.premiere-image{object-fit:cover;object-position:center 44%}
+.premiere-veil{position:absolute;inset:0;background:linear-gradient(0deg,#26151bd4,transparent 80%)}
+.premiere-mark{color:#fff5e9;position:relative;font-size:clamp(55px,10vw,110px);align-self:end}
+.premiere-date{color:#fff6ef;align-self:end;margin-bottom:15px}
+.artwork-opening .premiere-image{animation:premiere-push var(--open-time) cubic-bezier(.22,.61,.36,1) both}
+.artwork-opening .premiere-mark,.artwork-opening .premiere-date{animation:crest-release var(--open-time) ease both}
+@keyframes premiere-push{from{transform:scale(1)}to{transform:scale(1.14)}}
+.css-skip{position:absolute;z-index:6;bottom:clamp(35px,6vh,65px);right:24px;padding:9px 13px;background:var(--ivory);border:1px solid var(--gold);color:var(--olive);font-size:12px;pointer-events:auto}
+.intro-opening .intro-inner>h1,.intro-opening .intro-inner>.eyebrow,.intro-opening .intro-inner>p,.intro-opening .intro-inner>.open-button,.intro-opening .intro-inner>.music-hint{animation:haute-copy-away var(--open-time) ease both}
+@keyframes haute-copy-away{0%,10%{opacity:1;transform:translateY(0)}48%,100%{opacity:0;transform:translateY(-9px)}}
+/* Smaller typography, stable line boxes, no animation on offscreen content. */
+.wedding-root .hero-copy h1{font-weight:500;letter-spacing:-.04em;line-height:1.02;text-shadow:0 2px 18px #1b101e60}
+.wedding-root .hero-copy .eyebrow{letter-spacing:.27em;font-weight:500}
+.wedding-root .hero-shade{background:linear-gradient(180deg,#24151e65,#24151e20 32%,#24151e9e 100%)}
+.wedding-root .section-title h2{font-weight:500;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+.wedding-root .section-title p{max-width:640px;line-height:1.75;text-wrap:pretty}
+.wedding-root .ceremony-suite .paper-event{box-shadow:0 2px 0 var(--border),0 4px 0 var(--ivory),0 5px 0 var(--border),0 12px 25px #4e253819;background-size:auto,160px 160px}
+.wedding-root .ceremony-suite .paper-event h3{letter-spacing:-.025em}
+.cinema-stage .cinema-shot.outgoing img{animation-play-state:running}
+.cinema-stage.paused .cinema-shot.outgoing img{animation-play-state:paused}
+.motion-minimal .tu-petals i:nth-child(n+5){display:none}
+.motion-minimal .art-base{transition:none}
+.quick-mini.mini-curtain i{background:linear-gradient(90deg,#4c263c,#b57f99 18%,#6d3a52 38%,#4c263c 49%,#c292a9 52%,#6d3a52 78%,#4c263c)}
+.quick-mini.mini-monogram i{width:44%;height:80%;border-radius:50%;background:transparent;border:1px solid #a57580}
+.quick-mini.mini-portrait i{width:45%;border-radius:50% 50% 0 0;background:linear-gradient(140deg,#b5889d,#593146)}
+.quick-mini.mini-direct i{background:transparent;border:0;box-shadow:none}
+.quick-settings .quick-cover-group{margin-top:7px;font-size:11px;color:#765761;font-weight:600}
+.quick-settings .quick-cover-option{transition:border-color .12s,background .12s}
+.quick-settings .quick-cover-option:focus-visible{outline:2px solid #733c50;outline-offset:1px}
+.quick-settings .quick-cover-option strong{font-size:12px}
+.quick-settings .quick-replay{display:flex;gap:6px}
+.quick-settings .quick-replay button{flex:1}
+@media(max-width:760px){
+ .wedding-root .couture-interaction{width:min(85vw,480px,72vh);margin:clamp(16px,3.8vh,33px) 0}
+ .wedding-root .tu-intro .intro-inner h1{font-size:clamp(33px,10vw,53px)}
+ .art-card:before,.art-book:before{inset:8px}.art-card{outline-offset:-5px}
+ .wedding-root .tu-intro .intro-top{gap:9px}.wedding-root .tu-intro .intro-top .monogram{font-size:35px}
+ .wedding-root .tu-petals i:nth-child(n+9){display:none}
+ .wedding-root .ceremony-suite .paper-event{min-height:410px}
+ .css-skip{bottom:43px;right:14px}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .wedding-root .couture-interaction{width:min(100%,60vh,360px);margin:0}
+ .wedding-root .tu-intro .intro-inner h1{font-size:32px}
+ .wedding-root .tu-intro .open-button{min-height:40px;padding:8px 17px}
+ .welcome-art{aspect-ratio:1.55}.lumiere-mark{font-size:77px}.theatre-crest{font-size:61px}
+ .css-skip{bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .wedding-root .couture-art *,.wedding-root .welcome-art *,.wedding-root .intro-opening *{animation:none!important;transition:none!important}
+}
+
+@media(max-width:600px) and (orientation:portrait){.wedding-root.stage-silk:is(.paper-linen,.paper-smooth,.paper-gold) .tu-intro .tu-paper{background-image:linear-gradient(130deg,color-mix(in srgb,var(--scene) 55%,transparent),color-mix(in srgb,var(--paper) 35%,transparent)),url("/textures/haute-silk-mobile.webp");background-position:center}}
+
+@media(hover:hover) and (pointer:fine){.couture-interaction:not(.tilt-enabled):hover .art-base:not(.artwork-opening .art-base){transform:rotateZ(-3.5deg) rotateX(8deg) rotateY(-3deg)}}
+/* A paper texture must be blended OVER colored paper, never a standalone grey raster. */
+.wedding-root .physical-envelope .paper-back,.wedding-root .physical-envelope .paper-pocket,.wedding-root .physical-envelope .flap-face{
+ background-color:var(--env-mid);
+ background-image:url('/textures/paper-grain.webp'),linear-gradient(140deg,var(--env-light),var(--env-mid) 72%,var(--env-dark));
+ background-size:160px 160px,cover;background-blend-mode:soft-light,normal
+}
+.wedding-root .physical-envelope .pocket-left{background-image:url('/textures/paper-grain.webp'),linear-gradient(110deg,var(--env-light),var(--env-mid))}
+.wedding-root .physical-envelope .pocket-right{background-image:url('/textures/paper-grain.webp'),linear-gradient(250deg,var(--env-mid),var(--env-dark))}
+.wedding-root .physical-envelope .flap-face{background-image:url('/textures/paper-grain.webp'),linear-gradient(152deg,var(--env-light),var(--env-mid) 82%,var(--env-dark))}
+.art-sleeve{background-color:color-mix(in srgb,var(--ivory) 75%,transparent);background-image:url('/textures/paper-grain.webp'),linear-gradient(115deg,#fff1,#fff8df66 45%,#fff8);background-size:160px 160px,auto;background-blend-mode:soft-light,normal}
+@media(min-width:761px) and (min-height:581px){.wedding-root:has(.intro-screen) .couture-music{bottom:max(72px,calc(env(safe-area-inset-bottom) + 50px))}}
+/* Theatre genuinely fills the viewport rather than resembling a paper rectangle. */
+.entry-curtain .welcome-art{position:static;isolation:auto}
+.entry-curtain .theatre-stage{position:fixed;inset:0;z-index:-1;border:0;box-shadow:none;background:radial-gradient(ellipse at 50% 50%,var(--ivory),var(--scene))}
+.entry-curtain .theatre-drape{border:0;background-color:color-mix(in srgb,var(--olive) 88%,#210f1d);background-image:linear-gradient(100deg,#fff2,transparent 10%,#13071390 22%,transparent 34%,#ffffff26 45%,#1307137a 60%,transparent 75%),repeating-linear-gradient(92deg,#fff1 0%,#0004 7%,#fff2 12%,#0005 21%);box-shadow:none}
+.entry-curtain .theatre-crest{font-size:clamp(100px,17vw,190px)}
+.entry-curtain .intro-top,.entry-curtain .intro-footer{z-index:3}
+.wedding-root .entry-curtain .intro-top .monogram,.wedding-root .entry-curtain .intro-top .eyebrow,.wedding-root .entry-curtain .intro-inner>.eyebrow,.wedding-root .entry-curtain .intro-inner h1,.wedding-root .entry-curtain .intro-inner>p,.wedding-root .entry-curtain .intro-inner .music-hint,.wedding-root .entry-curtain .intro-footer{color:#fff4e9}
+.wedding-root .entry-curtain .intro-inner .open-button{color:var(--olive);background:var(--ivory);border-color:var(--gold)}
+.entry-curtain .intro-pause{z-index:4}
+.entry-curtain .tu-petals{z-index:3;pointer-events:none}
+.entry-curtain.intro-opening .intro-top,.entry-curtain.intro-opening .intro-footer{animation:haute-copy-away var(--open-time) ease both}
+.entry-curtain .theatre-mark{font-size:clamp(110px,20vw,220px)}
+@media(max-height:580px) and (orientation:landscape){.entry-curtain .theatre-crest,.entry-curtain .theatre-mark{font-size:90px;justify-self:end;margin-right:18%}}
+/* Same resting pose at first animation frame, including ribbon/folio/vellum and mouse hover. */
+.couture-art{--closed-pose:rotateZ(-3.5deg) rotateX(8deg) rotateY(-3deg)}
+.cover-ribbon{--closed-pose:rotateZ(2deg) rotateX(5deg)}
+.cover-vellum{--closed-pose:rotateZ(-3deg)}
+.cover-folio{--closed-pose:rotateZ(-3deg) rotateX(5deg)}
+.couture-art .art-base{transform:var(--closed-pose)}
+@keyframes haute-camera{0%{transform:var(--closed-pose)}20%{transform:rotateZ(-2deg) rotateX(5deg) rotateY(-2deg) scale(1.015)}100%{transform:rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale(1.045)}}
+@media(hover:hover) and (pointer:fine){
+ .couture-interaction.tilt-enabled:hover .art-base:not(.artwork-opening .art-base){transform:var(--closed-pose) translateY(-1px)}
+ .couture-interaction:not(.tilt-enabled):hover .art-base:not(.artwork-opening .art-base){transform:var(--closed-pose)}
+ .envelope-interaction:hover .physical-envelope.tilt-enabled:not(.is-opening) .envelope-camera{transform:rotateX(9deg) rotateZ(-3deg) translateY(-1px)}
+}
+.entry-curtain .theatre-mark,.entry-curtain .theatre-crest{position:absolute;top:50%;left:50%;translate:-50% -50%;margin:0}
+@media(max-height:580px) and (orientation:landscape){.entry-curtain .theatre-crest,.entry-curtain .theatre-mark{left:75%}}
+.studio-design-preview.stage-silk .tu-paper{background-color:var(--scene);background-image:linear-gradient(130deg,color-mix(in srgb,var(--scene) 55%,transparent),color-mix(in srgb,var(--paper) 35%,transparent)),url('/textures/haute-silk-mobile.webp');background-size:cover;background-position:center;background-blend-mode:normal,luminosity}
+.studio-design-preview.stage-linen .tu-paper{background-image:radial-gradient(ellipse at 48% 28%,#fff8,transparent 72%),url('/textures/linen-stage.webp');background-color:var(--scene);background-blend-mode:normal,soft-light;background-size:cover}
+.studio-design-preview.stage-studio .tu-paper{background-image:radial-gradient(ellipse at 45% 20%,var(--ivory),transparent 68%),linear-gradient(150deg,var(--paper),var(--scene))}

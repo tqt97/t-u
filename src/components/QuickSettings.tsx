@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState,type ChangeEvent} from "react";
 import {X,RotateCcw,Save,Play,Pause,Upload,Settings2} from "lucide-react";
-import {coverStyles,coverNames,coverDescriptions,themeNames,themes,palettes,demoTracks} from "@/lib/design-tokens";
+import {paperCovers,welcomeCovers,coverNames,coverDescriptions,themeNames,themes,palettes,demoTracks} from "@/lib/design-tokens";
 import {defaultSettings,settingsSchema,type Settings} from "@/lib/studio";
 import {localUpload,logDemo,saveStudio,studioDemo} from "@/lib/studio-demo";
 export interface QuickSettingsProps{
@@ -25,8 +25,10 @@ export default function QuickSettings({w,onChange,onClose,onReplay,playing,onMus
  return <aside className="quick-settings" role="region" aria-label="Tinh chỉnh giao diện">
   <header className="quick-head"><div><span className="quick-kicker"><Settings2 size={13}/> LOCAL MODE</span><h2>Tinh chỉnh thiệp cưới</h2></div><button ref={close} className="quick-icon" aria-label="Đóng tinh chỉnh" onClick={onClose}><X size={21}/></button></header>
   <div className="quick-scroll">
-   <fieldset><legend>Kiểu mở thiệp</legend><div className="quick-cover-grid">{coverStyles.map(v=><button key={v} type="button" aria-pressed={w.effects.coverStyle===v} className="quick-cover-option" onClick={()=>update(s=>s.effects.coverStyle=v)}><span className={"quick-mini mini-"+v}><i/><b/><em>TU</em></span><strong>{coverNames[v]}</strong><small>{coverDescriptions[v]}</small></button>)}</div>
+   <fieldset><legend>Kiểu mở thiệp</legend>{[{label:"Thiệp vật lý",items:paperCovers},{label:"Trải nghiệm chào đón",items:welcomeCovers}].map(group=><div key={group.label}><p className="quick-cover-group">{group.label}</p><div className="quick-cover-grid">{group.items.map(v=><button key={v} type="button" aria-pressed={w.effects.coverStyle===v} className="quick-cover-option" onClick={()=>update(s=>s.effects.coverStyle=v)}><span className={"quick-mini mini-"+v}><i/><b/><em>TU</em></span><strong>{coverNames[v]}</strong><small>{coverDescriptions[v]}</small></button>)}</div></div>)}
    <button className="quick-action" onClick={onReplay}><RotateCcw size={16}/> Xem lại màn hình mở thiệp</button>
+   {select("Bề mặt sân khấu",w.effects.stageSurface,[["silk","Satin Couture"],["linen","Linen Atelier"],["studio","Studio Gradient"]],v=>update(s=>s.effects.stageSurface=v as Settings["effects"]["stageSurface"]))}
+   {select("Chế độ chuyển động",w.effects.motionProfile,[["refined","Refined · mượt ưu tiên"],["balanced","Balanced · đầy đủ"],["minimal","Minimal · nhẹ nhất"]],v=>update(s=>s.effects.motionProfile=v as Settings["effects"]["motionProfile"]))}
    {range("Thời gian mở (giây)",w.effects.openingDuration,.7,15,.1,v=>update(s=>s.effects.openingDuration=v))}
    {select("Engine phong bì",w.effects.openingEngine,[["auto","Auto"],["webgl","Three.js"],["css","CSS nhẹ"]],v=>update(s=>s.effects.openingEngine=v as Settings["effects"]["openingEngine"]))}
    {select("Kiểu animation",w.effects.opening,[["atelier","Atelier"],["classic","Classic"],["instant","Mở ngay"]],v=>update(s=>s.effects.opening=v as Settings["effects"]["opening"]))}
@@ -40,6 +42,9 @@ export default function QuickSettings({w,onChange,onClose,onReplay,playing,onMus
    {select("Kiểu thiệp lễ cưới",w.effects.ceremonyStyle,[["suite","Stationery Suite"],["classic","Classic Cards"]],v=>update(s=>s.effects.ceremonyStyle=v as Settings["effects"]["ceremonyStyle"]))}
    {select("Font tiêu đề",w.invitation.font,[["editorial","Cormorant Garamond"],["classic","Georgia"],["modern","Be Vietnam Pro"]],v=>update(s=>s.invitation.font=v as Settings["invitation"]["font"]))}
    {select("Font nhấn",w.invitation.highlightFont,[["italic","Italic"],["roman","Roman"],["script","Script"]],v=>update(s=>s.invitation.highlightFont=v as Settings["invitation"]["highlightFont"]))}
+   {select("Chất liệu giấy",w.invitation.paper,[["linen","Linen"],["smooth","Giấy mịn"],["gold","Champagne"]],v=>update(s=>s.invitation.paper=v as Settings["invitation"]["paper"]))}
+   {select("Font nội dung",w.invitation.bodyFont,[["beVietnam","Be Vietnam Pro"],["system","System sans"],["serif","Georgia"]],v=>update(s=>s.invitation.bodyFont=v as Settings["invitation"]["bodyFont"]))}
+   {select("Khoảng cách",w.invitation.density,[["airy","Rộng thoáng"],["balanced","Cân bằng"],["compact","Gọn"]],v=>update(s=>s.invitation.density=v as Settings["invitation"]["density"]))}
    {range("Cỡ chữ nội dung",w.invitation.bodySize,13,18,1,v=>update(s=>s.invitation.bodySize=v))}
    {range("Tỉ lệ tiêu đề",w.invitation.typeScale,.85,1.2,.05,v=>update(s=>s.invitation.typeScale=v))}
    </fieldset>
@@ -52,12 +57,16 @@ export default function QuickSettings({w,onChange,onClose,onReplay,playing,onMus
    <fieldset><legend>Hero &amp; cánh hoa</legend>
    {select("Hero",w.effects.hero,[["cinematic","Cinematic"],["still","Ảnh tĩnh"],["film","Video"]],v=>update(s=>s.effects.hero=v as Settings["effects"]["hero"]))}
    {range("Thời gian một góc quay",w.effects.shotDuration,5,20,1,v=>update(s=>s.effects.shotDuration=v))}
+   {select("Chuyển động máy",w.effects.heroMotion,[["varied","Đa góc"],["push","Tiến"],["pull","Lùi"],["pan","Pan"],["static","Tĩnh"]],v=>update(s=>s.effects.heroMotion=v as Settings["effects"]["heroMotion"]))}
+   {range("Cường độ máy",w.effects.heroIntensity,0,16,1,v=>update(s=>s.effects.heroIntensity=v))}
    {range("Crossfade",w.effects.heroTransition,.3,2.5,.1,v=>update(s=>s.effects.heroTransition=v))}
    {select("Cánh hoa",w.effects.petals,[["rose","Hồng tươi"],["ivory","Trắng kem"],["gold","Vàng"],["none","Tắt"]],v=>update(s=>s.effects.petals=v as Settings["effects"]["petals"]))}
    {range("Mật độ hoa",w.effects.petalDensity,0,24,1,v=>update(s=>s.effects.petalDensity=v))}
    {range("Thời gian rơi",w.effects.petalSpeed,6,24,1,v=>update(s=>s.effects.petalSpeed=v))}
    {toggle("Hoa trên màn hình mở",w.effects.introPetals,v=>update(s=>s.effects.introPetals=v))}
    {toggle("Hoa ở Hero",w.effects.heroPetals,v=>update(s=>s.effects.heroPetals=v))}
+   {toggle("Nghiêng thiệp khi hover",w.effects.hoverTilt,v=>update(s=>s.effects.hoverTilt=v))}
+   {range("Handoff (giây)",w.effects.handoffDuration,.1,1.5,.05,v=>update(s=>s.effects.handoffDuration=v))}
    {toggle("Hiệu ứng khi cuộn",w.effects.scrollReveal,v=>update(s=>s.effects.scrollReveal=v))}
    </fieldset>
   </div>

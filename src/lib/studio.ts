@@ -7,7 +7,7 @@ import {themes,themeNames,coverStyles} from "./design-tokens";
 export {themes,themeNames};
 export const effectsSchema=z.object({
  opening:z.enum(["atelier","classic","instant"]),
- coverStyle:z.enum(coverStyles).default("envelope"),ceremonyStyle:z.enum(["suite","classic"]).default("suite"),
+ coverStyle:z.enum(coverStyles).default("envelope"),stageSurface:z.enum(["silk","linen","studio"]).default("silk"),motionProfile:z.enum(["refined","balanced","minimal"]).default("refined"),ceremonyStyle:z.enum(["suite","classic"]).default("suite"),
  openingEngine:z.enum(["auto","webgl","css"]).default("auto"),webglQuality:z.enum(["adaptive","low","high"]).default("adaptive"),webglCamera:z.enum(["dolly","orbit","overhead"]).default("dolly"),webglLighting:z.enum(["warm","neutral","dramatic"]).default("warm"),webglShadows:z.boolean().default(true),webglFps:z.union([z.literal(30),z.literal(60)]).default(30),
  openingDuration:z.number().min(.7).max(15),
  openingGesture:z.enum(["both","tap","drag"]).default("both"),openingSound:z.boolean().default(false),openingSoundVolume:z.number().min(0).max(1).default(.45),openingSoundStyle:z.enum(["paper","silk","wax"]).default("paper"),handoffDuration:z.number().min(.1).max(1.5).default(.55),
@@ -15,7 +15,7 @@ export const effectsSchema=z.object({
  petals:z.enum(["rose","ivory","gold","none"]),petalDensity:z.number().int().min(0).max(24),petalSpeed:z.number().min(6).max(24),introPetals:z.boolean(),heroPetals:z.boolean(),
  scrollReveal:z.boolean(),smoothScroll:z.boolean(),musicAutoplay:z.boolean(),musicVolume:z.number().min(0).max(1)
 });
-export const defaultEffects:z.infer<typeof effectsSchema>={opening:"atelier",coverStyle:"gatefold",ceremonyStyle:"suite",openingEngine:"auto",webglQuality:"adaptive",webglCamera:"dolly",webglLighting:"warm",webglShadows:true,webglFps:30,openingDuration:2.6,openingGesture:"both",openingSound:false,openingSoundVolume:0,openingSoundStyle:"paper",handoffDuration:.55,hero:"cinematic",shotDuration:9,heroTransition:1.4,heroEntrance:true,heroMotion:"varied",heroIntensity:6,heroVignette:42,heroGrading:"natural",heroLetterbox:false,hoverTilt:true,petals:"rose",petalDensity:10,petalSpeed:13,introPetals:true,heroPetals:true,scrollReveal:true,smoothScroll:false,musicAutoplay:true,musicVolume:.32};
+export const defaultEffects:z.infer<typeof effectsSchema>={opening:"atelier",coverStyle:"gatefold",stageSurface:"silk",motionProfile:"refined",ceremonyStyle:"suite",openingEngine:"auto",webglQuality:"adaptive",webglCamera:"dolly",webglLighting:"warm",webglShadows:true,webglFps:30,openingDuration:2.4,openingGesture:"both",openingSound:false,openingSoundVolume:0,openingSoundStyle:"paper",handoffDuration:.55,hero:"cinematic",shotDuration:9,heroTransition:1.4,heroEntrance:true,heroMotion:"varied",heroIntensity:4,heroVignette:42,heroGrading:"natural",heroLetterbox:false,hoverTilt:true,petals:"rose",petalDensity:8,petalSpeed:13,introPetals:true,heroPetals:true,scrollReveal:true,smoothScroll:false,musicAutoplay:true,musicVolume:.32};
 const invitationSchema=z.object({headline:str(100),subtitle:str(200),button:str(40),seal:str(6).min(1),paper:z.enum(["linen","smooth","gold"]),font:z.enum(["editorial","classic","modern"]),highlightFont:z.enum(["italic","roman","script"]).default("italic"),layout:z.enum(["auto","editorial","classic","modern"]).default("auto"),density:z.enum(["airy","balanced","compact"]).default("balanced"),frame:z.enum(["arch","square","rounded"]).default("arch"),typeScale:z.number().min(.85).max(1.2).default(1),bodySize:z.number().int().min(13).max(18).default(15),bodyFont:z.enum(["beVietnam","system","serif"]).default("beVietnam"),customPalette:z.boolean().default(false),pageColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#f8f5ee"),primaryColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#514331"),accent:z.string().regex(/^#[0-9a-fA-F]{6}$/)});
 export const designSchema=z.object({name:str(60).min(1),monogram:str(6).min(1).default("TU"),theme:z.enum(themes),invitation:invitationSchema,effects:effectsSchema});
 export type DesignPreset=z.infer<typeof designSchema>;
@@ -34,7 +34,7 @@ export const settingsSchema=z.object({
  demoQR:z.boolean().default(true),photoWall:z.boolean(),analytics:z.boolean()
 });
 export type Settings=z.infer<typeof settingsSchema>;
-export const defaultSettings:Settings=settingsSchema.parse({...wedding,theme:"couture",invitation:{headline:"Trân trọng kính mời",subtitle:"Đến dự lễ cưới của chúng mình",button:"Mở thiệp cưới",seal:"TU",paper:"linen",font:"editorial",accent:"#a57580"},photoWall:true,analytics:true});
+export const defaultSettings:Settings=settingsSchema.parse({...wedding,theme:"couture",invitation:{headline:"Trân trọng kính mời",subtitle:"Đến dự lễ cưới của chúng mình",button:"Mở thiệp cưới",seal:"TU",paper:"linen",font:"editorial",accent:"#ad806a"},photoWall:true,analytics:true});
 /** Preserve user-customized v1.2 content; update only the old default branding. */
 export function upgradeSettings(value:unknown):Settings{
  const p=settingsSchema.parse(value);
