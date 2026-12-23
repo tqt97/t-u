@@ -11,7 +11,7 @@ export const wedding = {
   hero: "/images/hero.webp",
   bridePhoto: "/images/bride.webp",
   groomPhoto: "/images/groom.webp",
-  music: {src:"/music/our-forever.mp3", title:"Our Forever", artist:"Original instrumental demo"},
+  music: {src:"/music/rose-couture.mp3", title:"Ngày đôi ta — Rose Couture", artist:"TU – hòa tấu Việt, bản gốc AI"},
   story: [
     {date:"Chương đầu",title:"Ngày ta gặp nhau",description:"Giữa những ngày bình thường, chúng mình đã tìm thấy một điều thật đặc biệt."},
     {date:"Chương hai",title:"Những ngày bên nhau",description:"Từ các cuộc hẹn nhỏ đến những chuyến đi xa, mỗi khoảnh khắc đều là một kỷ niệm."},

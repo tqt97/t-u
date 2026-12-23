@@ -1,0 +1,128 @@
+{
+  "release": "1.5.0",
+  "standard": {
+    "scope": "Final production build, default Chromium headless (no forced ANGLE backend)",
+    "lighthouseVersion": "13.9.1",
+    "fetchTime": "2026-12-23T22:04:52.671Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 60,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "lcpMs": 1215.94,
+      "cls": 0.00434,
+      "tbtMs": 45.5,
+      "speedIndexMs": 912.75
+    },
+    "initialScriptTransferBytes": 153379,
+    "longTasks": [
+      {
+        "url": "http://127.0.0.1:3013/_next/static/chunks/2tiodona1w9xv.js",
+        "duration": 141,
+        "startTime": 3312.754
+      },
+      {
+        "url": "http://127.0.0.1:3013/",
+        "duration": 135,
+        "startTime": 753.377
+      },
+      {
+        "url": "http://127.0.0.1:3013/",
+        "duration": 130,
+        "startTime": 623.377
+      }
+    ]
+  },
+  "forcedSoftwareRenderer": {
+    "scope": "Final production build, forced --use-angle=swiftshader",
+    "lighthouseVersion": "13.9.1",
+    "fetchTime": "2026-12-23T22:04:29.044Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "scores": {
+      "performance": 67,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 60,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "lcpMs": 916.94,
+      "cls": 0.00434,
+      "tbtMs": 8574.03,
+      "speedIndexMs": 4797.79
+    },
+    "initialScriptTransferBytes": 153379,
+    "longTasks": [
+      {
+        "url": "Unattributable",
+        "duration": 8468,
+        "startTime": 1000.4725
+      },
+      {
+        "url": "http://127.0.0.1:3012/_next/static/chunks/0j8ni_5_8h4jf.js",
+        "duration": 220,
+        "startTime": 9468.4725
+      },
+      {
+        "url": "http://127.0.0.1:3012/",
+        "duration": 208,
+        "startTime": 660.4725
+      },
+      {
+        "url": "Unattributable",
+        "duration": 102,
+        "startTime": 868.4725
+      }
+    ]
+  },
+  "earlierForcedSoftwareRenderer": {
+    "scope": "Earlier v1.5 build, forced --use-angle=swiftshader",
+    "lighthouseVersion": "13.9.1",
+    "fetchTime": "2026-12-23T22:02:56.352Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "scores": {
+      "performance": 61,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 60,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "lcpMs": 2690.37,
+      "cls": 0.00434,
+      "tbtMs": 8741.28,
+      "speedIndexMs": 6285.69
+    },
+    "initialScriptTransferBytes": 153275,
+    "longTasks": [
+      {
+        "url": "Unattributable",
+        "duration": 8601,
+        "startTime": 976.7175
+      },
+      {
+        "url": "http://127.0.0.1:3011/_next/static/chunks/2tiodona1w9xv.js",
+        "duration": 307,
+        "startTime": 9707.7175
+      },
+      {
+        "url": "http://127.0.0.1:3011/",
+        "duration": 176,
+        "startTime": 800.7175
+      },
+      {
+        "url": "Unattributable",
+        "duration": 101,
+        "startTime": 698.7175
+      }
+    ]
+  },
+  "note": "Same mobile simulated throttling profile. Forced software graphics introduces a large unattributable long task; score depends on browser/driver and test conditions. Initial cover only; SEO intentionally noindex. No WebGL loaded until click."
+}

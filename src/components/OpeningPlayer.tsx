@@ -15,5 +15,5 @@ export default function OpeningPlayer({w,onFinish,onFallback}:{w:Settings;onFini
   void import("./WebGLInvitation").then(m=>{if(active){clearTimeout(deadline);setPlayer(()=>m.default)}}).catch(fallback);
   return()=>{active=false;clearTimeout(deadline)};
  },[]);
- return Player?<Player w={w} onFinish={onFinish} onFallback={onFallback}/>:<div className="webgl-preparing" role="status">Đang chuẩn bị cảnh 3D… <button onClick={onFallback} className="button outline">Mở theo kiểu nhẹ</button></div>;
+ return Player?<Player w={w} onFinish={onFinish} onFallback={onFallback}/>:null;
 }

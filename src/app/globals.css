@@ -221,3 +221,111 @@
 .cinema-stage .cinema-shot.current.fading{animation:cinema-crossfade var(--crossfade,1.4s) ease-out both}
 .cinema-stage .cinema-shot.outgoing img{animation-play-state:paused}
 .cinema-stage.paused .cinema-shot.current.fading{animation-play-state:paused}
+
+/* v1.5 Signature: one palette and a consistent typography/layout system. */
+.wedding-root{background:var(--paper);color:var(--ink);font:400 var(--body-size,15px)/1.8 var(--sans);--section-gap:clamp(70px,9vw,132px);--card-radius:3px}
+.wedding-root.font-modern{--serif:"Be Vietnam Pro",Arial,sans-serif}
+.wedding-root.font-classic{--serif:Georgia,"Times New Roman",serif}
+.wedding-root.highlight-roman{--highlight-style:normal;--highlight-font:var(--serif)}
+.wedding-root.highlight-italic{--highlight-style:italic;--highlight-font:var(--serif)}
+.wedding-root.highlight-script{--highlight-style:italic;--highlight-font:"Cormorant Garamond Variable",Georgia,serif}
+.wedding-root.density-airy{--section-gap:clamp(90px,12vw,172px)}
+.wedding-root.density-compact{--section-gap:clamp(45px,6vw,86px)}
+.wedding-root .section{padding-block:var(--section-gap)}
+.wedding-root .section-title h2{font-size:clamp(36px,calc(5.3vw * var(--type-scale,1)),calc(74px * var(--type-scale,1)));line-height:1.06;letter-spacing:-.027em;text-wrap:balance}
+.wedding-root .hero-copy h1{font-family:var(--highlight-font,var(--serif));font-style:var(--highlight-style,italic);font-size:clamp(51px,calc(9vw * var(--type-scale,1)),calc(139px * var(--type-scale,1)));letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+.wedding-root .couple-grid h3,.wedding-root .closing-copy h2,.wedding-root .closing-copy h3,.wedding-root .wish-list p,.wedding-root .hero-tagline,.wedding-root .intro-inner h1{font-family:var(--highlight-font,var(--serif));font-style:var(--highlight-style,italic)}
+.wedding-root .couple-grid h3{font-size:clamp(31px,calc(5vw * var(--type-scale,1)),calc(58px * var(--type-scale,1)))}
+.wedding-root .section-title p,.wedding-root .timeline p,.wedding-root .date-sub,.wedding-root .event-card p,.wedding-root .form-card>p{font-size:var(--body-size,15px);line-height:1.75}
+.wedding-root .eyebrow,.wedding-root .timeline article>span{color:color-mix(in srgb,var(--gold) 48%,var(--ink))}
+.wedding-root .ornament{color:var(--gold)}.wedding-root .ornament i{background:var(--border)}
+.wedding-root .story-section,.wedding-root .rsvp-section,.wedding-root .ceremony-section,.wedding-root .gift-section{background:color-mix(in srgb,var(--paper) 82%,var(--olive) 8%)}
+.wedding-root .gift-section{background:linear-gradient(145deg,var(--ivory),color-mix(in srgb,var(--paper) 85%,var(--gold)))}
+.wedding-root .calendar,.wedding-root .event-card,.wedding-root .gift-card,.wedding-root .form-card,.wedding-root .music-control,.wedding-root .audio-notice{background:var(--ivory);border-color:var(--border);color:var(--olive);border-radius:var(--card-radius)}
+.wedding-root .music-control{border-radius:100px}
+.wedding-root .record{background:repeating-radial-gradient(circle,var(--olive) 0 3px,color-mix(in srgb,var(--olive) 80%,white) 4px,var(--olive) 5px);color:#fff}
+.wedding-root .event-card:before{border-color:var(--border)}
+.wedding-root .timeline{border-color:var(--border)}.wedding-root .timeline article:before{background:var(--gold);border-color:var(--paper);outline-color:var(--gold)}
+.wedding-root .calendar-grid .weekday,.wedding-root .status{color:var(--muted)}
+.wedding-root .form-card label:not(.choice)>input,.wedding-root .form-card textarea,.wedding-root .form-card select{background:color-mix(in srgb,var(--ivory) 90%,white);border-color:var(--border);font-size:max(16px,var(--body-size,15px))}
+.wedding-root .choice.selected{background:color-mix(in srgb,var(--paper) 85%,var(--gold));border-color:var(--gold)}
+.wedding-root .button.dark,.wedding-root .tu-intro .open-button{background:var(--olive);border-color:var(--olive);color:white}
+.wedding-root .button.dark:hover{background:color-mix(in srgb,var(--olive) 80%,black)}
+.wedding-root .button.outline{border-color:var(--border);color:var(--olive)}
+.wedding-root .button.outline:hover{background:color-mix(in srgb,var(--paper) 85%,var(--gold))}
+.wedding-root footer{background:var(--paper)}
+.wedding-root .hero,.wedding-root .cinema-stage{background:var(--olive)}
+.wedding-root .hero-shade{background:linear-gradient(180deg,color-mix(in srgb,var(--olive) 48%,transparent),transparent 27%,color-mix(in srgb,var(--ink) 62%,transparent))}
+.wedding-root .closing-shade{background:color-mix(in srgb,var(--olive) 60%,transparent)}
+.wedding-root .hero-copy .eyebrow,.wedding-root .closing-copy .eyebrow,.wedding-root .closing-copy .monogram,.wedding-root .hero-copy h1 span,.wedding-root .hero-nav .monogram{color:color-mix(in srgb,var(--gold) 22%,white)}
+.wedding-root .hero-line{background:color-mix(in srgb,var(--gold) 25%,white)}
+.wedding-root .gallery-photo{background:var(--border)}
+.wedding-root .portrait{border-radius:50% 50% 2px 2px}
+.wedding-root.frame-square .portrait{border-radius:0}.wedding-root.frame-rounded .portrait{border-radius:18px}
+.wedding-root.layout-classic{--card-radius:12px}.layout-classic .section-title{max-width:850px}.layout-classic .story-section{grid-template-columns:1fr;max-width:none;text-align:center}.layout-classic .story-image{min-height:0;aspect-ratio:16/6;max-height:570px}.layout-classic .story-content{max-width:850px;margin:auto;padding-block:var(--section-gap);width:100%}.layout-classic .story-content .section-title{text-align:center}.layout-classic .story-content .ornament{justify-content:center}.layout-classic .timeline{text-align:left;max-width:560px;margin:auto}.layout-classic .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,clamp(180px,29vw,350px))}.layout-classic .gallery-photo{grid-area:auto;border-radius:12px}
+.wedding-root.layout-modern{--card-radius:0}.layout-modern .hero-copy{text-align:left;align-items:flex-start;margin-inline:auto;width:min(90%,1120px)}.layout-modern .hero-line{margin-inline:0}.layout-modern .hero-copy h1 span{display:inline;font-size:.6em;margin-inline:.12em}.layout-modern .couple-grid{max-width:1040px;grid-template-columns:1fr 48px 1fr}.layout-modern .story-section{grid-template-columns:1fr 1fr}.layout-modern .story-image{order:2}.layout-modern .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,clamp(160px,26vw,320px))}.layout-modern .gallery-photo{grid-area:auto}.layout-modern .section-title{text-align:left;max-width:1040px}.layout-modern .section-title .ornament{justify-content:flex-start}
+.wedding-root .intro-inner h1{color:var(--olive);font-size:clamp(34px,calc(5.8vw * var(--type-scale,1)),calc(72px * var(--type-scale,1)));line-height:1.03}
+.wedding-root .intro-inner .eyebrow,.wedding-root .intro-footer,.wedding-root .music-hint,.wedding-root .intro-top .eyebrow{color:color-mix(in srgb,var(--olive) 80%,var(--gold))}
+.wedding-root .intro-top .monogram{color:color-mix(in srgb,var(--gold) 68%,var(--ink))}
+.wedding-root .intro-paper:before{border-color:color-mix(in srgb,var(--gold) 48%,transparent);inset:clamp(10px,2vw,25px)}
+.wedding-root .tu-intro .tu-paper{background-color:var(--scene);background-image:radial-gradient(ellipse at 47% 30%,#fff6,transparent 70%),url('/textures/linen-stage.webp')}
+.wedding-root.paper-smooth .tu-intro .tu-paper{background-image:radial-gradient(ellipse at 30% 15%,#fff9,transparent 72%)}
+.wedding-root .invitation-card{background-image:url('/textures/paper-grain.webp'),linear-gradient(145deg,var(--ivory),var(--paper));color:var(--olive)}
+.wedding-root .invite-card-frame{border-color:var(--gold);outline-color:var(--border);outline-offset:-7px}
+.wedding-root .card-monogram,.wedding-root .invite-card-frame em{color:var(--gold)}
+.wedding-root .envelope-camera:before{filter:none;background:transparent;box-shadow:15px 26px 30px color-mix(in srgb,var(--ink) 29%,transparent),2px 7px 10px #241b1940;opacity:1}
+.wedding-root .paper-back{box-shadow:0 3px 1px var(--env-dark),0 6px 12px #332b2038,inset 0 0 0 1px #fff5}
+.wedding-root .flap-face{filter:none;box-shadow:inset 0 2px 3px #fff9}
+.wedding-root .flap-face:after{content:"";position:absolute;inset:3% 2% 0;clip-path:polygon(0 0,100% 0,51% 99%,49% 99%);border-top:1px solid #fff5;background:linear-gradient(157deg,transparent 55%,#00000012)}
+.wedding-root .wax-seal{box-shadow:2px 6px 7px #36210e65,inset 2px 3px 5px #f9dba270,inset -3px -4px 6px #41240d63}
+.wedding-root .seal-target.gesture-enabled{touch-action:none;cursor:grab}.wedding-root .dragging .seal-target{cursor:grabbing}
+.dragging .envelope-camera,.dragging .physical-flap,.dragging .wax-seal,.dragging .invitation-card{animation-duration:var(--open-time);animation-delay:var(--drag-delay,0s);animation-fill-mode:both;animation-play-state:paused;animation-timing-function:linear}
+.dragging .envelope-camera{animation-name:camera-open}.dragging .physical-flap{animation-name:flap-open}.dragging .wax-seal{animation-name:seal-release}.dragging .invitation-card{animation-name:card-draw}
+.is-opening .envelope-camera,.is-opening .physical-flap,.is-opening .wax-seal,.is-opening .invitation-card{animation-delay:var(--drag-delay,0s)}
+.intro-opening{animation:none;pointer-events:none}
+.opening-busy .intro-pause{display:none}
+.opening-busy .open-button:disabled{opacity:1;pointer-events:none}
+.opening-busy .tu-petals{opacity:0;transition:opacity .25s}
+.cover-exit{opacity:0;transition:opacity var(--handoff,.55s) ease;pointer-events:none}
+.webgl-opening{transition:opacity .35s ease}.webgl-scene{opacity:1}
+.wedding-root .webgl-skip{background:var(--ivory);color:var(--olive);border-color:var(--border)}
+.webgl-opening-caption{color:var(--olive)}
+.wedding-root .intro-pause{color:var(--olive);border-color:var(--border);background:var(--ivory)}
+.wedding-root .is-revealed{animation:signature-reveal .55s cubic-bezier(.22,.61,.36,1) both}
+@keyframes signature-reveal{from{opacity:.75;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.demo-qr-label{font-size:11px;font-weight:600;color:var(--olive);border:1px solid var(--border);padding:4px 10px;margin-top:3px}
+.gift-qr.demo-qr{background:white;border:1px solid var(--border);padding:10px}
+.studio-palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+.studio-palette-option{border:1px solid var(--border);padding:8px;text-align:left;display:grid;gap:6px;font-size:11px;background:white}
+.studio-palette-option[aria-pressed=true]{outline:2px solid var(--olive);outline-offset:1px}
+.studio-palette-swatch{display:flex;height:24px;border:1px solid #ddd}.studio-palette-swatch i{flex:1}
+.studio-layout-preview{padding:20px;text-align:center;background:var(--paper);color:var(--olive);display:grid;gap:13px;border-top:1px solid var(--border)}
+.studio-layout-preview h3{font-size:clamp(23px,3vw,42px)}.studio-layout-preview .mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.studio-layout-preview .mini-cards span{padding:12px;background:var(--ivory);border:1px solid var(--border)}
+@media(max-width:760px){
+ .wedding-root .section-title h2{font-size:clamp(36px,calc(9.5vw * var(--type-scale,1)),54px)}
+ .wedding-root .hero-copy h1{font-size:clamp(50px,calc(14vw * var(--type-scale,1)),90px)}
+ .wedding-root .couple-grid h3{font-size:clamp(25px,calc(7.8vw * var(--type-scale,1)),44px)}
+ .wedding-root.layout-modern .hero-copy{text-align:center;align-items:center}.layout-modern .hero-copy h1 span{display:block}.layout-modern .hero-line{margin-inline:auto}.layout-modern .story-section{grid-template-columns:1fr}.layout-modern .story-image{order:0}.layout-modern .couple-grid{grid-template-columns:1fr 24px 1fr}.layout-classic .story-image{aspect-ratio:5/4}
+ .wedding-root .intro-inner h1{font-size:clamp(32px,calc(10vw * var(--type-scale,1)),51px)}
+ .wedding-root .physical-envelope{width:min(83vw,490px,72vh)}
+ .wedding-root .intro-inner p{font-size:13px}
+ .wedding-root .hero-copy{margin-top:8vh}
+}
+@media(max-width:600px) and (orientation:portrait){.wedding-root .tu-intro .tu-paper{background-image:radial-gradient(ellipse at 47% 30%,#fff6,transparent 70%),url('/textures/linen-mobile.webp')}.wedding-root.paper-smooth .tu-intro .tu-paper{background-image:radial-gradient(ellipse at 30% 15%,#fff9,transparent 72%)}}
+@media(max-height:580px) and (orientation:landscape){.wedding-root .intro-inner h1{font-size:32px}.wedding-root .physical-envelope{width:min(100%,58vh,360px)}.wedding-root .intro-inner p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.cover-exit{transition:none}.wedding-root .is-revealed{animation:none}}
+.wedding-root.layout-modern .gallery-grid,.wedding-root.layout-classic .gallery-grid{grid-auto-rows:clamp(160px,25vw,330px)}
+.wedding-root.bodyfont-system{--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wedding-root.bodyfont-serif{--sans:Georgia,"Times New Roman",serif}
+.wedding-root .envelope-camera:before{inset:0;filter:blur(13px);background:color-mix(in srgb,var(--ink) 72%,transparent);box-shadow:none;opacity:.29;transform:translate3d(7px,18px,-10px) scale(.975)}
+.wedding-root .physical-envelope .wax-seal{border-radius:48% 51% 46% 53% / 51% 46% 54% 47%;background:radial-gradient(ellipse at 30% 17%,#fff8,transparent 36%),radial-gradient(circle,var(--wax-light) 45%,var(--wax-dark) 52%,var(--wax-light) 60%,var(--wax-dark) 68%,var(--wax-light) 73%)}
+.wedding-root .wax-seal span{border-color:#fff3;box-shadow:inset 0 1px 2px #482b2133}
+/* Preview must stay inside its own grid row; tall sticky preview can cover following controls. */
+.studio-design-preview{position:relative;top:auto;min-width:0}
+/* Preserve interpolation at the exact release point; don't jump between easing curves. */
+.dragging .envelope-camera{animation-timing-function:cubic-bezier(.25,.55,.25,1)}
+.dragging .physical-flap{animation-timing-function:cubic-bezier(.36,.1,.2,1)}
+.dragging .wax-seal{animation-timing-function:ease-in-out}
+.dragging .invitation-card{animation-timing-function:cubic-bezier(.24,.64,.22,1)}
+.dragging .opening-classic .envelope-camera{animation:none}
+.dragging .opening-classic .invitation-card{animation-name:card-classic}

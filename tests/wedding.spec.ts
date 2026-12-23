@@ -1,4 +1,9 @@
-import {test,expect} from "@playwright/test";
+import {test,expect,type Page} from "@playwright/test";
+async function useEnvelope(page:Page){
+ await page.evaluate(async()=>{const {settings}=await (await fetch("/api/settings")).json();settings.effects.coverStyle="envelope";localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]}))});
+ await page.reload();
+}
+
 import QRCode from "qrcode";
 import {Workbook} from "exceljs";
 test("invitation, gallery, music, RSVP and guestbook demo",async({page})=>{
@@ -92,7 +97,7 @@ test("Studio publishes fullscreen invitation, imports guests, seats and check-in
  await expect(page.getByRole("status")).toHaveText("Đã cập nhật.");
  await page.goto("/");
  await expect(page.locator(".wedding-root")).toHaveClass(/theme-emerald/);
- await expect(page.locator(".seal")).toHaveText("QT");
+ await expect(page.locator(".art-medallion")).toHaveText("QT");
  await expect(page.locator(".intro-screen img")).toHaveCount(0);
  await page.goto("/studio");
  await page.getByRole("button",{name:"Khách & Import"}).click();
@@ -157,8 +162,8 @@ test("Excel XLSX import",async({page})=>{
 
 test("TU physical envelope, theme presets, effects and no early portraits",async({page})=>{
  await page.emulateMedia({reducedMotion:"no-preference"});
- await page.goto("/");await expect(page.locator(".wax-seal")).toHaveText("TU");await expect(page.locator(".tu-intro img")).toHaveCount(0);await expect(page.locator(".physical-flap")).toBeVisible();
- await expect(page.locator(".tu-petals i")).toHaveCount(12);
+ await page.goto("/");await useEnvelope(page);await expect(page.locator(".wax-seal")).toHaveText("TU");await expect(page.locator(".tu-intro img")).toHaveCount(0);await expect(page.locator(".physical-flap")).toBeVisible();
+ await expect(page.locator(".tu-petals i")).toHaveCount(10);
  await page.goto("/studio");await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
  await page.getByLabel("Theme",{exact:true}).selectOption("rose");await page.getByLabel("Kiểu mở").selectOption("instant");
  await page.getByLabel("Hiệu ứng Hero").selectOption("still");await page.getByLabel("Loại cánh hoa").selectOption("none");
@@ -185,10 +190,11 @@ test("local media larger than 2MB persists outside localStorage",async({page})=>
 test("real motion opens via wax seal and cinematic shot changes",async({page})=>{
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto("/studio");await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
- await page.getByLabel("Engine mở thiệp").selectOption("css");await page.getByLabel("Thời gian mở (giây)").fill("1.2");await page.getByLabel("Thời gian một góc quay (giây)").fill("5");
+ await page.getByLabel("Kiểu màn hình mở").selectOption("envelope");await page.getByLabel("Engine mở thiệp").selectOption("css");await page.getByLabel("Thời gian mở (giây)").fill("1.2");await page.getByLabel("Thời gian một góc quay (giây)").fill("5");
  await page.getByRole("button",{name:"Xuất bản"}).click();await expect(page.getByRole("status")).toHaveText("Đã cập nhật.");
  await page.goto("/");await page.getByRole("button",{name:"Chạm dấu sáp để mở thiệp"}).click();
  await expect(page.locator(".physical-envelope")).toHaveClass(/is-opening/);
+ await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:20000});
  await expect(page.locator("#hero-title")).toBeVisible({timeout:15000});
  await expect(page.locator(".cinema-shot.current")).toHaveClass(/shot-0/);
  await expect(page.locator(".cinema-shot.current")).toHaveClass(/shot-1/,{timeout:10000});
@@ -200,7 +206,7 @@ test("Three.js loads only on opening, renders real canvas and releases it",async
  await page.emulateMedia({reducedMotion:"no-preference"});
  const scripts:string[]=[];page.on("request",r=>{if(r.resourceType()==="script")scripts.push(r.url())});
  await page.goto("/");
- await page.evaluate(async()=>{const {settings}=await (await fetch("/api/settings")).json();settings.effects.openingDuration=4;settings.effects.webglQuality="low";localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]}))});
+ await page.evaluate(async()=>{const {settings}=await (await fetch("/api/settings")).json();settings.effects.coverStyle="envelope";settings.effects.openingDuration=4;settings.effects.webglQuality="low";localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]}))});
  await page.reload();await expect(page.locator(".physical-envelope")).toBeVisible();
  await expect(page.locator("canvas")).toHaveCount(0);
  const count=scripts.length;
@@ -209,6 +215,7 @@ test("Three.js loads only on opening, renders real canvas and releases it",async
  expect(scripts.length).toBeGreaterThan(count);
  await expect(page.locator("canvas.invitation-webgl-canvas")).toBeVisible();
  await expect(page.getByRole("button",{name:"Bỏ qua hiệu ứng"})).toBeVisible();
+ await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:20000});
  await expect(page.locator("#hero-title")).toBeVisible({timeout:15000});
  await expect(page.locator("canvas.invitation-webgl-canvas")).toHaveCount(0);
 });
@@ -216,9 +223,79 @@ test("Three.js loads only on opening, renders real canvas and releases it",async
 test("WebGL unsupported falls back to CSS and still opens",async({page})=>{
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type.includes("webgl"))return null;return Reflect.apply(original,this,[type,...args])} as typeof original});
- await page.goto("/");
+ await page.goto("/");await useEnvelope(page);
  await page.getByRole("button",{name:"Mở thiệp cưới"}).click();
  await expect(page.locator(".physical-envelope")).toHaveClass(/is-opening/,{timeout:10000});
+ await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:20000});
  await expect(page.locator("#hero-title")).toBeVisible({timeout:10000});
+ await expect(page.locator("canvas.invitation-webgl-canvas")).toHaveCount(0);
+});
+
+test("Signature theme changes full page layout, type, color and demo QR",async({page})=>{
+ await page.goto("/studio");await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
+ await page.getByLabel("Theme",{exact:true}).selectOption("peony");await page.getByLabel("Layout toàn trang").selectOption("modern");await page.getByLabel("Kiểu thiệp lễ cưới").selectOption("classic");await page.getByLabel("Cỡ chữ nội dung (px)").fill("17");await page.getByLabel("Kiểu mở").selectOption("instant");
+ await page.getByRole("button",{name:"Xuất bản"}).click();await expect(page.getByRole("status")).toHaveText("Đã cập nhật.");
+ await page.goto("/");await expect(page.locator(".wedding-root")).toHaveClass(/theme-peony.*layout-modern/);await page.getByRole("button",{name:"Mở thiệp cưới"}).click();await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:15000});
+ await expect(page.locator(".wedding-root")).toHaveCSS("font-size","17px");await expect(page.locator(".event-card").first()).toHaveCSS("background-color","rgb(255, 250, 250)");await expect(page.getByText("QR DEMO · KHÔNG THANH TOÁN")).toHaveCount(2);
+});
+test("Signature drag directly moves paper and opens with no preparation popup",async({page},testInfo)=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.goto("/");await useEnvelope(page);const seal=page.getByRole("button",{name:"Chạm dấu sáp để mở thiệp"});await expect(seal).toBeEnabled({timeout:12000});const box=(await seal.boundingBox())!;
+ const x=box.x+box.width/2,y=box.y+box.height/2;
+ if(testInfo.project.name==="mobile"){
+  const cdp=await page.context().newCDPSession(page);await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y}]});
+  await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x,y:y-95}]});await expect(page.locator(".envelope-interaction")).toHaveClass(/dragging/);
+  await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x,y:y-175}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();
+ }else{await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y-95,{steps:10});await expect(page.locator(".envelope-interaction")).toHaveClass(/dragging/);await page.mouse.move(x,y-175,{steps:10});await page.mouse.up();}
+ await expect(page.locator(".webgl-preparing")).toHaveCount(0);await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:20000});await expect(page.locator("#hero-title")).toBeVisible();
+});
+
+test("Rose Couture local live settings, five covers, save and reopen",async({page})=>{
+ await page.goto("/");
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-couture/);
+ await expect(page.locator(".cover-gatefold")).toBeVisible();
+ await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
+ const panel=page.getByRole("region",{name:"Tinh chỉnh giao diện"});
+ await expect(panel).toBeVisible();
+ for(const [name,style] of [["Silk Ribbon","ribbon"],["Vellum Reveal","vellum"],["Couture Folio","folio"],["Wax Envelope 3D","envelope"],["Rose Gatefold","gatefold"]]){
+  await panel.getByRole("button",{name:new RegExp(name)}).click();
+  await expect(page.locator(style==="envelope"?".physical-envelope":".cover-"+style)).toBeVisible();
+ }
+ await panel.getByLabel("Theme",{exact:true}).selectOption("peony");
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-peony/);
+ await panel.getByRole("button",{name:"Lưu",exact:true}).click();
+ await expect(panel.locator(".quick-footer [role=status]")).toContainText("Đã lưu");
+ await page.reload();
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-peony/);
+ await page.getByRole("button",{name:"Mở thiệp cưới"}).click();
+ await expect(page.locator(".ceremony-suite .paper-event")).toHaveCount(2);
+ await expect(page.locator(".paper-event").first()).toContainText("Lễ");
+ await expect(page.locator(".couture-music")).toHaveText("");
+ await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
+ await panel.getByRole("button",{name:"Xem lại màn hình mở thiệp"}).click();
+ await expect(page.locator(".cover-gatefold")).toBeVisible();
+ await page.goto("/studio");await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
+ await expect(page.getByLabel("Theme",{exact:true})).toHaveValue("peony");
+});
+test("live mode ignores local settings and hides quick settings",async({page,request})=>{
+ const data=await (await request.get("/api/settings")).json();
+ await page.addInitScript(settings=>localStorage.setItem("qu-studio-v12",JSON.stringify({settings:{...settings,theme:"noir"}})),data.settings);
+ await page.route("**/api/settings",route=>route.fulfill({json:{...data,mode:"live"}}));
+ await page.goto("/");
+ await expect(page.getByRole("button",{name:"Mở thiệp cưới"})).toBeEnabled();
+ await expect(page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true})).toHaveCount(0);
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-couture/);
+});
+test("new folio opens smoothly without foley or WebGL request",async({page})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.goto("/");
+ await page.evaluate(async()=>{const {settings}=await (await fetch("/api/settings")).json();settings.effects.coverStyle="folio";settings.effects.openingDuration=.7;settings.effects.musicAutoplay=false;settings.effects.openingSound=true;localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]}))});
+ await page.reload();
+ const requests:string[]=[];page.on("request",r=>requests.push(r.url()));
+ await page.getByRole("button",{name:"Mở thiệp cưới"}).click();
+ await expect(page.locator(".cover-folio")).toHaveClass(/artwork-opening/);
+ await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:15000});
+ await expect(page.locator("#hero-title")).toBeVisible();
+ expect(requests.some(r=>r.includes("/music/open-"))).toBe(false);
  await expect(page.locator("canvas.invitation-webgl-canvas")).toHaveCount(0);
 });

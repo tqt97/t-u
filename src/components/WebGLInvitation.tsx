@@ -2,6 +2,7 @@
 import {useEffect,useRef} from "react";
 import * as THREE from "three";
 import type {Settings} from "@/lib/studio";
+import {palettes} from "@/lib/design-tokens";
 import {openingPose,smoothStep} from "@/lib/opening-timeline";
 
 export interface WebGLInvitationProps{w:Settings;onFinish:()=>void;onFallback:()=>void}
@@ -15,10 +16,10 @@ function paperGrain(){
 }
 function cardPrint(w:Settings){
  const c=document.createElement("canvas");c.width=1024;c.height=640;const ctx=c.getContext("2d")!;
- const bg=ctx.createLinearGradient(0,0,1024,640);bg.addColorStop(0,"#fffdf5");bg.addColorStop(1,"#f1e5d1");ctx.fillStyle=bg;ctx.fillRect(0,0,1024,640);
+ const bg=ctx.createLinearGradient(0,0,1024,640);bg.addColorStop(0,palettes[w.theme].surface);bg.addColorStop(1,palettes[w.theme].paper);ctx.fillStyle=bg;ctx.fillRect(0,0,1024,640);
  const accent=w.invitation.accent;ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.strokeRect(36,36,952,568);ctx.lineWidth=1;ctx.strokeRect(47,47,930,546);
- ctx.fillStyle="#836636";ctx.textAlign="center";ctx.fillText("✧",512,117);ctx.font="italic 132px Georgia";ctx.fillText(w.monogram,512,238,650);
- ctx.font="24px Arial";ctx.fillText("THE WEDDING OF",512,320);ctx.fillStyle="#513b23";ctx.font="italic 66px Georgia";ctx.fillText(w.groom+" & "+w.bride,512,413,860);ctx.font="26px Arial";ctx.fillText(w.dateLabel,512,496,700);ctx.fillStyle=accent;ctx.font="34px Georgia";ctx.fillText("✧",512,552);
+ ctx.fillStyle=w.invitation.accent;ctx.textAlign="center";ctx.fillText("✧",512,117);ctx.font="italic 132px Georgia";ctx.fillText(w.monogram,512,238,650);
+ ctx.font="24px Arial";ctx.fillText("THE WEDDING OF",512,320);ctx.fillStyle=palettes[w.theme].primary;ctx.font="italic 66px Georgia";ctx.fillText(w.groom+" & "+w.bride,512,413,860);ctx.font="26px Arial";ctx.fillText(w.dateLabel,512,496,700);ctx.fillStyle=accent;ctx.font="34px Georgia";ctx.fillText("✧",512,552);
  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;return tx;
 }
 function stampPrint(text:string){
@@ -59,8 +60,10 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    mesh(new THREE.BoxGeometry(W,H,.05),back,envelope,0,0,0);
    mesh(new THREE.BoxGeometry(W-.06,H-.06,.018),liner,envelope,0,0,.035);
    const card=new THREE.Group();envelope.add(card);const face=own(new THREE.MeshStandardMaterial({map:own(cardPrint(w)),roughness:.82,metalness:0}));
-   const cardEdge=paper("#e5d5b6");
-   mesh(new THREE.BoxGeometry(W-.46,H-.36,.052),[cardEdge,cardEdge,cardEdge,cardEdge,face,cardEdge],card);
+   const cardEdge=paper(palettes[w.theme].line);
+   const cardGeo=new THREE.BoxGeometry(W-.46,H-.36,.052,12,10,1);
+   const cardPositions=cardGeo.attributes.position;const cardBase=Float32Array.from(cardPositions.array);
+   mesh(cardGeo,[cardEdge,cardEdge,cardEdge,cardEdge,face,cardEdge],card);
    card.position.set(0,0,.079);
    panel([[-W/2,H/2],[-W/2,-H/2],[.06,-.2]],light,envelope,.125);
    panel([[W/2,H/2],[W/2,-H/2],[-.06,-.2]],back,envelope,.14);
@@ -70,7 +73,7 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    // A subtly darker crease across the actual hinge.
    mesh(new THREE.BoxGeometry(W,.025,.016),middle,flap,0,0,.025);
    const seal=new THREE.Group();seal.position.set(0,-H*.15,.31);envelope.add(seal);
-   const wax=own(new THREE.MeshStandardMaterial({color:color("--wax-light","#b98c52"),roughness:.34,metalness:.36}));
+   const wax=own(new THREE.MeshPhysicalMaterial({color:color("--wax-light","#b98c52"),roughness:.38,metalness:.22,clearcoat:.35,clearcoatRoughness:.39}));
    const waxDark=own(new THREE.MeshStandardMaterial({color:color("--wax-dark","#76512b"),roughness:.44,metalness:.25}));
    const outline: [number,number][]=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2;const rad=.47+.018*Math.sin(a*7)+.012*Math.cos(a*11);outline.push([rad*Math.cos(a),rad*Math.sin(a)])}
    mesh(new THREE.ExtrudeGeometry(shape(outline),{depth:.07,bevelEnabled:true,bevelThickness:.035,bevelSize:.045,bevelSegments:3,steps:1}),wax,seal);
@@ -84,24 +87,31 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    key.shadow.mapSize.set(low?512:1024,low?512:1024);key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-.001;key.shadow.normalBias=.025;key.shadow.radius=3;scene.add(key);
    const rim=new THREE.DirectionalLight(0xffffff,.75);rim.position.set(4,-2,4);scene.add(rim);
    const baseDistance=()=>Math.max(7.35,6.6/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect));
+   const coverWidth=target.closest(".tu-paper")?.querySelector<HTMLElement>(".physical-envelope")?.offsetWidth||0;
+   const coverDistance=()=>coverWidth?W*target.clientWidth/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect*coverWidth):baseDistance();
    const resize=()=>{const width=target.clientWidth,height=target.clientHeight;if(!width||!height)return;cam.aspect=width/height;cam.updateProjectionMatrix();const maxPixels=low?320_000:1_200_000;r.setPixelRatio(Math.min(maxRatio,Math.sqrt(maxPixels/(width*height))));r.setSize(width,height,false)};resize();observer=new ResizeObserver(resize);observer.observe(target);
-   const duration=w.effects.openingDuration*1000;let start=performance.now();let last=-Infinity;
+   const duration=w.effects.openingDuration*1000;let start=performance.now();let last=-Infinity;let slowFrames=0;let adapted=false;
    const draw=(now:number)=>{
     if(ended)return;
     try{
      const t=Math.min(1,(now-start)/duration);const pose=openingPose(t);
      if(now-last>=1000/w.effects.webglFps-2||t===1){
+      if(last!==-Infinity&&now-last>80)slowFrames++;else slowFrames=Math.max(0,slowFrames-1);
+      if(!adapted&&w.effects.webglQuality==="adaptive"&&slowFrames>=4){adapted=true;r.setPixelRatio(Math.max(.45,r.getPixelRatio()*.75));r.setSize(target.clientWidth,target.clientHeight,false);r.shadowMap.enabled=false;}
       last=now;
-      const base=baseDistance(),orbit=w.effects.webglCamera==="orbit",top=w.effects.webglCamera==="overhead";
+      const base=THREE.MathUtils.lerp(coverDistance(),baseDistance(),smoothStep(0,.6,t)),orbit=w.effects.webglCamera==="orbit",top=w.effects.webglCamera==="overhead";
       envelope.rotation.set(top?0:-.09*(1-pose.lift),orbit ? .12*Math.sin(t*Math.PI):0,-.035*(1-pose.extract));
       seal.position.set(.28*pose.seal,-H*.15+.35*pose.seal,.31+.85*pose.seal);seal.rotation.z=pose.seal*.4;seal.scale.setScalar(1-.16*pose.seal);seal.visible=pose.seal<.98;
       flap.rotation.x=-Math.PI*.98*pose.hinge;
       card.position.y=2.35*pose.extract-.62*pose.lift;card.position.z=.079+.67*pose.lift;card.rotation.x=-.04*pose.lift;
+      const bend=.12*Math.sin(Math.PI*pose.extract)*(1-pose.lift);
+      for(let i=0;i<cardPositions.count;i++){const y=cardBase[i*3+1];cardPositions.setZ(i,cardBase[i*3+2]+bend*(y/(H/2))**2)}
+      cardPositions.needsUpdate=true;cardGeo.computeVertexNormals();
       const dolly=1-.1*smoothStep(.02,.33,t)+.12*pose.extract-.08*pose.lift;
       const aimY=.55*pose.extract+.55*pose.lift;
       cam.position.set(orbit?1.45*Math.sin(t*Math.PI):top?0:.48*(1-pose.lift),top?aimY:aimY-.30*(1-pose.lift),base*dolly);
       cam.lookAt(0,aimY,0);
-      r.render(scene,cam);target.dataset.rendered="true";target.style.setProperty("--webgl-fade",String(pose.dissolve));
+      r.render(scene,cam);target.dataset.rendered="true";
      }
      if(t===1){complete();return}frame=requestAnimationFrame(draw);
     }catch{complete(true)}

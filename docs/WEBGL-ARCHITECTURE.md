@@ -17,3 +17,6 @@ Hero: still/cinematic/film, decoded two-slot image buffers, shot duration, cross
 ## Production checks
 
 Use Node 22+, `npm ci`, `npm run build`, `npm run start`. Lighthouse is a synthetic initial-cover test, not GPU FPS or field Core Web Vitals. Test WebGL on physical devices, thermal conditions, memory constrained browsers, iOS Safari and Zalo. Use CSS or Instant mode if necessary. Previous Supabase migrations remain required for live deployment; no v1.4 DB migration. Hosted config and live Storage not verified without project credentials.
+
+## v1.5 override
+See SIGNATURE-DESIGN-SYSTEM.md for current state machine. Pointer drag scrubs CSS geometry without forcing a GPU scene swap, tap retains Three.js. v1.5 removes the preparation banner, retains the final WebGL frame through the body handoff, aligns the initial camera to the physical CSS envelope, deforms the card slightly during extraction, and uses adaptive resolution/shadow shedding. CSS reveal replaces per-element GSAP loading. Opening time max 15s; watchdog is duration + 7.5s. The preview artwork remains procedural rather than photorealistic physics.

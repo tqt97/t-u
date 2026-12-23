@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.6.0 — Rose Couture
+- Default soft rose/plum/rose-gold palette, 16 coordinated themes and five selectable opening covers.
+- Four distinct CSS 3D stationery animations plus legacy Wax Envelope WebGL/drag.
+- Local-only Quick Settings with live preview, save/undo/replay, theme/type/ceremony/hero/petals/music editing and media upload.
+- Two face-like stationery ceremony cards, high-contrast text, accessible icon-only music jewel.
+- Original AI-generated Vietnamese-style instrumental ballad and compressed transparent rose petal texture.
+- Removed all opening sound playback and packaged Foley; old settings migrate silently. No new SQL migration.
+- Regression tests for local/live gating, cover switching, silent animations and settings persistence.
+
+
 ## v1.1.0
 - Tactile envelope, CSS glint, petals and muted MP4 hero with reduced-motion fallback and pause.
 - Gesture gallery with thumbnails.
@@ -35,3 +45,12 @@
 - Lazy-load guest body after opening, lightweight settings/analytics path before opening.
 - Hero double buffer, decode-gated crossfade, configurable direction, intensity, grading, vignette and letterbox.
 - Persist all rendering settings within existing JSON settings/design preset schema; older v1.3 records upgrade by default. No SQL migration required.
+
+## v1.5.0 — Signature Wedding Edition
+- 15 full-site coordinated palettes; 3 layouts with independent overrides, density, portrait frame, Vietnamese headings/body type and font size.
+- Physical CSS pointer scrubbing, three original opening sounds, up to 15s duration, configurable seamless handoff, removed WebGL preparation popup.
+- PBR wax clearcoat, curved card, cover-aligned camera start, adaptive GPU pixel budget.
+- Four additional original instrumental Vietnamese-titled demo tracks, preview and existing media upload.
+- Clearly labeled non-payment demo QR, restricted to demo content.
+- Design JSON import/export; existing presets preserve new settings; no SQL migration for v1.4 users.
+- Native compositor reveal, deferred media/3D, mobile-first styling and responsive checks.

@@ -1,9 +1,11 @@
 import type {Metadata} from "next";
 import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/500.css";
 import "@fontsource/be-vietnam-pro/600.css";
 import "./globals.css";
+import "./couture.css";
 import {wedding} from "@/config/wedding";
 export const metadata:Metadata={
  metadataBase:new URL(process.env.SITE_URL || (process.env.VERCEL_URL ? "https://"+process.env.VERCEL_URL : "http://localhost:3000")),

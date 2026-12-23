@@ -34,3 +34,19 @@
 - [ ] Test decoded cinematic transitions, still/film modes, grading, vignette, pitch/zoom/letterbox and offscreen pause.
 - [ ] Test actual iPhone Safari, Android, Zalo and low-memory devices; budget target FPS and switch to CSS/Instant if needed.
 - [ ] Re-run Lighthouse on deployed domain using same test profile; initial page score is not an opened-scene animation benchmark.
+
+## v1.5 Signature release acceptance
+- [ ] Review auto/explicit layout, all palette overrides and accessible contrast on real content.
+- [ ] Test drag threshold, cancel, touch capture, keyboard, tap, WebGL fallback and reduced motion.
+- [ ] Verify screen stays covered while scene/body loads, no popup and visual handoff, sound volume and 15s opening.
+- [ ] Verify original demo sound/track playback, actual licensed music only in production.
+- [ ] Disable demo flag and remove toy QR from live invitations; verify all real banking details separately.
+- [ ] Export/import design JSON, local compatibility and actual hosted settings save.
+
+## v1.6 Rose Couture release acceptance
+- [ ] In a clean browser confirm Rose Couture + Rose Gatefold; prior user settings remain intact on upgrade.
+- [ ] In local mode, change all five cover types in quick settings and replay each; verify saved selection in Studio and reload; test theme, font and music changes on mobile.
+- [ ] In production mode, confirm no quick settings gear and no browser-local overrides; use authenticated Studio.
+- [ ] Verify no opening Foley; review music volume, icon-only accessible play/pause and rights-cleared recording.
+- [ ] Read both ceremony cards at 320px and landscape; verify date, time, address and live direction link.
+- [ ] Verify rose petal texture, pause/reduced motion, mobile animation and no layout overflow.

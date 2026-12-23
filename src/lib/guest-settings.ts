@@ -2,7 +2,7 @@ import type {Settings,StudioData} from "./studio";
 const key="qu-studio-v12";
 
 /** Server returns validated settings. Only edited local data needs the schema bundle. */
-export async function loadGuestSettings():Promise<Settings>{
+export async function loadGuestSettings():Promise<{settings:Settings;mode:"demo"|"live"}>{
  const res=await fetch("/api/settings",{cache:"no-store",signal:AbortSignal.timeout(5000)});
  if(!res.ok)throw Error("Không tải được cấu hình.");
  const data=await res.json() as {mode:string;settings:Settings};
@@ -13,12 +13,12 @@ export async function loadGuestSettings():Promise<Settings>{
     const parsed=JSON.parse(raw) as StudioData;
     if(JSON.stringify(parsed.settings)!==JSON.stringify(data.settings)){
      const {upgradeSettings}=await import("./studio");
-     return upgradeSettings(parsed.settings);
+     return {settings:upgradeSettings(parsed.settings),mode:"demo"};
     }
    }
-  }catch{return data.settings}
+  }catch{return {settings:data.settings,mode:"demo"}}
  }
- return data.settings;
+ return {settings:data.settings,mode:data.mode==="demo"?"demo":"live"};
 }
 
 /** Preserve local analytics without loading Studio's Zod schema on the first paint. */

@@ -1,25 +1,17 @@
-# TU v1.4 validation report
-Date: 2026-12-23 (Vietnam).
+# TU v1.6 — Test report
+Date: 2026-12-24 (Vietnam)
+## Verified 
+- TypeScript, ESLint and production Next.js build passed. Final CSS positioning polish also compiled.
+- Vitest: 39/39 in 6 suites, including Rose Couture defaults, 16 palettes, legacy migration with silent opening, design range validation, media files, storage and invitation contracts.
+- PostgreSQL PGlite: schema and repeatable migrations, token/cap, atomic upsert, revoke, rate limits, anonymous denial, pending media metadata, table capacity and single check-in passed.
+- First Playwright regression: 30/32 passed (both failed only because an ambiguous test locator matched HTML output status elements as well as the successful save message). Fixed selector, focused retest results below.
+- Desktop and iPhone 13 mobile Chromium coverage: existing gallery, music, RSVP, guestbook, QR, seating, check-in, CSV/XLSX import, IndexedDB media, presets, theme/layout, real CSS/Three.js canvas, cleanup, fallback and touch/mouse drag. New tests cover live local setting changes, five covers, persistent save and replay, production-mode UI gating by API response and silent folio transitions.
+- Responsive smoke: closed cover at 320×568, 390×844, 768×1024, 844×390 and 1440×900; no horizontal overflow, open button in viewport, no initial couple media/music/video requests. Visual inspection of desktop/mobile cover and ceremony suite. Final CSS moves the cover music button above the date.
+- Original new MP3 verified with FFprobe: 45.035 seconds, 540778 bytes; verified background playback in first guest regression. Rose petal image 6750 bytes, alpha-preserving WebP. 
+## Lighthouse 13.9.1
+Standard headless mobile synthetic audit (no forced software ANGLE), before final minor CSS positioning polish: performance **97**, accessibility **100**, best practices **100**, SEO **60** (intentional noindex). LCP 0.920s, CLS 0.00212, TBT 185ms. Independent closed-cover audit, not measured opened-page animation FPS or field metrics. See LIGHTHOUSE-SUMMARY.json.
+## Limitations
+No actual Safari/iOS/Android/Zalo device testing or hosted Vercel/Supabase test: credentials not provided. Production-mode UI gating tested with a live-mode API fixture; remote authorization/storage tests remain staging requirements. Original AI-generated Vietnamese-style instrumental, not a licensed commercial Vietnamese vocal recording. Demo content and QR must be replaced/disabled before inviting guests. CSS 3D covers are stylized but tactile renderings, not a photoreal physics simulation.
 
-## Scope
-The real WebGL opening uses Three.js r180 and WebGL2. Chromium tests use SwiftShader software rendering (actual WebGL API/scene, not a physical GPU). The default public cover deliberately stays CSS and triggers the Three.js module only after opening. The prior app/database routes, Studio, local/production modes and media paths remain in place.
-
-## Automated
-- TypeScript, ESLint and Next.js production compilation.
-- Vitest 33 assertions in 5 test files: schema, migration defaults, timeline bounds/order, existing guest flows, storage/mode contracts.
-- PGlite PostgreSQL repeatable schema/migrations and v1.3 storage metadata, RSVP/token, rate-limit, capacity, check-in and permissions. No v1.4 migration needed.
-- E2E runs on desktop Chromium and iPhone 13 Chromium emulation (see results below), including old guest/admin workflows, indexed binary media, presets, CSS opening and cinematic switch/pause, real WebGL canvas creation/release and WebGL unavailable → CSS fallback.
-
-## Manual checks
-Tested actual WebGL2 renders on 390×844, 1440×900 and 844×390; inspected captured raised card, wax seal, shadows and landscape scene. Canvas removed after leaving opening. CSS cover has no early requests for portraits/music/film. Demo images and date remain placeholders.
-
-## Remaining acceptance
-Lighthouse covers first paint, not physical GPU performance or frame rate. WebGL2 capability, battery/thermal, hardware acceleration, physical iOS Safari/Zalo/Android devices and permission-based camera must be verified in real staging. Real Vercel/Supabase accounts and credentials were not supplied, so live Storage and production auth integration remain unverified. Use CSS/Instant mode on problematic devices. Browser-local data remains isolated to each origin/browser.
-
-## Recorded execution results
-- TypeScript, ESLint, production build: passed.
-- Vitest: 33/33 tests passed; PGlite migration and DB checks: passed.
-- Full Playwright run: 21/22 passed. Desktop software-rendered WebGL timed out waiting for Hero; mobile WebGL and remaining regression cases passed.
-- After limiting renderer pixel budget and finalizing the crossfade, six targeted desktop/mobile tests: 5/6 passed, including both real WebGL opening/cleanup cases and both unsupported WebGL fallback cases. Desktop CSS-to-Hero timed out at the five-second assertion. Isolated retest with a 15-second Hero wait passed (15.5 seconds for the whole scenario including the five-second shot change). All 22 distinct scenarios passed across runs; the full final suite was not re-run as a single clean run.
-- Responsive cover checks: five viewport sizes; no horizontal overflow, opening control inside viewport, no media requests before interaction.
-- Lighthouse 13.9.1, mobile simulated throttling, local production build: Performance **98**, Accessibility **100**, Best Practices **100**, SEO **60** (demo intentionally noindex). LCP 0.92 s, CLS 0.0033, TBT 174 ms. See LIGHTHOUSE-SUMMARY.json for audit scope and metrics. This does not certify GPU animation FPS or field data.
+## Final focused browser regression
+6/6 passed on final production build (Desktop + mobile: local Quick Settings five covers → save/reload → ceremony → replay → Studio, live-mode fixture gating, silent folio). Thus all 32 distinct browser tests passed across the initial run and corrected focused rerun. The initial full-suite run was 30/32, not a single 32/32 run.

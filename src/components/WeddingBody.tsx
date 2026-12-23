@@ -3,7 +3,7 @@ import {StudioImage as Image,PhotoWall} from "./StudioSupport";
 import {Petals} from "./InvitationScene";
 import {CinematicHero} from "./CinematicHero";
 import {useCallback,useEffect,useRef,useState} from "react";
-import {ArrowDown,ArrowUpRight,CalendarDays,ChevronLeft,ChevronRight,MapPin,Music2,Pause,Play,X,Heart,VolumeX} from "lucide-react";
+import {ArrowDown,ArrowUpRight,CalendarDays,ChevronLeft,ChevronRight,MapPin,Pause,Play,X,Heart} from "lucide-react";
 import dynamic from "next/dynamic";
 import type {Settings} from "@/lib/studio";
 import {calendarUrl,countdown} from "@/lib/wedding";
@@ -30,8 +30,8 @@ function Calendar({w}:{w:Settings}){
  return <div className="calendar"><h3>Tháng {month} / {year}</h3><div className="calendar-grid">{["T2","T3","T4","T5","T6","T7","CN"].map(d=><span className="weekday" key={d}>{d}</span>)}{Array.from({length:offset},(_,i)=><span key={"empty"+i}/>)}{Array.from({length},(_,i)=><span key={i} className={i+1===day?"wedding-day":""} aria-label={i+1===day?"Ngày cưới "+day:undefined}>{i+1}</span>)}</div></div>;
 }
 export type GuestInvitation={token?:string;maxGuests:number;invalid:boolean;loading:boolean};
-export interface WeddingBodyProps{w:Settings;guest:string;invite:GuestInvitation;after:boolean;reduced:boolean;playing:boolean;audioError:boolean;toggleMusic:()=>void}
-export default function WeddingBody({w,guest,invite,after,reduced,playing,audioError,toggleMusic}:WeddingBodyProps){
+export interface WeddingBodyProps{revealed?:boolean;w:Settings;guest:string;invite:GuestInvitation;after:boolean;reduced:boolean;playing:boolean;audioError:boolean;toggleMusic:()=>void}
+export default function WeddingBody({revealed=true,w,guest,invite,after,reduced,audioError}:WeddingBodyProps){
  const [photo,setPhoto]=useState(0);
  const [heroVisible,setHeroVisible]=useState(true);
  const [motionPaused,setMotionPaused]=useState(false);
@@ -39,7 +39,7 @@ export default function WeddingBody({w,guest,invite,after,reduced,playing,audioE
  const heroRef=useRef<HTMLElement>(null);
  const main=useRef<HTMLElement>(null);
  const dialog=useRef<HTMLDialogElement>(null);
- useEffect(()=>{document.getElementById("hero-title")?.focus({preventScroll:true})},[]);
+ useEffect(()=>{if(revealed)document.getElementById("hero-title")?.focus({preventScroll:true})},[revealed]);
  useEffect(()=>{
   if(!heroRef.current)return;
   const observer=new IntersectionObserver(([entry])=>setHeroVisible(entry.isIntersecting),{threshold:.1});
@@ -49,12 +49,12 @@ export default function WeddingBody({w,guest,invite,after,reduced,playing,audioE
   if(reduced)return;
   let cancelled=false;let cleanup:()=>void=()=>{};
   // No scroll-triggered hero transform, no video + photo animation contention.
-  if(w.effects.scrollReveal)void import("gsap").then(({default:gsap})=>{
+  if(w.effects.scrollReveal){
    if(cancelled)return;
-   const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);gsap.fromTo(entry.target,{y:16,opacity:.65},{y:0,opacity:1,duration:.6,ease:"power2.out",clearProps:"transform,opacity"})}},{threshold:.12});
+   const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);entry.target.classList.add("is-revealed")}},{threshold:.12});
    main.current?.querySelectorAll("[data-reveal]").forEach(el=>observer.observe(el));
    cleanup=()=>observer.disconnect();
-  });
+  }
   let destroyLenis:()=>void=()=>{};
   if(w.effects.smoothScroll&&matchMedia("(pointer:fine)").matches)void import("lenis").then(({default:Lenis})=>{if(cancelled)return;const lenis=new Lenis({autoRaf:true,anchors:true});destroyLenis=()=>lenis.destroy()});
   return()=>{cancelled=true;cleanup();destroyLenis()};
@@ -65,9 +65,9 @@ export default function WeddingBody({w,guest,invite,after,reduced,playing,audioE
  return <>
   <main ref={main}>
     <section className="hero" id="home" ref={heroRef}>
-      <CinematicHero w={w} paused={motionPaused} reduced={reduced} visible={heroVisible}/>
-      <div className="hero-shade"/>{w.effects.heroPetals&&!reduced&&<Petals effects={w.effects} paused={motionPaused||!heroVisible}/>}<nav className="hero-nav"><a href="#home" aria-label="Trang đầu"><Monogram value={w.monogram}/></a><div>{sections.map(([id,name])=><a href={"#"+id} key={id}>{name}</a>)}</div><a href="#rsvp" className="nav-rsvp">RSVP <ArrowUpRight size={13}/></a></nav>
-      <div className={"hero-copy"+(!w.effects.heroEntrance||reduced?" no-entrance":"")}><span className="eyebrow">THE WEDDING OF</span><h1 tabIndex={-1} id="hero-title">{w.groom}<span>&amp;</span>{w.bride}</h1><div className="hero-line"/><p>{w.dateLabel}</p><span className="hero-tagline">The beginning of our forever.</span><a href="#couple" className="scroll-link" aria-label="Cuộn xuống"><ArrowDown size={21}/></a></div>
+      <CinematicHero w={w} paused={motionPaused||!revealed} reduced={reduced} visible={heroVisible}/>
+      <div className="hero-shade"/>{w.effects.heroPetals&&!reduced&&<Petals effects={w.effects} paused={motionPaused||!heroVisible||!revealed}/>}<nav className="hero-nav"><a href="#home" aria-label="Trang đầu"><Monogram value={w.monogram}/></a><div>{sections.map(([id,name])=><a href={"#"+id} key={id}>{name}</a>)}</div><a href="#rsvp" className="nav-rsvp">RSVP <ArrowUpRight size={13}/></a></nav>
+      <div className={"hero-copy"+(!w.effects.heroEntrance||reduced||!revealed?" no-entrance":"")}><span className="eyebrow">THE WEDDING OF</span><h1 tabIndex={-1} id="hero-title">{w.groom}<span>&amp;</span>{w.bride}</h1><div className="hero-line"/><p>{w.dateLabel}</p><span className="hero-tagline">The beginning of our forever.</span><a href="#couple" className="scroll-link" aria-label="Cuộn xuống"><ArrowDown size={21}/></a></div>
       {!reduced&&(w.effects.hero!=="still"||w.effects.heroPetals)&&<button className="motion-toggle" onClick={()=>setMotionPaused(p=>!p)} aria-pressed={motionPaused}>{motionPaused?<Play size={15}/>:<Pause size={15}/>} {motionPaused?"Tiếp tục hiệu ứng":"Dừng hiệu ứng"}</button>}
       {w.demo&&<span className="hero-demo">Ảnh, video &amp; thông tin minh họa</span>}{after&&<a className="thank-you-link button light" href="/thank-you">Lời cảm ơn <Heart size={15}/></a>}
     </section>
@@ -81,13 +81,23 @@ export default function WeddingBody({w,guest,invite,after,reduced,playing,audioE
     </section>
     <section className="story-section" id="story"><div className="story-image"><Image src={w.closingPhoto} alt="Cặp đôi mẫu đi dạo trong vườn" fill sizes="(max-width:760px) 100vw, 45vw" className="object-cover"/></div><div className="story-content"><SectionTitle eyebrow="OUR LOVE STORY" title="Một chuyện tình, một đời thương"/><div className="timeline">{w.story.map(item=><article data-reveal key={item.date}><span>{item.date}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
     <section className="section date-section" id="date"><SectionTitle eyebrow="SAVE THE DATE" title="Ngày mình về chung một nhà"/><div className="save-date" data-reveal><div><div className="display-date">{w.dateLabel}</div><p className="date-sub">Cùng đếm ngược đến ngày hạnh phúc</p><Countdown w={w}/><a className="button outline" target="_blank" rel="noopener noreferrer" href={calendarUrl("Lễ cưới "+w.groom+" & "+w.bride,w.events[1].start,w.events[1].end,w.events[1].venue)}><CalendarDays size={16}/> Lưu vào lịch</a></div><Calendar w={w}/></div></section>
-    <section className="section ceremony-section" id="ceremony"><SectionTitle eyebrow="THE CEREMONY" title="Trân trọng kính mời" description="Sự hiện diện của bạn là niềm hạnh phúc của chúng mình."/><div className="event-grid">{w.events.map((event)=><article className="event-card" data-reveal key={event.title}><div className="event-time">{event.time}</div><h3>{event.title}</h3><p>{event.date}</p><div className="event-rule"/><MapPin size={20}/><strong>{event.venue}</strong><p>{event.address}</p>{event.mapQuery?<a className="button outline" href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(event.mapQuery)} target="_blank" rel="noopener noreferrer">Chỉ đường <ArrowUpRight size={16}/></a>:<span className="event-pending">Chỉ đường — cập nhật sau</span>}</article>)}</div>{w.demo&&<p className="demo-note">{w.note}</p>}</section>
+    <section className={"section ceremony-section ceremony-"+w.effects.ceremonyStyle} id="ceremony">
+      <SectionTitle eyebrow="THE CEREMONY" title="Trân trọng kính mời" description="Sự hiện diện của bạn là niềm hạnh phúc của chúng mình."/>
+      <div className="event-grid ceremony-suite-grid">{w.events.map((event,i)=><article className={"event-card paper-event paper-event-"+i} data-reveal key={event.title}>
+        <div className="stationery-heading"><span className="stationery-monogram">{w.monogram}</span><span className="eyebrow">{w.groom} &amp; {w.bride}</span></div>
+        <div className="stationery-rule"><span>✦</span></div>
+        <h3>{event.title}</h3><p className="event-date">{event.date}</p>
+        <div className="event-time">{event.time}</div>
+        <div className="stationery-rule lower-rule"><span>✦</span></div>
+        <MapPin size={19}/><strong>{event.venue}</strong><p className="event-address">{event.address}</p>
+        {event.mapQuery?<a className="button outline" href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(event.mapQuery)} target="_blank" rel="noopener noreferrer">Chỉ đường <ArrowUpRight size={16}/></a>:<span className="event-pending">Chỉ đường — cập nhật sau</span>}
+      </article>)}</div>{w.demo&&<p className="demo-note">{w.note}</p>}
+    </section>
     <section className="section gallery-section" id="gallery"><SectionTitle eyebrow="CAPTURED MOMENTS" title="Những khoảnh khắc của chúng mình" description="Một chút ký ức, một chút yêu thương."/><div className="gallery-grid">{w.gallery.map((p,i)=><button data-reveal key={i} className={"gallery-photo gallery-"+i} onClick={()=>openPhoto(i)} aria-label={"Xem "+p.alt}><Image src={p.src} alt={p.alt} fill sizes="(max-width:760px) 50vw, 45vw" className="object-cover"/><span><ArrowUpRight size={18}/></span></button>)}</div></section>
     <section className="section rsvp-section" id="rsvp"><SectionTitle eyebrow="BE OUR GUEST" title="Hẹn gặp bạn ngày vui" description="Cảm ơn vì đã dành thời gian và tình yêu cho chúng mình."/><GuestForms guest={guest} token={invite.token} maxGuests={invite.maxGuests} invalid={invite.invalid} closed={after}/></section>
     <WeddingGift wedding={w}/>{w.photoWall&&<PhotoWall token={invite.token}/>}
     <section className="closing"><Image src={w.closingPhoto} alt="Ảnh mẫu cặp đôi đi về phía ánh nắng" fill sizes="100vw" className="object-cover"/><div className="closing-shade"/><div className="closing-copy" data-reveal><span className="eyebrow">FOREVER STARTS HERE</span><Monogram value={w.monogram}/><h2>Cảm ơn bạn!</h2><p>Vì đã là một phần trong câu chuyện của chúng mình.</p><h3>{w.groom} &amp; {w.bride}</h3><a className="button light" href="#home">Về đầu trang <ArrowUpRight size={16}/></a></div></section>
     <footer><Monogram value={w.monogram}/><span>{w.groom.toUpperCase()} &amp; {w.bride.toUpperCase()}</span><span>Made with love · {w.dateLabel}</span>{after&&<a href="/thank-you">Trang cảm ơn</a>}</footer>
-    <button className="music-control" onClick={toggleMusic} aria-label={playing?"Tắt nhạc nền":"Bật nhạc nền"} aria-pressed={playing}><span className={"record "+(playing?"spinning":"")}><Music2 size={17}/></span>{audioError?<VolumeX size={15}/>:playing?<Pause size={15}/>:<Play size={15}/>}<span>{playing?"Tắt nhạc":"Bật nhạc"}</span></button>
     {audioError&&<div className="audio-notice" role="status">Chưa phát được nhạc. Hãy thử bật lại.</div>}
   </main>
   <dialog ref={dialog} className="lightbox" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}><div className="lightbox-inner" onTouchStart={e=>{touch.current=e.touches[0].clientX}} onTouchEnd={e=>{if(touch.current!==null){const delta=e.changedTouches[0].clientX-touch.current;if(Math.abs(delta)>45)movePhoto(delta<0?1:-1);touch.current=null}}}><button className="lightbox-close" aria-label="Đóng album" onClick={()=>dialog.current?.close()}><X/></button><button className="lightbox-prev" aria-label="Ảnh trước" onClick={()=>movePhoto(-1)}><ChevronLeft/></button><Image src={w.gallery[photo].src} alt={w.gallery[photo].alt} fill sizes="90vw" className="object-contain"/><button className="lightbox-next" aria-label="Ảnh sau" onClick={()=>movePhoto(1)}><ChevronRight/></button><span className="photo-index">{photo+1} / {w.gallery.length}</span><div className="lightbox-thumbs">{w.gallery.map((p,i)=><button className={i===photo?"active":""} key={i} aria-label={"Chọn ảnh "+(i+1)} aria-pressed={i===photo} onClick={()=>setPhoto(i)}><Image src={p.src} alt="" fill sizes="64px" className="object-cover"/></button>)}</div></div></dialog>
