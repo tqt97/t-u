@@ -1,0 +1,109 @@
+# TU — The Wedding Experience v1.4.0
+
+Quốc Tuấn & Kiều Uyên · Quiet Luxury × Cinematic Romance.
+Next.js App Router, TypeScript, Tailwind CSS, GSAP, Motion, Lenis, Zod.
+This release keeps the complete v1.3 guest and management workflow and introduces a real Three.js WebGL2 invitation opening, decoded two-buffer cinematic hero, and interaction-only rendering modules. All nine themes, saved presets and explicit storage modes are retained.
+
+## Run immediately (no account or DB required)
+
+Node.js 22+ and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open <http://localhost:3000>. No .env is necessary. Local is the default even for a production build (Next environment and app storage mode are independent). Admin, Studio and Check-in are open without password in local mode. ALL operations work locally, but data belongs to the current browser/origin, not other guests/devices. Do not use local mode to collect real RSVP from different devices.
+
+| URL | Local capability |
+| --- | --- |
+| / | Fullscreen invitation, wax seal tap, 9 chapters, music, gallery, RSVP, guestbook, gift and photo wall |
+| /studio | Content, design, media, guests & CSV/XLSX, seating, photo moderation, analytics and audit |
+| /admin | Invite tokens/QR, RSVP, moderation |
+| /check-in | Camera (permission needed), QR image decode, token input and check-in |
+| /thank-you | Post-wedding thank-you |
+
+`/?guest=Anh%20Minh` is a display-name preview, not access control. Use a generated token for invitation-specific RSVP.
+
+## Design studio
+
+1. Open /studio → Thiết kế. Choose Ivory Luxury, Royal Emerald, Modern Black, Blush Romance, Champagne Atelier, Tuscan Sunset, Midnight Blue, Garden Sage or French Porcelain.
+2. Adjust seal, monogram, accent, typography, paper; preview the envelope with **Thử mở thiệp**.
+3. Choose Atelier 3D, Classic or Instant; opening duration, Auto/WebGL/CSS engine, adaptive/low/high quality, dolly/orbit/overhead, warm/neutral/dramatic light, physical shadows, 30/60 FPS target, tilt, cinematic / static / video, shot duration and crossfade, motion direction and intensity, grading, vignette, letterbox, hero entrance, scroll, petals and music. Reduced motion overrides animations.
+4. Save up to 20 named design presets. Apply a saved preset, then **Xuất bản** to persist theme and effect settings. Restore loads the most recently published settings, not a history of all releases.
+5. Content → Góc quay Cinematic: choose up to eight extra shots. If empty, hero uses gallery order. The supplied shots are simulated pan/zoom framings of still images, not filmed camera angles. Film mode uses a separate video (without concurrent animated slideshow).
+6. Clicking the actual seal or the main button opens the invitation. Before opening, no couple image or video is rendered; the only photographic asset is the original AI-generated linen backdrop. The closed cover stays lightweight CSS 3D. On opening, Atelier defaults to real Three.js WebGL meshes with thickness, materials, engraved wax texture, shadow and camera motion. Classic/CSS, unsupported/failed WebGL, Instant and reduced motion have safe fallback paths. The 3D scene is procedural, not a ray-traced physical simulation.
+7. Default uses native scrolling and decode-gated two-slot crossfade/pan/zoom, no per-scroll hero transforms. Hero movement and video pause offscreen or on request. Three.js and WeddingBody are imported after opening, GPU resources disposed after scene ends. No guaranteed FPS on every device. See docs/WEBGL-ARCHITECTURE.md.
+
+## Storage
+
+Local: Settings, presets, guest records, wish, RSVP, table/check-in, moderation and analytics use existing browser localStorage keys for compatibility. New binary media use IndexedDB (`tu-wedding-media`), references use `local-media:<id>`, resolved to disposable Blob URLs. Max file 100 MB for owner media, 10 MB for guest photos; actual browser storage quotas vary. Existing v1.2 base64 references remain readable. Clearing site data deletes local changes; use the same origin and browser. Local data is never automatically sent to a Supabase project. Re-import guest CSV and re-upload media in production.
+Local mode is intentionally public and has no authentication; do not enter private guest data into a shared browser. Anyone can configure their own browser copy; their changes are not visible to other devices. Use production for shared management.
+
+## Production on Vercel + Supabase
+
+1. Create Supabase project. Run `supabase/schema.sql`, `migration-v1.1.sql`, `migration-v1.2.sql`, `migration-v1.3.sql` in order on a fresh DB. Existing v1.2 DB only needs v1.3; existing v1.3 needs no SQL migration for v1.4 (settings JSON defaults). Migration creates private `tu-wedding-media` bucket if storage schema exists, and extends media metadata. Verify bucket privacy and project upload limits (plan/global limit may be below 100 MB).
+2. Copy .env.example to .env.local for local staging or set the variables in Vercel Environment Variables:
+
+```dotenv
+WEDDING_MODE=production
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=SERVER_ONLY_SECRET
+SITE_URL=https://YOUR_DOMAIN
+ADMIN_PASSWORD=LONG_UNIQUE_PASSWORD
+ADMIN_SESSION_SECRET=AT_LEAST_32_RANDOM_CHARACTERS
+STAFF_PASSWORD=OPTIONAL_LONG_UNIQUE_PASSWORD
+REQUIRE_INVITE=true
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+```
+
+Only the explicit production flag activates Supabase; with flag but missing credentials API fails closed. Never prefix service role key with NEXT_PUBLIC_. Production admin requires owner session, check-in owner/staff. Local does not require password. Use different DB/keys for Preview and Production. Do not use public local admin on real production data.
+
+1. Push source to repository. Import Next.js project on Vercel. Node 22+, npm ci, npm run build (defaults), deploy. HTTPS required for camera and secure cookies. Run staging acceptance checks before sharing.
+2. Studio owner media goes directly to Supabase using signed upload URLs (prepare → PUT to storage → finalize against actual metadata). Only approved finalized rows are exposed. No giant file passes through Vercel Functions. For guest photos up to 10 MB, client compresses to <=1.9 MB, API Sharp validates/re-encodes and uploads to private bucket. Existing v1.2 PostgreSQL base64 rows remain readable; new files store object path rather than base64. Private downloads redirect to short-lived signed storage URLs; revocation takes effect on subsequent URL issuance, existing valid links may survive until expiry. Large uploads must respect Supabase-specific plan limits. If upload fails between prepare/finalize, pending rows are hidden; periodically inspect and purge abandoned pending rows and matching objects via trusted Supabase dashboard/service script, not public routes.
+3. Replace all fictional sample photos, example date and place, demo video/music and verify bank transfer QR. Media music is original generated demo; replace with an appropriately licensed track. Default robots noindex is intentional for wedding privacy; noindex is not authentication. OpenGraph metadata in src/app/page.tsx is generated from settings at build time for static pages; redeploy after changing production branding/OG if needed.
+4. Test online invite, QR, RSVP, guestbook, photo moderation, large media upload/playback, owner/staff authorization, rate limit and optional Turnstile. A browser camera needs permission; QR image and manual token are fallbacks.
+
+For production credentials and real devices, see docs/DEPLOYMENT-CHECKLIST.md. No live Vercel or Supabase project was connected during development.
+
+## Test
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run test:db
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+Optional CHROMIUM_PATH for installed Chrome-compatible executable. DB tests use real PostgreSQL WASM (PGlite) with migration replay; they cannot verify hosted Storage REST. Playwright desktop/mobile emulation includes legacy features and v1.4 WebGL render/fallback, motion, presets, storage. See docs/TEST-REPORT.md. Historical technical reference in docs/README-v1.2-archive.md is **not** current setup instructions.
+
+## Source map
+
+- src/config/wedding.ts: sample default wedding content.
+- src/lib/studio.ts: settings schemas, themes, presets, migration defaults.
+- src/components/InvitationScene.tsx: CSS cover and particles; WebGLInvitation.tsx / OpeningPlayer.tsx: lazy GPU scene and fallback.
+- src/components/WeddingExperience.tsx / WeddingBody.tsx: interaction-chunked shell and guest content.
+- src/components/CinematicHero.tsx: cinematic/slideshow/static/video modes.
+- src/components/Studio.tsx: design/content and management.
+- src/lib/local-media.ts + useMediaSource.ts: IndexedDB / Blob URL handling.
+- src/lib/object-storage.ts + upload-client.ts + api/media/upload: hosted object storage flow.
+- supabase/: schema and incremental migrations.
+- public/textures/: original linen background and procedural paper texture.
+
+## Security / practical limits
+
+Never use unknown third-party media, public bank QR or real personal details in sample mode. Production explicit auth required; RLS + server credentials. Rate limiting is basic; set WAF, CAPTCHA as suitable. LocalStorage and IndexedDB are not a durable shared backend or multi-device sync. Physical Safari/iPhone/Zalo camera permission and playback need device testing. PWA has offline fallback page, not offline background writes.
+
+## Reproduce the cover performance audit
+
+After `npm run build` and `npm run start`, in another shell run Lighthouse with installed Chrome:
+
+```bash
+npx --yes lighthouse@13.9.1 http://localhost:3000 --output=json --output-path=./lighthouse-cover.json --chrome-flags="--headless"
+```
+
+The default mobile synthetic profile measures the first closed cover only. WebGL deliberately loads after click, so opening FPS and field metrics need separate real-device evaluation. See docs/LIGHTHOUSE-SUMMARY.json and docs/TEST-REPORT.md.

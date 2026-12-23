@@ -1,0 +1,19 @@
+{
+  "version": "13.9.1",
+  "scope": "Local production build — closed invitation",
+  "fetchTime": "2026-12-23T13:30:16.465Z",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "scores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "lcpMs": 763.614,
+    "cls": 0.0020525653856144,
+    "tbtMs": 203.69299999999998
+  },
+  "note": "Synthetic lab data. Demo intentionally noindex."
+}

@@ -1,0 +1,57 @@
+{
+  "version": "13.9.1",
+  "scope": "Final local production build — closed physical invitation, mobile simulated throttling",
+  "fetchTime": "2026-12-23T14:13:05.732Z",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60,
+    "agentic-browsing": 100
+  },
+  "metrics": {
+    "lcpMs": 920.435,
+    "cls": 0.003310782614755758,
+    "tbtMs": 173.78250000000003,
+    "speedIndexMs": 920.435
+  },
+  "initialScriptTransferBytes": 149484,
+  "scriptRequests": [
+    {
+      "name": "1oyrxi90x4jw8.js",
+      "transferBytes": 2511
+    },
+    {
+      "name": "01or748ltm8f9.js",
+      "transferBytes": 9564
+    },
+    {
+      "name": "0j8ni_5_8h4jf.js",
+      "transferBytes": 46675
+    },
+    {
+      "name": "2tiodona1w9xv.js",
+      "transferBytes": 72724
+    },
+    {
+      "name": "turbopack-27u243h3tbor7.js",
+      "transferBytes": 5094
+    },
+    {
+      "name": "3kd0gwfm-w7nu.js",
+      "transferBytes": 3996
+    },
+    {
+      "name": "3iac0_ct9kunw.js",
+      "transferBytes": 8920
+    }
+  ],
+  "previousV14DevelopmentRuns": [
+    99,
+    97
+  ],
+  "priorV13Score": 88,
+  "note": "Synthetic lab, no Three.js chunk before opening. Demo intentionally noindex. Not a physical GPU or animation FPS benchmark."
+}

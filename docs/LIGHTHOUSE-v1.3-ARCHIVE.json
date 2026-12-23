@@ -1,0 +1,20 @@
+{
+  "version": "13.9.1",
+  "scope": "Local production build — closed physical invitation",
+  "fetchTime": "2026-12-23T13:54:19.755Z",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "scores": {
+    "performance": 88,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60,
+    "agentic-browsing": 100
+  },
+  "metrics": {
+    "lcpMs": 2609.8359999999993,
+    "cls": 0.0035356632690811927,
+    "tbtMs": 379.4440000000001
+  },
+  "note": "Synthetic lab, not actual mobile FPS or field Core Web Vitals; demo intentionally noindex."
+}
