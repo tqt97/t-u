@@ -2,10 +2,10 @@
 import {useRef,type PointerEvent} from "react";
 import type {Settings} from "@/lib/studio";
 import {InvitationEnvelope} from "./InvitationScene";
-import {clamp01} from "@/lib/opening-timeline";
+import {clamp01,mapOpeningTime} from "@/lib/opening-timeline";
 
 /** Drag the same paper geometry the CSS opening uses; no React render per move. */
-export function OpeningGesture({w,opening,disabled,onOpen}:{w:Settings;opening:boolean;disabled:boolean;onOpen:(progress?:number)=>void}){
+export function OpeningGesture({w,opening,disabled,onOpen,progress}:{w:Settings;opening:boolean;disabled:boolean;progress?:number;onOpen:(progress?:number)=>void}){
  const root=useRef<HTMLDivElement>(null);
  const start=useRef<{id:number;x:number;y:number;progress:number}|null>(null);
  const suppressClick=useRef(false);
@@ -20,7 +20,7 @@ export function OpeningGesture({w,opening,disabled,onOpen}:{w:Settings;opening:b
   const dy=a.y-e.clientY,dx=e.clientX-a.x;
   if(Math.hypot(dy,dx)<7&&!a.progress)return;
   a.progress=clamp01(Math.max(dy,Math.abs(dx)*.55)/Math.max(90,root.current.clientWidth*.46))*.80;
-  root.current.style.setProperty("--drag-delay",(-a.progress*w.effects.openingDuration)+"s");
+  root.current.style.setProperty("--drag-delay",(-mapOpeningTime(w.effects.timeline,a.progress)*w.effects.openingDuration)+"s");
   root.current.classList.add("dragging");suppressClick.current=true;
  }
  function up(e:PointerEvent<HTMLButtonElement>){
@@ -30,7 +30,7 @@ export function OpeningGesture({w,opening,disabled,onOpen}:{w:Settings;opening:b
   else reset();
  }
  return <div className="envelope-interaction" ref={root}>
-  <InvitationEnvelope w={w} opening={opening}/>
+  <InvitationEnvelope w={w} opening={opening} progress={progress}/>
   <button className={"seal-target"+(gesture?" gesture-enabled":"")} aria-label="Chạm dấu sáp để mở thiệp" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={reset} onLostPointerCapture={()=>{if(start.current)reset()}} onClick={()=>{if(suppressClick.current){suppressClick.current=false;return}reset();onOpen()}} disabled={disabled}/>
  </div>
 }

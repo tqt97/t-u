@@ -17,9 +17,9 @@ describe("v1.7 arrival contract",()=>{
   delete (old.effects as Partial<typeof old.effects>).motionProfile;delete (old.effects as Partial<typeof old.effects>).stageSurface;
   const w=upgradeSettings(old);expect(w.effects.motionProfile).toBe("refined");expect(w.effects.stageSurface).toBe("silk");expect(w.theme).toBe("emerald");expect(w.effects.coverStyle).toBe("ribbon");
  });
- it("accepts all nine entries, rejects unsupported design choices",()=>{
+ it("accepts all eleven entries, rejects unsupported design choices",()=>{
   for(const coverStyle of coverStyles)expect(settingsSchema.safeParse({...defaultSettings,effects:{...defaultSettings.effects,coverStyle}}).success).toBe(true);
-  expect(coverStyles).toHaveLength(9);
+  expect(coverStyles).toHaveLength(11);
   expect(settingsSchema.safeParse({...defaultSettings,effects:{...defaultSettings.effects,stageSurface:"arbitrary"}}).success).toBe(false);
  });
 });

@@ -3,7 +3,7 @@ import {useEffect,useRef} from "react";
 import * as THREE from "three";
 import type {Settings} from "@/lib/studio";
 import {palettes} from "@/lib/design-tokens";
-import {openingPose,smoothStep} from "@/lib/opening-timeline";
+import {openingPose,smoothStep,mapOpeningTime} from "@/lib/opening-timeline";
 
 export interface WebGLInvitationProps{w:Settings;onFinish:()=>void;onFallback:()=>void}
 type Disposable={dispose():void};
@@ -11,7 +11,7 @@ const W=5.4,H=3.38;
 function paperGrain(){
  const c=document.createElement("canvas");c.width=c.height=256;const ctx=c.getContext("2d")!;
  const data=ctx.createImageData(256,256);let seed=359;
- for(let i=0;i<data.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;const x=i/4%256,y=Math.floor(i/1024);const fiber=(x%4===0||y%5===0)?14:0;const v=212+(seed>>>27)-fiber;data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=255}
+ for(let i=0;i<data.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;const x=i/4%256,y=Math.floor(i/1024);const fiber=(x%4===0||y%5===0)?8:0;const v=239+(seed>>>29)-fiber;data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=255}
  ctx.putImageData(data,0,0);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.wrapS=tx.wrapT=THREE.RepeatWrapping;return tx;
 }
 function cardPrint(w:Settings){
@@ -50,7 +50,10 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,70);
    const palette=getComputedStyle(target);const color=(key:string,fallback:string)=>palette.getPropertyValue(key).trim()||fallback;
    const grain=own(paperGrain());
-   const paper=(hex:string,rough=.89)=>own(new THREE.MeshStandardMaterial({color:hex,roughness:rough,metalness:0,map:grain,bumpMap:grain,bumpScale:.025,side:THREE.DoubleSide}));
+   const material=w.effects.material;
+   const paper=(hex:string,rough=.89)=>own(new THREE.MeshPhysicalMaterial({color:hex,roughness:material==="satin"?.43:material==="velvet"?.95:rough,metalness:0,map:grain,bumpMap:grain,bumpScale:material==="cotton"?.035:material==="velvet"?.022:.009,side:THREE.DoubleSide,sheen:material==="velvet"?1:material==="satin"?.65:0,sheenColor:new THREE.Color(hex),sheenRoughness:.65,clearcoat:material==="satin"?.28:material==="vellum"?.16:0,clearcoatRoughness:.4}));
+   const foil=own(new THREE.MeshPhysicalMaterial({color:color("--gold","#b88959"),metalness:.74,roughness:.31,clearcoat:.25}));
+   const cover=w.effects.coverStyle,box=cover==="heirloom",gate=cover==="gatefold",standard=!box&&!gate;
    const back=paper(color("--env-mid","#e4d3b4")),light=paper(color("--env-light","#f5ead5")),middle=paper(color("--env-dark","#c1a77f")),liner=paper(color("--env-mid","#e4d3b4"),.72);
    const mesh=(geometry:THREE.BufferGeometry,material:THREE.Material|THREE.Material[],parent:THREE.Object3D,x=0,y=0,z=0)=>{
     const m=new THREE.Mesh(own(geometry),material);m.position.set(x,y,z);m.castShadow=shadow;m.receiveShadow=shadow;parent.add(m);return m
@@ -64,15 +67,43 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    const cardGeo=new THREE.BoxGeometry(W-.46,H-.36,.052,12,10,1);
    const cardPositions=cardGeo.attributes.position;const cardBase=Float32Array.from(cardPositions.array);
    mesh(cardGeo,[cardEdge,cardEdge,cardEdge,cardEdge,face,cardEdge],card);
-   card.position.set(0,0,.079);
-   panel([[-W/2,H/2],[-W/2,-H/2],[.06,-.2]],light,envelope,.125);
-   panel([[W/2,H/2],[W/2,-H/2],[-.06,-.2]],back,envelope,.14);
-   panel([[-W/2,-H/2],[W/2,-H/2],[0,.03]],light,envelope,.166);
-   const flap=new THREE.Group();flap.position.set(0,H/2,.215);envelope.add(flap);
+   card.position.set(0,0,box?.18:.079);
+   const sideLeft=new THREE.Group(),sideRight=new THREE.Group();envelope.add(sideLeft,sideRight);
+   const lid=new THREE.Group();envelope.add(lid);
+   const foilFrame=(parent:THREE.Object3D,width:number,height:number,cx=0,cy=0,z=.1)=>{
+    for(const sign of [-1,1]){
+     mesh(new THREE.BoxGeometry(width-.24,.024,.008),foil,parent,cx,cy+sign*(height/2-.12),z);
+     mesh(new THREE.BoxGeometry(.024,height-.24,.008),foil,parent,cx+sign*(width/2-.12),cy,z);
+    }
+   };
+   if(gate){
+    sideLeft.position.set(-W/2,0,.14);sideRight.position.set(W/2,0,.14);
+    mesh(new THREE.BoxGeometry(W/2-.018,H,.045),light,sideLeft,W/4,0,0);
+    mesh(new THREE.BoxGeometry(W/2-.018,H,.045),light,sideRight,-W/4,0,0);
+    foilFrame(sideLeft,W/2,H,W/4,0,.03);foilFrame(sideRight,W/2,H,-W/4,0,.03);
+   }
+   if(box){
+    const velvet=own(new THREE.MeshPhysicalMaterial({color:color("--env-mid","#e9c7cc"),roughness:.98,sheen:1,sheenColor:new THREE.Color(color("--env-light","#f9e0dc")),map:grain}));
+    mesh(new THREE.BoxGeometry(W-.26,H-.26,.09),velvet,envelope,0,0,.065);
+    for(const sign of [-1,1]){
+     mesh(new THREE.BoxGeometry(W,.12,.25),middle,envelope,0,sign*(H/2-.06),.14);
+     mesh(new THREE.BoxGeometry(.12,H-.24,.25),middle,envelope,sign*(W/2-.06),0,.14);
+    }
+    lid.position.set(0,H/2,.34);
+    mesh(new THREE.BoxGeometry(W+.035,H+.035,.13),light,lid,0,-H/2,0);
+    foilFrame(lid,W,H,0,-H/2,.071);
+    const crest=own(new THREE.MeshStandardMaterial({map:own(stampPrint(w.monogram)),transparent:true,depthWrite:false,roughness:.4,metalness:.2}));
+    mesh(new THREE.PlaneGeometry(1.35,1.35),crest,lid,0,-H/2,.074).castShadow=false;
+   }
+   const pocketGroup=new THREE.Group();envelope.add(pocketGroup);pocketGroup.visible=standard;
+   panel([[-W/2,H/2],[-W/2,-H/2],[.06,-.2]],light,pocketGroup,.125);
+   panel([[W/2,H/2],[W/2,-H/2],[-.06,-.2]],back,pocketGroup,.14);
+   panel([[-W/2,-H/2],[W/2,-H/2],[0,.03]],light,pocketGroup,.166);
+   const flap=new THREE.Group();flap.position.set(0,H/2,.215);envelope.add(flap);flap.visible=standard;
    panel([[-W/2,0],[W/2,0],[.16,-H*.62],[0,-H*.67],[-.16,-H*.62]],light,flap,0);
    // A subtly darker crease across the actual hinge.
    mesh(new THREE.BoxGeometry(W,.025,.016),middle,flap,0,0,.025);
-   const seal=new THREE.Group();seal.position.set(0,-H*.15,.31);envelope.add(seal);
+   const seal=new THREE.Group();seal.position.set(0,-H*.15,.31);envelope.add(seal);seal.visible=!box;
    const wax=own(new THREE.MeshPhysicalMaterial({color:color("--wax-light","#b98c52"),roughness:.38,metalness:.22,clearcoat:.35,clearcoatRoughness:.39}));
    const waxDark=own(new THREE.MeshStandardMaterial({color:color("--wax-dark","#76512b"),roughness:.44,metalness:.25}));
    const outline: [number,number][]=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2;const rad=.47+.018*Math.sin(a*7)+.012*Math.cos(a*11);outline.push([rad*Math.cos(a),rad*Math.sin(a)])}
@@ -86,28 +117,38 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    const key=new THREE.DirectionalLight(warm?0xffdfb2:0xffffff,dramatic?3.5:2.35);key.position.set(-3.5,4.5,8);key.castShadow=shadow;
    key.shadow.mapSize.set(low?512:1024,low?512:1024);key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-.001;key.shadow.normalBias=.025;key.shadow.radius=3;scene.add(key);
    const rim=new THREE.DirectionalLight(0xffffff,.75);rim.position.set(4,-2,4);scene.add(rim);
-   const baseDistance=()=>Math.max(7.35,6.6/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect));
-   const coverWidth=target.closest(".tu-paper")?.querySelector<HTMLElement>(".physical-envelope")?.offsetWidth||0;
+   // Fit the complete unfolded object rather than zooming into clipped wings.
+   const fitDistance=(width:number,height:number)=>{
+    const span=2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+    return Math.max(width/(span*cam.aspect),height/span);
+   };
+   const baseDistance=()=>fitDistance(gate?12.8:6.9,box?9.5:standard?7.4:4.9);
+   const coverWidth=target.closest(".tu-paper")?.querySelector<HTMLElement>(".physical-envelope,.couture-art .art-base")?.offsetWidth||0;
    const coverDistance=()=>coverWidth?W*target.clientWidth/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect*coverWidth):baseDistance();
    const resize=()=>{const width=target.clientWidth,height=target.clientHeight;if(!width||!height)return;cam.aspect=width/height;cam.updateProjectionMatrix();const maxPixels=low?260_000:1_000_000;r.setPixelRatio(Math.min(maxRatio,Math.sqrt(maxPixels/(width*height))));r.setSize(width,height,false)};resize();observer=new ResizeObserver(resize);observer.observe(target);
    const duration=w.effects.openingDuration*1000;let start=performance.now();let last=-Infinity;let slowFrames=0;let adapted=false;let previousBend=-1;
    const draw=(now:number)=>{
     if(ended)return;
     try{
-     const t=Math.min(1,(now-start)/duration);const pose=openingPose(t);
+     const raw=Math.min(1,(now-start)/duration),t=mapOpeningTime(w.effects.timeline,raw);const pose=openingPose(t);
      if(now-last>=1000/w.effects.webglFps-2||t===1){
       if(last!==-Infinity&&now-last>80)slowFrames++;else slowFrames=Math.max(0,slowFrames-1);
       if(!adapted&&w.effects.webglQuality==="adaptive"&&slowFrames>=4){adapted=true;r.setPixelRatio(Math.max(.45,r.getPixelRatio()*.75));r.setSize(target.clientWidth,target.clientHeight,false);r.shadowMap.enabled=false;}
       last=now;
-      const base=THREE.MathUtils.lerp(coverDistance(),baseDistance(),smoothStep(0,.6,t)),orbit=w.effects.webglCamera==="orbit",top=w.effects.webglCamera==="overhead";
+      const framing=smoothStep(.04,.55,t);
+      const base=THREE.MathUtils.lerp(coverDistance(),baseDistance(),framing),stationary=w.effects.openingCamera==="static",orbit=!stationary&&w.effects.webglCamera==="orbit",top=!stationary&&w.effects.webglCamera==="overhead";
       envelope.rotation.set(top?0:-.09*(1-pose.lift),orbit ? .12*Math.sin(t*Math.PI):0,-.035*(1-pose.extract));
-      seal.position.set(.28*pose.seal,-H*.15+.35*pose.seal,.31+.85*pose.seal);seal.rotation.z=pose.seal*.4;seal.scale.setScalar(1-.16*pose.seal);seal.visible=pose.seal<.98;
+      seal.position.set(.28*pose.seal,-H*.15+.35*pose.seal,.31+.85*pose.seal);seal.rotation.z=pose.seal*.4;seal.scale.setScalar(1-.16*pose.seal);seal.visible=!box&&pose.seal<.98;
       flap.rotation.x=-Math.PI*.98*pose.hinge;
-      card.position.y=2.35*pose.extract-.62*pose.lift;card.position.z=.079+.67*pose.lift;card.rotation.x=-.04*pose.lift;
+      sideLeft.rotation.y=-Math.PI*.92*pose.hinge;sideRight.rotation.y=Math.PI*.92*pose.hinge;
+      lid.rotation.x=-Math.PI*.86*pose.hinge;
+      card.position.y=standard?2.35*pose.extract-.62*pose.lift:box?.25*pose.extract:0;
+      card.position.z=(box?.18:.079)+(standard?.67:.95)*pose.lift;
+      card.rotation.x=-.04*pose.lift;
       const bend=.12*Math.sin(Math.PI*pose.extract)*(1-pose.lift);
       if(Math.abs(previousBend-bend)>.002){for(let i=0;i<cardPositions.count;i++){const y=cardBase[i*3+1];cardPositions.setZ(i,cardBase[i*3+2]+bend*(y/(H/2))**2)}cardPositions.needsUpdate=true;cardGeo.computeVertexNormals();previousBend=bend;}
-      const dolly=1-.1*smoothStep(.02,.33,t)+.12*pose.extract-.08*pose.lift;
-      const aimY=.55*pose.extract+.55*pose.lift;
+      const dolly=stationary||!standard?1:1-.06*smoothStep(.02,.33,t)+.1*pose.extract-.04*pose.lift;
+      const aimY=standard?.55*pose.extract+.55*pose.lift:box?1.35*pose.hinge:0;
       cam.position.set(orbit?1.45*Math.sin(t*Math.PI):top?0:.48*(1-pose.lift),top?aimY:aimY-.30*(1-pose.lift),base*dolly);
       cam.lookAt(0,aimY,0);
       r.render(scene,cam);target.dataset.rendered="true";
@@ -119,5 +160,5 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
   }catch{complete(true)}
   return release;
  },[w]);
- return <div className="webgl-opening" data-engine="webgl" data-quality={w.effects.webglQuality}><div className="webgl-scene" ref={host}/><div className="webgl-opening-caption"><span>{w.monogram}</span><small>THE WEDDING INVITATION</small></div><button className="webgl-skip button outline" onClick={onFinish}>Bỏ qua hiệu ứng</button></div>;
+ return <div className="webgl-opening" data-engine="webgl" data-cover={w.effects.coverStyle} data-quality={w.effects.webglQuality}><div className="webgl-scene" ref={host}/><div className="webgl-opening-caption"><span>{w.monogram}</span><small>THE WEDDING INVITATION</small></div><button className="webgl-skip button outline" onClick={onFinish}>Bỏ qua hiệu ứng</button></div>;
 }

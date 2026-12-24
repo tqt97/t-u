@@ -1,5 +1,26 @@
 # Changelog
 
+## v2.0.0 — Haute Joaillerie
+- New lit mesh assemblies for gatefold and presentation box, upgraded physical material roughness, sheen, foil and paper edge depth across CSS and WebGL.
+- Timeline editor with validated phase boundaries, scrub, playback and native animation speed mapping. WebGL uses the same piecewise time mapping.
+- Per-shot storyboard with reordered sources, duration, motion, focus and fade settings.
+- A/B design snapshots, synchronized scrub and apply; portable versioned Wedding Theme JSON with legacy import.
+- Auto/Premium/Eco runtime policy, Quick Settings material/quality controls. No new runtime deps, no SQL migration, existing settings and music retained.
+
+## v1.9.0 — Maison Étoile
+- New Heirloom Box and Accordion invitations; 11 entry modes, 7 physical. Gesture-based scrubbing and release for all physical paper covers.
+- Four coordinated recipes; configurable stage light, hero focal position, optional manual shot controls and ordered cinematic shots.
+- Studio device preview, opt-in Hero preview, Quick Settings jump navigation and shared recipes.
+- Bounded failed-shot traversal and two decoded Hero slots; no additional runtime dependency or music download.
+- Backward-compatible configuration, existing audio and workflows retained; no SQL migration.
+
+## v1.8.0 — Sunlit Couture
+- 8 new luminous palettes, bright photographic satin stage (responsive WebP), coordinated controls and theme application.
+- Material finish, camera modes, refined gatefold/ribbon choreography, light theatre, enhanced portrait and monogram.
+- 2 new hero camera directions and configurable dissolve, reduced default vignette.
+- Quick Settings fresh collection and 12-song Vietnamese metadata catalogue with licensed upload; two new original Vietnamese-inspired instrumental demos and a refreshed default track.
+- Compatible local/live settings, all previous presets/features retained; no SQL migration.
+
 ## v1.7.0 — Haute Couture
 - Configuration-first neutral bootstrap: no original-theme or original-cover flash, selected stage decode with bounded timeout and production fail-closed retry.
 - Refined five physical stationery covers with layered foil, richer material, hinge/back panels, cast contact shadows and smoother CSS transform timeline.

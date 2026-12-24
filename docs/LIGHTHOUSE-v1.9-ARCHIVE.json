@@ -1,0 +1,23 @@
+{
+  "version": "1.9.0",
+  "lighthouse": "13.9.1",
+  "run": "2026-12-24T03:08:10.919Z",
+  "environment": "Local optimized Next.js build, Chromium mobile lab emulation, closed Gatefold; run after E2E",
+  "scores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "lcpMs": 2571.861,
+    "fcpMs": 914.5740000000001,
+    "tbtMs": 43.49999999999977,
+    "speedIndexMs": 914.5740000000001,
+    "cls": 0.0001912925050677714,
+    "transferBytes": 487906
+  },
+  "notes": [
+    "Demo intentionally noindex. Scores apply to the entry page, not real-device animation FPS or deployed Vercel latency."
+  ]
+}

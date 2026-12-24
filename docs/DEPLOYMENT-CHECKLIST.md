@@ -57,3 +57,24 @@
 - [ ] Test CSS skip, explicit WebGL, adaptive touch CSS, unsupported context and reduced motion; test genuine low-end Android/Safari/Zalo.
 - [ ] Test portrait with actual licensed hero image, image load failure and cinematic decode gate.
 - [ ] Re-run Lighthouse on staging; confirm mobile texture chosen, no default asset flash, no real guest data shared in local mode.
+
+## v1.8 Sunlit Couture release acceptance
+- [ ] Clean browser: Sunlit Rosé, daylight stage and Gatefold. Existing browser: previously published settings remain unchanged until edited.
+- [ ] Verify all eight fresh palette swatches, coordinated chapter colors, legibility of ceremony text, mobile/landscape layout and colour changes without default-theme flash.
+- [ ] Try Champagne, Rose, Pearl, Dolly/Orbit/Static (physical covers), Glide/Reveal and all dissolve modes.
+- [ ] Confirm licensed Vietnamese tracks upload/play and suggestions do not silently start another track. Verify no opening audio.
+- [ ] Re-run Lighthouse in isolation on staging and real phones; synthetic emulation is not a guarantee of device FPS or production latency.
+
+## v1.9 Maison Étoile acceptance
+- [ ] Compare Heirloom and Accordion on actual touch devices; test short-drag cancel, full drag, tap, and reduced motion.
+- [ ] Apply one recipe, adjust individual values, save, reload, and verify guest page and Studio agree.
+- [ ] Validate manual next/previous, failed-source fallback, shot order, light and focal crop with real wedding photographs.
+- [ ] Confirm Studio mobile/desktop and Hero preview; production guests must not have Quick Settings access.
+- [ ] Re-run Lighthouse on the Vercel domain, then measure opened-scene smoothness on real devices.
+
+## v2.0 Haute Joaillerie
+- [ ] Compare CSS and WebGL for envelope, gatefold and box on actual hardware. Verify drag, short drag cancellation, context loss, skip, full opening and reduced motion.
+- [ ] Edit timeline boundaries and verify handoff; test CSS scrub and full preview.
+- [ ] Reorder storyboard after uploading personal photos; check each focal position and animation.
+- [ ] Capture A/B, apply, publish, export then import the JSON package into a separate browser. Confirm wedding content and guests unchanged.
+- [ ] Test Auto, Premium and Eco on weak devices. Rerun Lighthouse for deployed domain; score is not an FPS benchmark.

@@ -1,0 +1,24 @@
+{
+  "version": "1.8.0",
+  "lighthouse": "13.9.1",
+  "run": "2026-12-24T02:58:55.383Z",
+  "environment": "Local Next.js production build, chromium mobile lab emulation, closed Gatefold, isolated measurement",
+  "scores": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "lcpMs": 2572.035,
+    "fcpMs": 914.69,
+    "tbtMs": 119.65499999999997,
+    "speedIndexMs": 967.7563302266501,
+    "cls": 0.0001912925050677714,
+    "transferBytes": 485296
+  },
+  "notes": [
+    "Initial concurrent E2E + Lighthouse run: 72 performance, 100 accessibility, 100 best practices, 60 SEO. This final audit was run after E2E completed.",
+    "Demo intentionally noindex; actual deployment and real phone performance not measured."
+  ]
+}

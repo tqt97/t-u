@@ -1,0 +1,37 @@
+{
+  "version": "1.7.0",
+  "audit": "13.9.1",
+  "scope": "Final production build, standard headless mobile Chromium, default Gatefold closed-cover, local API runtime; local host, not deployed Vercel",
+  "scores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "lcpMs": 2441.8545,
+    "cls": 0.0001912925050677714,
+    "tbtMs": 120.5,
+    "fcpMs": 918.6020000000001,
+    "speedIndexMs": 1454.8234999108076
+  },
+  "beforePreload": {
+    "performance": 94,
+    "lcpMs": 2536.4700000000003,
+    "tbtMs": 193.65899999999988
+  },
+  "arrivalRaf": {
+    "samples": 142,
+    "p50Ms": 16.69999999999999,
+    "p95Ms": 16.799999999999727,
+    "maxMs": 33.40000000000009,
+    "longTasks": [],
+    "scope": "390x844 Chromium requestAnimationFrame callbacks during 2.4s gatefold opening, no simulated CPU throttle; not visual FPS"
+  },
+  "notes": [
+    "Final preload reuses one /api/settings network request on clean Chromium load. API response no-store; correct configuration is still required before themed DOM.",
+    "Default responsive satin assets are preloaded; custom stages can incur an unused small request. This never paints the default theme.",
+    "Frame sample taken on identical animation code before early preload optimization. RAF callback interval is not compositor/display FPS.",
+    "Intentional noindex in demo; scores are synthetic, not field-device guarantees."
+  ]
+}

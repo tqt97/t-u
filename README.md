@@ -1,8 +1,8 @@
-# TU — The Wedding Experience v1.7.0
+# TU — The Wedding Experience v2.0.0
 
 Quốc Tuấn & Kiều Uyên · Quiet Luxury × Cinematic Romance.
 Next.js App Router, TypeScript, Tailwind CSS, Three.js, GSAP, Motion, Lenis, Zod.
-Haute Couture Edition: 19 coordinated themes, five refined physical invitation covers and four alternative entry experiences, neutral configuration-first bootstrap, material-aware stage, adaptive motion and an improved local Quick Settings panel. All guest and administration workflows are retained.
+Haute Joaillerie Edition: 27 coordinated themes, seven physical invitation covers and four alternative entry experiences, neutral configuration-first bootstrap, material-aware stage, adaptive motion and an improved local Quick Settings panel. All guest and administration workflows are retained.
 
 ## Run immediately (no account or DB required)
 
@@ -24,6 +24,34 @@ Open http://localhost:3000. No .env is necessary. Local is the default even for 
 | /thank-you | Post-wedding thank-you |
 
 `/?guest=Anh%20Minh` is a display-name preview, not access control. Use a generated token for invitation-specific RSVP.
+
+## v2.0 — Haute Joaillerie
+- **Physical invitation engine:** Wax Envelope, Rose Gatefold and Heirloom Box have separate lit Three.js geometry; gate hinges, actual rigid box rim/lid and rising card. The remaining invitations keep their lightweight CSS 3D renderers. Select explicit WebGL and Premium to compare; Auto preserves CSS-first Gatefold/Box and considers device capabilities for Envelope. Eco always uses CSS; drag uses CSS for direct interaction.
+- Four simulated materials (cotton, satin, velvet, vellum). CSS surfaces reuse compressed paper grain; Three.js uses physically based roughness, sheen, bump and foil. No new runtime dependency or image download.
+- **Studio → Haute Joaillerie**: editable timing boundaries, duration, native CSS frame scrub/play, material and quality, per-shot camera/focus/duration/dissolve and reorderable storyboard, A/B snapshots with synchronized scrub, portable versioned JSON. Choose content/media in existing tabs; compare one design, switch to another, return to capture B and apply the chosen presentation.
+- **Quick Settings**: material and Auto/Premium/Eco quality, standard/slow timeline shortcuts, new Rose Joaillerie recipe and real-time preview. Studio for advanced timeline and storyboard.
+- **Runtime quality**: Auto caps particles and zoom on constrained devices, Premium respects configured settings, Eco caps effects and forces CSS. Existing GPU renderer reduces resolution and disables shadows under sustained frame delays. Reduced motion remains authoritative.
+- Theme package v2 imports legacy unwrapped design JSON and excludes wedding content/media/guest records. Storyboard travels by source position (not image files).
+- All 11 entries, 27 themes, eight demo instrumental tracks and previous workflows retained; no SQL migration needed.
+- [Haute Joaillerie architecture and testing](docs/HAUTE-JOAILLERIE.md) · [test report](docs/TEST-REPORT.md).
+
+## v1.9 — Maison Étoile
+- 11 entry modes in total. New Heirloom Box uses a layered tray, velvet, hinged lid and rising card; Accordion uses two articulated wings with separately folding leaves. Wax Envelope retains its adaptive Three.js/CSS renderer; the other paper covers use lightweight CSS 3D.
+- Drag on any of the seven physical invitations (when Gesture is enabled) or tap to open. Small drags reset. No added opening audio.
+- Four coordinated design recipes: Maison Étoile, Jardin Étoile, Pearl Atelier and Riviera Première. Apply from Quick Settings or Studio; ceremony content, guest data and media are not replaced.
+- Stage Lighting (Daylight, Atelier, Soft), Hero focal position (top, center, bottom), optional previous/next shot controls, failed-shot skipping, reorderable cinematic shots and explicit mobile/desktop Studio preview. Hero preview is opt-in.
+- All v1.8 features, 27 palettes and eight original instrumental tracks retained; local saved settings automatically acquire new fields. No database migration.
+- [Maison Étoile design and architecture](docs/MAISON-ETOILE.md) · [test report](docs/TEST-REPORT.md).
+
+## v1.8 — Sunlit Couture
+
+- Eight joyful, refined palettes: Sunlit Rosé (default), Peach Champagne, Buttercream Garden, Peony Bloom, Pearlescent Lilac, Riviera Sky, Fresh Matcha and Coral Éclat. Prior 19 palettes are retained.
+- Fresh themes coordinate page, ceremony, stationery, accent and petals. New photo-real Sunlit Silk backdrop: separate 12 KB mobile and 36 KB desktop WebP.
+- New finish (champagne / rose / pearl), physical-cover camera (dolly / orbit / static), staged gate hinges and ribbon loop release; brighter theatre drapes, monogram and portrait frames. WebGL envelope retains its dedicated camera and lighting options.
+- Glide and Reveal cinema directions, Silk / Classic / Soft cut dissolve, decoded image handoff, reduced default zoom and vignette. All animated covers remain compositor-based except explicitly selected WebGL. 
+- Quick Settings gains named four-color swatches and shared theme application, finish and camera controls. Existing saved local/live designs are preserved; click Mặc định for fresh defaults or choose Sunlit Rosé. No SQL migration.
+- Eight playable instrumental demo tracks (six retained and two new original Vietnamese-inspired 42-second tracks: Ngày nắng bên nhau and Vườn xuân có đôi) plus a catalogue of 12 Vietnamese wedding song names (metadata only). Choose a song suggestion in Quick Settings then upload your licensed MP3/M4A; the file receives the selected title and artist on the invitation. In Studio choose uploaded file and edit its metadata. The commercial recordings are not included. Opening is silent.
+- See [Sunlit Couture design notes](docs/SUNLIT-COUTURE.md) and [test report](docs/TEST-REPORT.md).
 
 ## v1.7 — Haute Couture
 - No default-theme flash: the initial page is a neutral, non-themed TU bootstrap. Runtime /api/settings confirms demo/live mode, local settings are schema-validated only in demo, and the selected background/paper is decoded with a bounded 450ms wait. Then the configured cover is mounted once. Production failure shows retry rather than a wrong/default invitation.
@@ -48,7 +76,7 @@ See [Rose Couture usage and architecture](docs/ROSE-COUTURE.md).
 4. Save up to 20 named design presets. Export or import validated JSON design files (theme, layout, type and effects; not guest data or media). Apply a saved preset, then **Xuất bản** to persist theme and effect settings. Restore loads the most recently published settings, not a history of all releases.
 5. Content → Góc quay Cinematic: choose up to eight extra shots. If empty, hero uses gallery order. The supplied shots are simulated pan/zoom framings of still images, not filmed camera angles. Film mode uses a separate video (without concurrent animated slideshow). 
 6. Clicking the actual seal or main button opens the invitation. Dragging upward on the interactive seal scrubs the actual layered CSS scene, then completes after threshold release; short drag resets. Both pointer types and keyboard button work. Configure gesture mode, 0.7–15 seconds opening duration, 0.1–1.5 seconds handoff. Opening Foley has been removed, including for migrated settings. The four physical CSS covers remain composited; only Wax Envelope supports WebGL. Grand Theatre, Monogram Lumière, Portrait Première and Direct Editorial provide non-stationery entry. Before opening in a stationery/monogram/theatre mode, no couple image or video is rendered (Portrait Première opts into the hero photo); the photographic textures are the original AI-generated linen backdrop and rose petal sprite. The closed stationery cover stays lightweight CSS 3D. For Wax Envelope, Atelier defaults to real Three.js WebGL meshes with thickness, materials, engraved wax texture, shadow and camera motion. Classic/CSS, unsupported/failed WebGL, Instant and reduced motion have safe fallback paths. The 3D scene is procedural, not a ray-traced physical simulation.
-7. No loading popup. The closed cover remains until GPU renders; the opened scene holds until body mounts; theme-coordinated opacity fade replaces the scene. Original 6 demo tracks (including a new 45-second Vietnamese-style instrumental ballad) can be selected and previewed in Content; upload licensed real songs via Media. Demo QR encodes only a non-payment text and only displays when demo=true + demoQR=true, never as actual bank details.
+7. No loading popup. The closed cover remains until GPU renders; the opened scene holds until body mounts; theme-coordinated opacity fade replaces the scene. Eight demo tracks, including two new 42-second Vietnamese-inspired instrumental originals and the earlier 45-second ballad can be selected and previewed in Content; upload licensed real songs via Media. Demo QR encodes only a non-payment text and only displays when demo=true + demoQR=true, never as actual bank details.
 8. Default uses native scrolling and decode-gated two-slot crossfade/pan/zoom, no per-scroll hero transforms. Hero movement and video pause offscreen or on request. Three.js is imported on explicit opening; WeddingBody may warm on desktop hover but mounts only at handoff, GPU resources disposed after scene ends. No guaranteed FPS on every device. See docs/WEBGL-ARCHITECTURE.md and docs/SIGNATURE-DESIGN-SYSTEM.md.
 
 ## Storage
@@ -58,7 +86,7 @@ Local mode is intentionally public and has no authentication; do not enter priva
 
 ## Production on Vercel + Supabase
 
-1. Create Supabase project. Run `supabase/schema.sql`, `migration-v1.1.sql`, `migration-v1.2.sql`, `migration-v1.3.sql` in order on a fresh DB. Existing v1.2 DB only needs v1.3; existing v1.3 needs no SQL migration for v1.4–v1.7 (settings JSON defaults). Migration creates private `tu-wedding-media` bucket if storage schema exists, and extends media metadata. Verify bucket privacy and project upload limits (plan/global limit may be below 100 MB).
+1. Create Supabase project. Run `supabase/schema.sql`, `migration-v1.1.sql`, `migration-v1.2.sql`, `migration-v1.3.sql` in order on a fresh DB. Existing v1.2 DB only needs v1.3; existing v1.3 needs no SQL migration for v1.4–v2.0 (settings JSON defaults). Migration creates private `tu-wedding-media` bucket if storage schema exists, and extends media metadata. Verify bucket privacy and project upload limits (plan/global limit may be below 100 MB).
 2. Copy .env.example to .env.local for local staging or set the variables in Vercel Environment Variables:
 
 ```dotenv
@@ -95,7 +123,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Optional CHROMIUM_PATH for installed Chrome-compatible executable. DB tests use real PostgreSQL WASM (PGlite) with migration replay; they cannot verify hosted Storage REST. Playwright desktop/mobile emulation includes legacy features and v1.7 quick settings, covers, interactive drag, whole-page theme, QR demo and WebGL render/fallback, motion, presets, storage. See docs/TEST-REPORT.md. Historical technical reference in docs/README-v1.2-archive.md is **not** current setup instructions.
+Optional CHROMIUM_PATH for installed Chrome-compatible executable. DB tests use real PostgreSQL WASM (PGlite) with migration replay; they cannot verify hosted Storage REST. Playwright desktop/mobile emulation includes legacy features and v2.0 quick settings, covers, interactive drag, whole-page theme, QR demo and WebGL render/fallback, motion, presets, storage. See docs/TEST-REPORT.md. Historical technical reference in docs/README-v1.2-archive.md is **not** current setup instructions.
 
 ## Source map
 

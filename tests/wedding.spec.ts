@@ -163,7 +163,7 @@ test("Excel XLSX import",async({page})=>{
 test("TU physical envelope, theme presets, effects and no early portraits",async({page})=>{
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto("/");await useEnvelope(page);await expect(page.locator(".wax-seal")).toHaveText("TU");await expect(page.locator(".tu-intro img")).toHaveCount(0);await expect(page.locator(".physical-flap")).toBeVisible();
- await expect(page.locator(".tu-petals i")).toHaveCount(8);
+ await expect(page.locator(".tu-petals i")).toHaveCount(await page.evaluate(()=>{const n=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};return n.hardwareConcurrency<=4||(n.deviceMemory!==undefined&&n.deviceMemory<=4)||n.connection?.saveData?4:8}));
  await page.goto("/studio");await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
  await page.getByLabel("Theme",{exact:true}).selectOption("rose");await page.getByLabel("Kiểu mở").selectOption("instant");
  await page.getByLabel("Hiệu ứng Hero").selectOption("still");await page.getByLabel("Loại cánh hoa").selectOption("none");
@@ -252,7 +252,7 @@ test("Signature drag directly moves paper and opens with no preparation popup",a
 
 test("Rose Couture local live settings, five covers, save and reopen",async({page})=>{
  await page.goto("/");
- await expect(page.locator(".wedding-root")).toHaveClass(/theme-couture/);
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-sunlit/);
  await expect(page.locator(".cover-gatefold")).toBeVisible();
  await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
  const panel=page.getByRole("region",{name:"Tinh chỉnh giao diện"});
@@ -284,7 +284,7 @@ test("live mode ignores local settings and hides quick settings",async({page,req
  await page.goto("/");
  await expect(page.getByRole("button",{name:"Mở thiệp cưới"})).toBeEnabled();
  await expect(page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true})).toHaveCount(0);
- await expect(page.locator(".wedding-root")).toHaveClass(/theme-couture/);
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-sunlit/);
 });
 test("new folio opens smoothly without foley or WebGL request",async({page})=>{
  await page.emulateMedia({reducedMotion:"no-preference"});
@@ -315,16 +315,16 @@ test("v1.7 no default theme or cover paints before saved settings resolve",async
  await expect(page.locator(".wedding-root")).toHaveClass(/theme-noir/);
  await expect(page.locator(".cover-folio")).toBeVisible();
  const seen=await page.evaluate(()=>(window as typeof window&{__seenThemes?:string[]}).__seenThemes||[]);
- expect(seen.some(c=>c.includes("theme-couture"))).toBe(false);
+ expect(seen.some(c=>c.includes("theme-sunlit"))).toBe(false);
  await expect(page.locator(".wedding-bootstrap")).toHaveCount(0);
 });
 
-test("v1.7 all eight interactive arrivals animate and hand off to decoded hero",async({page,request})=>{
- test.setTimeout(90000);
+test("v1.9 all ten interactive arrivals animate and hand off to decoded hero",async({page,request})=>{
+ test.setTimeout(120000);
  await page.emulateMedia({reducedMotion:"no-preference"});
  const data=await (await request.get("/api/settings")).json();
  await page.goto("/");
- for(const type of ["gatefold","ribbon","vellum","folio","envelope","curtain","monogram","portrait"]){
+ for(const type of ["gatefold","ribbon","vellum","folio","envelope","curtain","monogram","portrait","heirloom","accordion"]){
   await page.evaluate(({settings,type})=>{const s=structuredClone(settings);s.effects.coverStyle=type;s.effects.openingEngine="css";s.effects.openingDuration=.7;s.effects.handoffDuration=.1;s.effects.musicAutoplay=false;s.effects.introPetals=false;localStorage.setItem("qu-studio-v12",JSON.stringify({settings:s,assets:[],tables:[],ops:[],audit:[],analytics:[]}))},{settings:data.settings,type});
   await page.reload();
   await expect(page.locator(type==="envelope"?".physical-envelope":".cover-"+type)).toBeVisible();
@@ -372,4 +372,170 @@ test("v1.7 failed runtime settings remains neutral with retry, never paints defa
  await expect(page.locator(".wedding-bootstrap").getByRole("alert")).toContainText("Không tải được cấu hình");
  await expect(page.locator(".wedding-root")).toHaveCount(0);
  await expect(page.getByRole("button",{name:"Thử tải lại"})).toBeVisible();
+});
+
+test("v1.8 Sunlit collection, finish and camera persist and expose licensed music catalogue",async({page})=>{
+ await page.goto("/");
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-sunlit/);
+ await expect(page.locator(".wedding-root")).toHaveClass(/stage-sunlight/);
+ await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
+ const panel=page.getByRole("region",{name:"Tinh chỉnh giao diện"});
+ await panel.getByRole("button",{name:"Áp dụng Riviera Sky",exact:true}).click();
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-riviera/);
+ await panel.getByLabel("Ép kim & chất liệu",{exact:true}).selectOption("pearl");
+ await panel.getByLabel("Camera mở thiệp",{exact:true}).selectOption("orbit");
+ await panel.getByLabel("Kiểu chuyển cảnh",{exact:true}).selectOption("cut");
+ await panel.getByLabel("Bản nhạc",{exact:true}).selectOption("/music/vuon-xuan-co-doi.mp3");
+ await expect(page.locator("audio")).toHaveAttribute("src","/music/vuon-xuan-co-doi.mp3");
+ await panel.getByRole("button",{name:"Nghe thử",exact:true}).click();
+ await expect(panel.getByRole("button",{name:"Tạm dừng",exact:true})).toBeVisible();
+ await panel.getByRole("button",{name:"Tạm dừng",exact:true}).click();
+ await panel.getByLabel("Gợi ý nhạc Việt (cần file cấp phép)").selectOption("Hơn cả yêu");
+ await expect(panel.getByLabel("Bản nhạc",{exact:true})).not.toHaveValue("Hơn cả yêu");
+ await panel.getByRole("button",{name:"Lưu",exact:true}).click();
+ await page.reload();
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-riviera/);
+ await expect(page.locator(".wedding-root")).toHaveClass(/finish-pearl/);
+ await expect(page.locator(".wedding-root")).toHaveClass(/camera-orbit/);
+ await page.goto("/studio");await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
+ await expect(page.getByLabel("Theme",{exact:true})).toHaveValue("riviera");
+ await expect(page.getByLabel("Kiểu chuyển cảnh",{exact:true})).toHaveValue("cut");
+});
+
+test("v1.9 Maison recipe persists and Studio previews mobile invitations and hero",async({page})=>{
+ await page.goto("/");
+ await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
+ const panel=page.getByRole("region",{name:"Tinh chỉnh giao diện"});
+ await panel.getByRole("button",{name:/Maison Étoile/}).click();
+ await expect(page.locator(".cover-heirloom")).toBeVisible();
+ await panel.getByLabel("Ánh sáng sân khấu").selectOption("soft");
+ await panel.getByLabel("Vị trí ảnh Hero").selectOption("top");
+ await panel.getByRole("button",{name:"Lưu",exact:true}).click();
+ await expect(panel.locator(".quick-footer [role=status]")).toContainText("Đã lưu");
+ await page.reload();
+ await expect(page.locator(".wedding-root")).toHaveClass(/light-soft/);
+ await expect(page.locator(".cover-heirloom")).toBeVisible();
+ await page.goto("/studio");
+ await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
+ await expect(page.getByLabel("Ánh sáng sân khấu")).toHaveValue("soft");
+ await expect(page.getByLabel("Vị trí ảnh Hero")).toHaveValue("top");
+ await page.getByRole("button",{name:"Mobile",exact:true}).click();
+ await expect(page.locator(".studio-design-preview.preview-phone")).toBeVisible();
+ await page.getByRole("button",{name:"Xem preview Hero",exact:true}).click();
+ await expect(page.locator(".studio-hero-preview")).toBeVisible();
+});
+
+test("v1.9 paper drag opens a physical accordion and manual hero navigation works",async({page,request},testInfo)=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ const {settings:s}=await (await request.get("/api/settings")).json();
+ s.effects.coverStyle="accordion";s.effects.openingGesture="both";s.effects.openingDuration=1.5;s.effects.introPetals=false;s.effects.hero="cinematic";s.effects.heroControls=true;s.effects.heroDissolve="cut";s.effects.shotDuration=12;
+ await page.addInitScript(settings=>localStorage.setItem("qu-studio-v12",JSON.stringify({settings,assets:[],tables:[],ops:[],audit:[],analytics:[]})),s);
+ await page.goto("/");
+ const button=page.getByRole("button",{name:"Chạm tấm thiệp để mở"});
+ await expect(button).toBeVisible();
+ const box=(await button.boundingBox())!;
+ const x=box.x+box.width/2,y=box.y+box.height/2;
+ if(testInfo.project.name==="mobile"){
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y}]});
+  await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x,y:y-120}]});
+  await expect(page.locator(".couture-interaction")).toHaveClass(/art-dragging/);
+  await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+ }else{
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y-160,{steps:12});
+  await expect(page.locator(".couture-interaction")).toHaveClass(/art-dragging/);
+  await page.mouse.up();
+ }
+ await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:20000});
+ await expect(page.locator("#hero-title")).toBeVisible();
+ const controls=page.getByRole("group",{name:"Điều khiển góc quay"});
+ await expect(controls).toContainText("01 /");
+ await controls.getByRole("button",{name:"Ảnh Hero tiếp"}).click();
+ await expect(controls).toContainText("02 /");
+});
+
+test("v2 Haute Joaillerie timeline, comparison, portable theme and adaptive quality",async({page})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.goto("/studio");
+ await page.getByRole("button",{name:"Haute Joaillerie",exact:true}).click();
+ await page.getByLabel("Chất liệu bề mặt").selectOption("velvet");
+ await page.getByLabel("Chất lượng thích ứng").selectOption("eco");
+ await page.getByLabel("Kết thúc tháo niêm phong").fill("32");
+ await page.getByLabel("Tua khung hình mở thiệp").fill("50");
+ const preview=page.locator(".joaillerie-preview").first();
+ await expect(preview.locator(".artwork-opening")).toBeVisible();
+ const paused=await preview.locator(".gate-left").evaluate(el=>el.getAnimations().some(a=>a.playState==="paused"));
+ expect(paused).toBe(true);
+ await page.getByRole("button",{name:"Chụp thiết kế A",exact:true}).click();
+ await page.getByRole("button",{name:"Thiết kế",exact:true}).click();
+ await page.getByLabel("Theme",{exact:true}).selectOption("riviera");
+ await page.getByRole("button",{name:"Haute Joaillerie",exact:true}).click();
+ await page.getByRole("button",{name:"Chụp thiết kế B",exact:true}).click();
+ await expect(page.locator(".joaillerie-compare .theme-sunlit")).toBeVisible();
+ await expect(page.locator(".joaillerie-compare .theme-riviera")).toBeVisible();
+ await page.getByRole("button",{name:"Áp dụng A",exact:true}).click();
+ const download=page.waitForEvent("download");await page.getByRole("button",{name:"Xuất Wedding Theme v2"}).click();
+ const file=await download;expect(file.suggestedFilename()).toBe("tu-wedding-theme-v2.json");
+ const path=await file.path();expect(path).toBeTruthy();
+ await page.getByLabel("Chất liệu bề mặt").selectOption("satin");
+ await page.getByLabel("Nhập Wedding Theme v2").setInputFiles(path!);
+ await expect(page.getByLabel("Chất liệu bề mặt")).toHaveValue("velvet");
+ await page.getByRole("button",{name:"Xuất bản",exact:true}).click();
+ await expect(page.getByRole("status")).toHaveText("Đã cập nhật.");
+ await page.goto("/");
+ await expect(page.locator(".wedding-root")).toHaveClass(/material-velvet/);
+ await expect(page.locator(".tu-petals i")).toHaveCount(4);
+ await page.getByRole("button",{name:"Mở thiệp cưới"}).click();
+ await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:15000});
+ await expect(page.locator("#hero-title")).toBeVisible();
+ await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
+ const quick=page.getByRole("region",{name:"Tinh chỉnh giao diện"});
+ await quick.getByRole("button",{name:"Áp dụng bộ thiết kế Rose Joaillerie",exact:true}).click();
+ await expect(page.locator(".wedding-root").first()).toHaveClass(/theme-bloom.*material-satin/);
+ await quick.getByRole("button",{name:"Mở chậm tinh tế",exact:true}).click();
+ await quick.getByRole("button",{name:"Lưu",exact:true}).click();
+ const persisted=await page.evaluate(()=>JSON.parse(localStorage.getItem("qu-studio-v12")!).settings);
+ expect(persisted.effects.timeline.unfold).toBe(66);
+});
+
+test("v2 storyboard changes actual Hero sequence and per-shot camera",async({page,request})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ const {settings:s}=await (await request.get("/api/settings")).json();
+ await page.goto("/studio");
+ await page.getByRole("button",{name:"Haute Joaillerie",exact:true}).click();
+ await page.getByRole("button",{name:"Góc 2 lên",exact:true}).click();
+ await page.getByLabel("Camera góc 1").selectOption("static");
+ await page.getByLabel("Vị trí góc 1").selectOption("top");
+ await page.getByLabel("Thời lượng góc 1").fill("20");
+ await page.getByLabel("Camera góc 2").selectOption("pan");
+ await page.getByLabel("Kiểu chuyển góc 2").selectOption("cut");
+ await page.getByRole("button",{name:"Xuất bản",exact:true}).click();
+ await expect(page.getByRole("status")).toHaveText("Đã cập nhật.");
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("qu-studio-v12")!).settings);
+ expect(saved.effects.storyboard[0].sourceIndex).toBe(1);expect(saved.effects.storyboard[0].focus).toBe("top");
+ expect(saved.hero).toBe(s.hero);
+ await page.evaluate(()=>{const data=JSON.parse(localStorage.getItem("qu-studio-v12")!);data.settings.effects.coverStyle="direct";localStorage.setItem("qu-studio-v12",JSON.stringify(data))});
+ await page.goto("/");
+ await expect(page.locator(".cinema-shot.current")).toHaveClass(/motion-static/);
+ await expect(page.locator(".cinema-shot.current img")).toHaveCSS("object-position","50% 24%");
+ await page.getByRole("button",{name:"Ảnh Hero tiếp"}).click();
+ await expect(page.locator(".cinema-shot.current")).toHaveClass(/motion-pan/);
+});
+
+test("v2 Gatefold and Heirloom render separate Three.js mesh scenes",async({page,request})=>{
+ test.setTimeout(90000);
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ const {settings}=await (await request.get("/api/settings")).json();
+ await page.goto("/");
+ for(const cover of ["gatefold","heirloom"]){
+  await page.evaluate(({settings,cover})=>{const s=structuredClone(settings);s.effects.coverStyle=cover;s.effects.openingEngine="webgl";s.effects.performancePolicy="premium";s.effects.webglQuality="low";s.effects.openingDuration=3.2;s.effects.musicAutoplay=false;s.effects.timeline={release:30,unfold:60,present:87};localStorage.setItem("qu-studio-v12",JSON.stringify({settings:s,assets:[],tables:[],ops:[],audit:[],analytics:[]}))},{settings,cover});
+  await page.reload();
+  await expect(page.locator(".cover-"+cover)).toBeVisible();
+  await page.getByRole("button",{name:"Mở thiệp cưới"}).click();
+  await expect(page.locator(".webgl-opening[data-cover='"+cover+"'] .webgl-scene[data-rendered=true]")).toBeAttached({timeout:15000});
+  await expect(page.locator("canvas.invitation-webgl-canvas")).toBeVisible();
+  await expect(page.locator(".intro-screen")).toHaveCount(0,{timeout:20000});
+  await expect(page.locator("#hero-title")).toBeVisible();
+  await expect(page.locator("canvas.invitation-webgl-canvas")).toHaveCount(0);
+ }
 });

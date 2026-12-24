@@ -7,6 +7,8 @@ import "@fontsource/be-vietnam-pro/600.css";
 import "./globals.css";
 import "./couture.css";
 import "./haute-couture.css";
+import "./maison.css";
+import "./joaillerie.css";
 import {wedding} from "@/config/wedding";
 export const metadata:Metadata={
  metadataBase:new URL(process.env.SITE_URL || (process.env.VERCEL_URL ? "https://"+process.env.VERCEL_URL : "http://localhost:3000")),
