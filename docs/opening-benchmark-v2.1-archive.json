@@ -1,0 +1,293 @@
+{
+  "browser": "firefox",
+  "version": "162.0.1",
+  "environment": "headless local lab; not physical hardware, not Lighthouse",
+  "results": [
+    {
+      "cover": "gatefold",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3130,
+      "sampledFrames": 47,
+      "p95FrameMs": 133,
+      "slowOver34ms": 32
+    },
+    {
+      "cover": "ribbon",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3048,
+      "sampledFrames": 96,
+      "p95FrameMs": 50.4,
+      "slowOver34ms": 25
+    },
+    {
+      "cover": "vellum",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3109,
+      "sampledFrames": 91,
+      "p95FrameMs": 67.5,
+      "slowOver34ms": 29
+    },
+    {
+      "cover": "folio",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3068,
+      "sampledFrames": 79,
+      "p95FrameMs": 83.6,
+      "slowOver34ms": 37
+    },
+    {
+      "cover": "envelope",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3043,
+      "sampledFrames": 54,
+      "p95FrameMs": 116.9,
+      "slowOver34ms": 32
+    },
+    {
+      "cover": "heirloom",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3093,
+      "sampledFrames": 70,
+      "p95FrameMs": 99.9,
+      "slowOver34ms": 37
+    },
+    {
+      "cover": "accordion",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3040,
+      "sampledFrames": 77,
+      "p95FrameMs": 67.5,
+      "slowOver34ms": 42
+    },
+    {
+      "cover": "curtain",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3050,
+      "sampledFrames": 170,
+      "p95FrameMs": 33.2,
+      "slowOver34ms": 4
+    },
+    {
+      "cover": "monogram",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3072,
+      "sampledFrames": 103,
+      "p95FrameMs": 66.7,
+      "slowOver34ms": 19
+    },
+    {
+      "cover": "portrait",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3048,
+      "sampledFrames": 165,
+      "p95FrameMs": 17.3,
+      "slowOver34ms": 5
+    },
+    {
+      "cover": "direct",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "engine": "direct",
+      "configuredMs": 0,
+      "elapsedMs": 388,
+      "sampledFrames": 0,
+      "p95FrameMs": null,
+      "slowOver34ms": null
+    },
+    {
+      "cover": "gatefold",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3107,
+      "sampledFrames": 139,
+      "p95FrameMs": 33.4,
+      "slowOver34ms": 5
+    },
+    {
+      "cover": "ribbon",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3040,
+      "sampledFrames": 180,
+      "p95FrameMs": 17.2,
+      "slowOver34ms": 0
+    },
+    {
+      "cover": "vellum",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3041,
+      "sampledFrames": 182,
+      "p95FrameMs": 17.2,
+      "slowOver34ms": 0
+    },
+    {
+      "cover": "folio",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3048,
+      "sampledFrames": 173,
+      "p95FrameMs": 33.2,
+      "slowOver34ms": 1
+    },
+    {
+      "cover": "envelope",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3051,
+      "sampledFrames": 122,
+      "p95FrameMs": 34.2,
+      "slowOver34ms": 9
+    },
+    {
+      "cover": "heirloom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3050,
+      "sampledFrames": 172,
+      "p95FrameMs": 33.2,
+      "slowOver34ms": 1
+    },
+    {
+      "cover": "accordion",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3057,
+      "sampledFrames": 153,
+      "p95FrameMs": 33.3,
+      "slowOver34ms": 4
+    },
+    {
+      "cover": "curtain",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3027,
+      "sampledFrames": 183,
+      "p95FrameMs": 17.2,
+      "slowOver34ms": 0
+    },
+    {
+      "cover": "monogram",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3044,
+      "sampledFrames": 183,
+      "p95FrameMs": 17.2,
+      "slowOver34ms": 0
+    },
+    {
+      "cover": "portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "css",
+      "configuredMs": 2400,
+      "elapsedMs": 3045,
+      "sampledFrames": 183,
+      "p95FrameMs": 17.2,
+      "slowOver34ms": 0
+    },
+    {
+      "cover": "direct",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "engine": "direct",
+      "configuredMs": 0,
+      "elapsedMs": 294,
+      "sampledFrames": 0,
+      "p95FrameMs": null,
+      "slowOver34ms": null
+    }
+  ]
+}

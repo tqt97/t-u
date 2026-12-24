@@ -1,8 +1,8 @@
-# TU — The Wedding Experience v2.0.0
+# TU — The Wedding Experience v2.2.0 · Atelier Motion
 
 Quốc Tuấn & Kiều Uyên · Quiet Luxury × Cinematic Romance.
 Next.js App Router, TypeScript, Tailwind CSS, Three.js, GSAP, Motion, Lenis, Zod.
-Haute Joaillerie Edition: 27 coordinated themes, seven physical invitation covers and four alternative entry experiences, neutral configuration-first bootstrap, material-aware stage, adaptive motion and an improved local Quick Settings panel. All guest and administration workflows are retained.
+Maison de Lumière Edition: 31 coordinated themes, seven physical invitation covers and four alternative entry experiences, neutral configuration-first bootstrap, material-aware stage, adaptive motion and an improved local Quick Settings panel. All guest and administration workflows are retained.
 
 ## Run immediately (no account or DB required)
 
@@ -24,6 +24,60 @@ Open http://localhost:3000. No .env is necessary. Local is the default even for 
 | /thank-you | Post-wedding thank-you |
 
 `/?guest=Anh%20Minh` is a display-name preview, not access control. Use a generated token for invitation-specific RSVP.
+
+## v2.2 — Atelier Motion
+
+Nâng cấp trực tiếp từ v2.1, không thay đổi storage key, Supabase schema hoặc thư viện nhạc. Tone mặc định Maison de Lumière (hồng ngọc/kem/champagne). 
+
+- **Quick Settings → Kiểu mở thiệp**: Optical material engine (Atelier Motion / Maison v2.1), ánh sáng vật liệu, thời gian lắng khi kéo hụt, preview thanh tua. Lưu để áp dụng qua lần tải sau.
+- **Studio → Performance Lab**: thử riêng 7 mẫu CSS hoặc chạy tất cả, thu RAF frame intervals, p95, số mẫu >34ms; xuất JSON. Bản đo không đại diện GPU FPS, WebGL, end-to-end hay Lighthouse. Hủy khi tab ẩn; không ghi vào thiết lập.
+- **Physical motion**: bản lề có quán tính nhỏ, độ lắng khi kéo hụt, vật liệu có vân, ánh sáng, viền nhiều lớp, giữ màu từ palette. CSS 3D giữ nguyên cho tất cả 7 mẫu; Three.js tùy chọn cho 3 mẫu cũ.
+- **Performance**: texture đúng theo cấu hình, ưu tiên background đã chọn, giảm tải decoration ban đầu, không tải body chỉ vì hover, tách việc tải body sau frame bắt đầu, giữ chủ đề đã lưu.
+- Xem [kiến trúc Atelier](docs/ATELIER-MOTION.md), [báo cáo kiểm thử mới](docs/TEST-REPORT.md), [Lighthouse](docs/LIGHTHOUSE-SUMMARY.json) và [benchmark](docs/opening-benchmark.json). Mục tiêu Lighthouse >95 là mục tiêu phát hành, không đảm bảo thiết bị hoặc lab khác nhau.
+
+## v2.1 — Maison de Lumière (tính năng kế thừa)
+
+The default installation is now a bright rose-champagne, daylight-lit stationery collection. Existing published settings remain intact (including theme, cover, guests, uploaded media and presets).
+
+- **Signature identity:** joined TU serif initials, champagne foil, paper grain, coordinated cards, rose/ivory palette, configurable Signature / Heritage / Minimal mark.
+- **31 palettes:** Maison de Lumière, Rosewater Silk, Apricot Pearl and Lavender Daylight added to the previous 27. All can be changed throughout the layout.
+- **Physical opening:** seven lightweight CSS 3D invitations; shared pointer-capture and frame-coalesced directional scrubbing, velocity-aware release. Envelope, Gatefold and Heirloom retain optional Three.js meshes. This is simulated paper/material lighting, not a photographed moving object.
+- **Stationery suite:** ceremony paper cards and separate RSVP reply slip; proportional Vietnamese typography, cohesive chapters, responsive album. Album lightbox loads its full image only when opened.
+- **Director:** configurable loop, outgoing-shot transition timing, decoded first frame before secondary preloading, existing editable storyboard and per-shot camera.
+- **Quick Settings:** immediate preview of design, visual mark/color sample, undo/redo, scroll to chapters, save and replay. Only Local exposes Quick Settings.
+- **Studio:** explicit persistent draft, restore, publish, discard, bounded 20-step undo/redo; published settings are unchanged until Publish. Drafts live in the editing browser in both modes; not a collaborative cloud draft system. Stale base check protects against ordinary tab conflicts, but is not an atomic multi-owner locking protocol.
+- **Audio:** existing eight instrumental originals retained, configurable native HTML audio fade, explicit pause/play, source-change race protection; no opening sound. Upload licensed music via Studio/Quick Settings.
+- **Adaptive runtime:** reduced motion, connection type, save-data, core/memory budget, idle frame sampler, hidden-page petals pause. GPU remains on demand. Saved preferences are never overwritten by runtime quality changes.
+- **Security:** bounded request payloads, malformed JSON handling, session expiry validation, URL dot-segment rejection, stale-publish check, permissions policy. Local remains deliberately open; Production fail-closed checks included.
+
+### Try the new edition
+
+1. Open `/`, click the **settings icon**. Select the Maison de Lumière design recipe or choose a specific cover/theme.
+2. Change the design and click **Lưu** to apply it to future visits on this browser. Use **Xem lại màn hình mở thiệp** to replay.
+3. In `/studio`, change design, click **Lưu nháp**, reload Studio to restore the draft, and click **Xuất bản** only after review. The previous published design stays visible to guests until publication.
+4. To use your old v2.0 configuration, deploy v2.2 on the same origin or import a saved Wedding Theme JSON. Existing Local key `qu-studio-v12` and IndexedDB name are unchanged.
+
+### Repeatable quality gates
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run test:db
+npm run build
+npx playwright install --with-deps chromium firefox webkit
+npm run test:e2e
+npm run test:cross
+npm run test:visual
+# On a separate terminal, npm run start -- --port 3003
+npm run benchmark:opening
+```
+
+For the failure-closed guard suite, start a separate server on port 3004 with `WEDDING_MODE=production`, a temporary test password (16+ chars), a temporary test session secret (32+ chars), and no Supabase credentials. Run `npm run test:guards`; this must never replace a real staging DB test.
+
+Visual golden screenshots are captured with Firefox on Linux, reduced motion and fixed viewport. On another OS/browser, font rendering may differ; review diffs before intentionally updating with `npm run test:visual -- --update-snapshots`. Benchmark reports elapsed handoff and frame interval for all 11 entry experiences at two viewports (10 animated CSS entries, direct measured through readiness); this is a lab measurement, not a real-phone guarantee.
+
+See [Architecture and upgrade notes](docs/MAISON-DE-LUMIERE.md), [test report](docs/TEST-REPORT.md), [opening benchmark](docs/opening-benchmark.json), and [production checklist](docs/DEPLOYMENT-CHECKLIST.md).
 
 ## v2.0 — Haute Joaillerie
 - **Physical invitation engine:** Wax Envelope, Rose Gatefold and Heirloom Box have separate lit Three.js geometry; gate hinges, actual rigid box rim/lid and rising card. The remaining invitations keep their lightweight CSS 3D renderers. Select explicit WebGL and Premium to compare; Auto preserves CSS-first Gatefold/Box and considers device capabilities for Envelope. Eco always uses CSS; drag uses CSS for direct interaction.
@@ -149,3 +203,6 @@ After `npm run build` and `npm run start`, in another shell run Lighthouse with 
 npx --yes lighthouse@13.9.1 http://localhost:3000 --output=json --output-path=./lighthouse-cover.json --chrome-flags="--headless"
 ```
 The default mobile synthetic profile measures the first closed cover only. WebGL deliberately loads after click, so opening FPS and field metrics need separate real-device evaluation. See docs/LIGHTHOUSE-SUMMARY.json and docs/TEST-REPORT.md.
+
+### Lighthouse release gate (v2.2)
+After measuring with Lighthouse, run `npm run performance:gate -- ./lighthouse-cover.json`. Default requires **96/100** (strictly above 95); set `LIGHTHOUSE_MIN_PERFORMANCE` for other environments. The script returns exit code 1 if a valid measured report misses the threshold; no score is fabricated or substituted. Keep warm/cold conditions and hardware comparable; use three clean runs on the same browser before production.

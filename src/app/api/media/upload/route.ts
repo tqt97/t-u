@@ -1,3 +1,4 @@
+import {BodyTooLarge,readJson} from "@/lib/request-body";
 import {z} from "zod";
 import {configured,db} from "@/lib/storage";
 import {authorized,sameOrigin,limit} from "@/lib/admin-auth";
@@ -12,8 +13,7 @@ export async function POST(req:Request){
  if(!sameOrigin(req)||!await authorized())return Response.json({error:"Cần quyền quản trị."},{status:403});
  try{
   if(!await limit(req,"media-upload",30))return Response.json({error:"Quá nhiều yêu cầu."},{status:429});
-  const raw=await req.text();if(raw.length>4096)return Response.json({error:"Dữ liệu quá lớn."},{status:413});
-  const parsed=shape.safeParse(JSON.parse(raw));if(!parsed.success)return Response.json({error:"File không hợp lệ."},{status:400});const a=parsed.data;
+  const parsed=shape.safeParse(await readJson(req,4096));if(!parsed.success)return Response.json({error:"File không hợp lệ."},{status:400});const a=parsed.data;
   if(a.action==="prepare"){
    const id=crypto.randomUUID();
    const url=await signUpload(id);
@@ -26,5 +26,5 @@ export async function POST(req:Request){
   if(!info||Number(info.size)!==row.size||info.mimetype!==row.mime)return Response.json({error:"Dung lượng hoặc định dạng file không khớp."},{status:409});
   await db("qu_media?id=eq."+a.id+"&pending=eq.true",{method:"PATCH",body:JSON.stringify({pending:false,approved:true})});await audit("media.upload");
   return Response.json({ok:true},{status:201});
- }catch{return Response.json({error:"Không thể tải media. Kiểm tra bucket và giới hạn Supabase."},{status:503})}
+ }catch(e){if(e instanceof BodyTooLarge)return Response.json({error:"Dữ liệu quá lớn."},{status:413});if(e instanceof SyntaxError)return Response.json({error:"Dữ liệu không hợp lệ."},{status:400});return Response.json({error:"Không thể tải media. Kiểm tra bucket và giới hạn Supabase."},{status:503})}
 }

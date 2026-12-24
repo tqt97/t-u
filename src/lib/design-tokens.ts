@@ -1,14 +1,18 @@
 import type {CSSProperties} from "react";
 import type {Settings} from "./studio";
 export const themeNames = {
- sunlit:"Sunlit Rosé",peach:"Peach Champagne",butter:"Buttercream Garden",bloom:"Peony Bloom",orchid:"Pearlescent Lilac",riviera:"Riviera Sky",matcha:"Fresh Matcha",coral:"Coral Éclat",ivory:"Ivory Luxury",emerald:"Royal Emerald",noir:"Modern Black",rose:"Blush Romance",champagne:"Champagne Atelier",terracotta:"Tuscan Sunset",midnight:"Midnight Blue",sage:"Garden Sage",porcelain:"French Porcelain",rosewood:"Rosewood Couture",peony:"Peony Silk",dustyrose:"Dusty Rose Époque",burgundy:"Burgundy Velvet",lilac:"Lavender Pearl",mocha:"Mocha Satin",couture:"Rose Couture",imperial:"Imperial Rose",nocturne:"Nocturne Velvet",gilded:"Champagne Pearl"
+ lumiere:"Maison de Lumière",rosewater:"Rosewater Silk",apricot:"Apricot Pearl",lavenderDay:"Lavender Daylight",sunlit:"Sunlit Rosé",peach:"Peach Champagne",butter:"Buttercream Garden",bloom:"Peony Bloom",orchid:"Pearlescent Lilac",riviera:"Riviera Sky",matcha:"Fresh Matcha",coral:"Coral Éclat",ivory:"Ivory Luxury",emerald:"Royal Emerald",noir:"Modern Black",rose:"Blush Romance",champagne:"Champagne Atelier",terracotta:"Tuscan Sunset",midnight:"Midnight Blue",sage:"Garden Sage",porcelain:"French Porcelain",rosewood:"Rosewood Couture",peony:"Peony Silk",dustyrose:"Dusty Rose Époque",burgundy:"Burgundy Velvet",lilac:"Lavender Pearl",mocha:"Mocha Satin",couture:"Rose Couture",imperial:"Imperial Rose",nocturne:"Nocturne Velvet",gilded:"Champagne Pearl"
 } as const;
 export type Theme=keyof typeof themeNames;
 export const themes=Object.keys(themeNames) as [Theme,...Theme[]];
 type Palette={paper:string;surface:string;ink:string;primary:string;muted:string;accent:string;line:string;scene:string;envelope:[string,string,string];wax:[string,string];layout:"editorial"|"classic"|"modern";petals:"ivory"|"rose"|"gold"};
 const p=(paper:string,surface:string,ink:string,primary:string,muted:string,accent:string,line:string,scene:string,envelope:Palette["envelope"],wax:Palette["wax"],layout:Palette["layout"],petals:Palette["petals"]="ivory"):Palette=>({paper,surface,ink,primary,muted,accent,line,scene,envelope,wax,layout,petals});
-export const freshThemes=["sunlit","peach","butter","bloom","orchid","riviera","matcha","coral"] as const;
+export const freshThemes=["lumiere","rosewater","apricot","lavenderDay","sunlit","peach","butter","bloom","orchid","riviera","matcha","coral"] as const;
 export const palettes:Record<Theme,Palette>={
+ lumiere:p("#fff8f4","#fffdfa","#492d36","#963b60","#73535e","#b98957","#ecd1d7","#fce8e7",["#fff1ec","#f4c9d6","#ce93a7"],["#f4dfb7","#bb8a52"],"editorial","rose"),
+ rosewater:p("#fff7fa","#fffefe","#492d3b","#96446b","#75515f","#b98a70","#edccd8","#fce1ed",["#fff0f6","#f1c1d5","#d38eaa"],["#f5dfc8","#b98276"],"classic","rose"),
+ apricot:p("#fff8ef","#fffefa","#50362e","#97553f","#795b50","#b78a59","#eed8c6","#ffe6d2",["#fff1dc","#f6d2b7","#cf9a79"],["#f5dfb6","#b78557"],"editorial","ivory"),
+ lavenderDay:p("#faf7ff","#fffefe","#46324f","#79508e","#6a5a77","#ad895a","#e4d5ee","#f0e4fd",["#faf0ff","#dfcef4","#b19aca"],["#f4dfb8","#a88c60"],"modern","ivory"),
  sunlit:p("#fff7f4","#fffdfa","#492632","#9b365a","#79525d","#bf8059","#ead2ce","#fbe3e4",["#fff0e9","#f4bccd","#c77b95"],["#f2d69a","#ae8052"],"editorial","rose"),
  peach:p("#fff7ee","#fffdfa","#55352a","#9d553b","#795b4c","#b98a4b","#eed5be","#ffe1ca",["#fff1d9","#ffd0ae","#ca9276"],["#f5d8a0","#a87a48"],"editorial","rose"),
  butter:p("#fffae9","#fffef7","#48412b","#75601f","#71644c","#a38442","#e9dcb3","#fff0b9",["#fff8d7","#f5e2a0","#c7ac62"],["#f5daa3","#a37e43"],"classic","ivory"),
@@ -48,13 +52,13 @@ export const cameraOptions=[["dolly","Dolly · tiến chậm"],["orbit","Orbit �
 export const illuminationOptions=[["daylight","Daylight · ánh sáng tự nhiên"],["atelier","Atelier · ánh sáng nghiêng"],["soft","Soft · ánh sáng tán xạ"]] as const;
 export const dissolveOptions=[["silk","Silk dissolve"],["classic","Classic fade"],["cut","Soft cut"]] as const;
 export function designClasses(w:Settings){
- const i=w.invitation;return `wedding-root theme-${w.theme} paper-${i.paper} font-${i.font} layout-${i.layout==="auto"?palettes[w.theme].layout:i.layout} highlight-${i.highlightFont} density-${i.density} frame-${i.frame} bodyfont-${i.bodyFont} stage-${w.effects.stageSurface} motion-${w.effects.motionProfile} finish-${w.effects.materialFinish} camera-${w.effects.openingCamera} light-${w.effects.stageLighting} material-${w.effects.material}${freshThemes.some(t=>t===w.theme)?" fresh-palette":""}`;
+ const i=w.invitation;return `wedding-root theme-${w.theme} paper-${i.paper} font-${i.font} identity-${i.identity} layout-${i.layout==="auto"?palettes[w.theme].layout:i.layout} highlight-${i.highlightFont} density-${i.density} frame-${i.frame} bodyfont-${i.bodyFont} stage-${w.effects.stageSurface} motion-${w.effects.motionProfile} finish-${w.effects.materialFinish} camera-${w.effects.openingCamera} light-${w.effects.stageLighting} material-${w.effects.material} atelier-${w.effects.atelierDetail}${freshThemes.some(t=>t===w.theme)?" fresh-palette":""}`;
 }
 export function designStyle(w:Settings):CSSProperties{
  const t=palettes[w.theme], i=w.invitation, custom=i.customPalette;
  const wax=w.effects.materialFinish==="rose"?["#e9afa7","#ae6776"]:w.effects.materialFinish==="pearl"?["#f8eadd","#c6aaa0"]:t.wax;
  const paper=custom?i.pageColor:t.paper, primary=custom?i.primaryColor:t.primary;
- return {"--paper":paper,"--ivory":t.surface,"--ink":t.ink,"--olive":primary,"--muted":t.muted,"--border":t.line,"--gold":i.accent,"--custom-accent":i.accent,"--scene":t.scene,"--env-light":t.envelope[0],"--env-mid":t.envelope[1],"--env-dark":t.envelope[2],"--wax-light":wax[0],"--wax-dark":wax[1],"--type-scale":i.typeScale,"--body-size":i.bodySize+"px","--theme-surface":t.surface} as CSSProperties;
+ return {"--paper":paper,"--ivory":t.surface,"--ink":t.ink,"--olive":primary,"--muted":t.muted,"--border":t.line,"--gold":i.accent,"--custom-accent":i.accent,"--scene":t.scene,"--env-light":t.envelope[0],"--env-mid":t.envelope[1],"--env-dark":t.envelope[2],"--wax-light":wax[0],"--wax-dark":wax[1],"--type-scale":i.typeScale,"--body-size":i.bodySize+"px","--theme-surface":t.surface,"--atelier-light":w.effects.atelierLight/100} as CSSProperties;
 }
 export const demoTracks=[
  {src:"/music/ngay-nang-ben-nhau.mp3",title:"Ngày nắng bên nhau",artist:"TU – hòa tấu Việt, bản gốc AI"},

@@ -1,0 +1,88 @@
+/* Maison de Lumière — the identity is typography, warm daylight, blind emboss and fine paper. */
+.signature-mark{display:inline-flex;align-items:center;justify-content:center;gap:.18em;line-height:1;font:500 clamp(32px,6vw,84px)/.9 "Cormorant Garamond Variable",Georgia,serif;color:var(--olive);white-space:nowrap;position:relative}
+.signature-letters{display:inline-flex;align-items:baseline;letter-spacing:-.16em;padding-right:.16em}
+.signature-letters b{font-weight:500}.signature-letters em{font-weight:400;transform:translateY(.10em)}
+.signature-mark i{display:block;width:.22em;height:.22em;border:1px solid var(--gold);border-radius:65% 0 65% 0;transform:rotate(45deg)}
+.signature-mark .signature-letters{color:var(--olive);text-shadow:0 1px #fff8}
+.signature-small{font-size:clamp(30px,4.2vw,49px)}
+.identity-heritage .signature-mark i{border-radius:50%}.identity-minimal .signature-mark i{display:none}
+.art-card .signature-mark,.invitation-card .signature-mark{font-size:clamp(25px,5.8vw,69px);color:var(--gold)}
+.art-book .signature-mark,.heirloom-lid-face .signature-mark{font-size:clamp(44px,9vw,105px)}
+.art-card .signature-letters,.art-book .signature-letters,.heirloom-lid-face .signature-letters,.invitation-card .signature-letters{
+ color:var(--gold);background:linear-gradient(110deg,#73502f,var(--gold) 22%,#f8e6b4 42%,#a77b4b 55%,#f1d8a4 73%,#815a35);background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none
+}
+.stationery-underlay{position:absolute;inset:3px -2% -2% 3%;transform:translate3d(1px,3px,-5px) rotate(2.6deg);background:linear-gradient(145deg,var(--ivory),var(--paper));border:1px solid var(--border);box-shadow:0 2px 0 var(--border),0 8px 16px #42233724;pointer-events:none}
+.cover-heirloom .stationery-underlay{display:none}
+.art-gate .panel-foil{border-width:1px;inset:25% 24% 14%;box-shadow:inset 0 1px #fff8,0 -1px #a47c6040}
+.art-card,.invitation-card{background-image:linear-gradient(125deg,#fff9,transparent 32%,#b5897812 92%),url('/textures/paper-grain.webp');background-size:auto,112px;box-shadow:0 1px 0 #fff,0 2px 0 var(--border),0 3px 0 var(--env-dark),4px 8px 13px #48273325}
+.art-medallion,.art-vellum-seal,.wedding-root .wax-seal{
+ background:radial-gradient(ellipse at 23% 18%,#fff7dcad,transparent 39%),radial-gradient(circle at 49% 46%,var(--wax-light) 38%,var(--wax-dark) 43%,var(--wax-light) 49%,var(--wax-dark) 54%,var(--wax-light) 61%,var(--wax-dark) 74%);
+ box-shadow:1px 6px 10px #532e4255,inset 0 2px 2px #fff9,inset 0 -3px 4px #71412b66;
+}
+.art-band{border-block:1px solid #fff9}
+.art-ribbon i:before{content:"";position:absolute;inset:5% 9%;border-bottom:1px solid #54263a44;border-radius:inherit;box-shadow:inset 0 -2px 2px #632b4033}
+.art-sleeve{background:linear-gradient(118deg,#fff3,#fffceab0 36%,#fffaf5c4 76%,#fff9),url('/textures/paper-grain.webp');background-size:auto,120px}
+.art-leaves{background:repeating-linear-gradient(0deg,var(--ivory) 0 1px,var(--border) 1px 2px);border-right:2px solid var(--env-mid)}
+.accordion-leaf:after{content:"";position:absolute;inset:0;border-inline:1px solid #fff9;box-shadow:inset -2px 0 3px #3c24352b;pointer-events:none}
+.heirloom-lid-edge{height:8px;background:linear-gradient(var(--env-light),var(--env-mid),var(--env-dark))}
+.cover-heirloom .heirloom-lid-face{outline-offset:-15px}
+.theme-lumiere .tu-intro .tu-paper:before{border-color:#caa07775;outline-color:#fff8}
+.theme-lumiere .tu-intro .intro-inner h1{font-size:clamp(37px,5.4vw,76px);letter-spacing:-.04em}
+.theme-lumiere .tu-intro .intro-inner>.eyebrow{letter-spacing:.19em;color:var(--olive);font-size:11px}
+.theme-lumiere .tu-intro .intro-inner .open-button{background:var(--olive);border:1px solid #c799ad;box-shadow:0 4px 10px #94365726;border-radius:2px}
+.theme-lumiere .couture-interaction{width:min(92vw,640px,76vh)}
+.theme-lumiere .intro-top .signature-mark{color:var(--olive)}
+/* No neutral/old theme flash: first visible cover is resolved design. Crossfade from final paper to image only once. */
+.cover-exit{transition:opacity var(--handoff,.55s) cubic-bezier(.2,.7,.2,1)}
+.cover-exit .tu-petals,.opening-busy .tu-petals{opacity:0}
+.wedding-root .hero-copy h1{font-size:clamp(58px,calc(10.2vw * var(--type-scale,1)),calc(142px * var(--type-scale,1)));line-height:.91;text-wrap:balance}
+.wedding-root .hero-copy h1 span{font-size:.64em}
+.wedding-root .hero-copy .hero-tagline{font-size:clamp(17px,2.1vw,25px);line-height:1.3}
+.wedding-root .section-title h2{font-size:clamp(36px,calc(5.1vw * var(--type-scale,1)),calc(66px * var(--type-scale,1)));font-weight:500;font-optical-sizing:auto;line-height:1.04}
+.wedding-root .section-title .eyebrow{letter-spacing:.19em;color:var(--olive);font-weight:600;font-size:11px}
+.wedding-root .section-title p{font-size:var(--body-size,15px)}
+.theme-lumiere .couple-section{padding-block:clamp(68px,9vw,134px)}
+.theme-lumiere .couple-grid .portrait{border:8px solid var(--ivory);outline:1px solid var(--border);box-shadow:0 8px 24px #8b496219}
+.theme-lumiere .couple-grid h3{font-size:clamp(34px,5vw,56px);color:var(--olive)}
+.theme-lumiere .story-section{background:var(--ivory)}
+.theme-lumiere .timeline article{border-color:var(--border)}
+.theme-lumiere .date-section{background:var(--paper)}
+.theme-lumiere .save-date,.theme-lumiere .calendar{border-color:var(--border)}
+.theme-lumiere .calendar{background:var(--ivory)}
+.theme-lumiere .ceremony-section{background:linear-gradient(150deg,var(--paper),var(--scene) 75%,var(--paper))}
+.stationery-collection{position:relative;max-width:960px;margin:0 auto}
+.stationery-rsvp-slip{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:830px;margin:24px auto 0;background:var(--ivory);padding:18px 22px;border:1px solid var(--border);box-shadow:0 3px 0 var(--border),0 9px 20px #542d3915;color:var(--ink)}
+.stationery-rsvp-slip .signature-mark{flex:none;font-size:32px}
+.stationery-rsvp-slip .slip-copy{flex:1;display:grid;gap:4px;text-align:left}.slip-copy strong{font:500 27px/1.1 var(--serif)}.slip-copy small{font-size:12px;line-height:1.5}
+.wedding-root .ceremony-suite .paper-event{background-image:linear-gradient(135deg,#fff9,transparent),url('/textures/paper-grain.webp');border-color:var(--border);padding:clamp(27px,4vw,52px) 23px}
+.wedding-root .ceremony-suite .paper-event .stationery-heading{display:grid;justify-items:center;gap:10px}
+.wedding-root .ceremony-suite .paper-event .signature-mark{font-size:42px}
+.wedding-root .ceremony-suite .paper-event .event-date{font-weight:500}
+.theme-lumiere .gallery-section{background:var(--ivory)}
+.theme-lumiere .gallery-photo{border:4px solid var(--ivory);outline:1px solid var(--border)}
+.theme-lumiere .rsvp-section{background:var(--paper)}
+.theme-lumiere .form-card,.theme-lumiere .gift-card{border:1px solid var(--border);background:var(--ivory)}
+.theme-lumiere .photo-wall{background:var(--ivory)}
+.theme-lumiere .closing-copy h2{font-size:clamp(50px,8vw,92px)}
+.wedding-root .audio-jewel-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.quick-visual-preview{margin:10px 0;padding:8px;background:var(--scene);border:1px solid var(--border);border-radius:4px;color:var(--ink);text-align:center}
+.quick-visual-preview .signature-mark{font-size:29px}
+.quick-visual-preview .couture-art,.quick-visual-preview .welcome-art,.quick-visual-preview .physical-envelope{max-width:100%;margin:8px auto}
+.quick-visual-preview small{display:block;font-size:10px}
+.quick-history,.studio-history{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.quick-history button:disabled,.studio-history button:disabled{opacity:.45;cursor:not-allowed}
+.studio-draft-status{font-size:12px;color:#76535b}
+@media(max-width:760px){
+ .theme-lumiere .couture-interaction{width:min(86vw,480px,72vh)}
+ .theme-lumiere .tu-intro .intro-inner h1{font-size:clamp(34px,10vw,53px)}
+ .wedding-root .hero-copy h1{font-size:clamp(52px,calc(14vw * var(--type-scale,1)),calc(95px * var(--type-scale,1)))}
+ .wedding-root .section-title h2{font-size:clamp(35px,9vw,55px)}
+ .stationery-rsvp-slip{padding:14px 12px;flex-wrap:wrap}.stationery-rsvp-slip .slip-copy{min-width:150px}.stationery-rsvp-slip .button{width:100%}
+}
+@media(max-height:580px) and (orientation:landscape){.theme-lumiere .couture-interaction{width:min(100%,58vh,360px)}.theme-lumiere .tu-intro .intro-inner h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.signature-mark,.stationery-underlay{animation:none!important;transition:none!important}}
+.hero-nav .signature-mark,.closing-copy .signature-mark{color:white}.hero-nav .signature-letters,.closing-copy .signature-letters{color:white;text-shadow:0 1px 6px #32182645}
+footer .signature-mark{color:inherit}
+.tu-paper > .webgl-opening{opacity:0;transition:opacity .22s ease}
+.tu-paper > .webgl-opening.is-active{opacity:1}
+@media(prefers-reduced-motion:reduce){.tu-paper > .webgl-opening{transition:none}}

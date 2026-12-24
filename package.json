@@ -1,1 +1,58 @@
-{"name":"tu-wedding-experience","version":"2.0.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","typecheck":"tsc --noEmit","lint":"eslint .","test":"vitest run","test:e2e":"playwright test","test:db":"node scripts/test-db.mjs"},"dependencies":{"@fontsource-variable/cormorant-garamond":"^5.2.0","@fontsource/be-vietnam-pro":"^5.2.0","exceljs":"^4.4.0","gsap":"^3.13.0","jsqr":"^1.4.0","lenis":"^1.3.0","lucide-react":"^0.468.0","motion":"^12.23.0","next":"^16.5.3","qrcode":"^1.5.4","react":"^19.2.0","react-dom":"^19.2.0","sharp":"0.35.6","three":"^0.180.0","zod":"^4.0.0"},"devDependencies":{"@electric-sql/pglite":"^0.6.4","@playwright/test":"^1.55.0","@tailwindcss/postcss":"^4.1.0","@types/node":"^24","@types/qrcode":"^1.5.6","@types/react":"^19","@types/react-dom":"^19","@types/three":"^0.180.0","eslint":"^9","eslint-config-next":"^16.5.3","tailwindcss":"^4.1.0","typescript":"^5.9.0","vitest":"^4.0.0"}}
+{
+  "name": "tu-wedding-experience",
+  "version": "2.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:db": "node scripts/test-db.mjs",
+    "test:cross": "playwright test -c playwright.cross.config.ts",
+    "test:visual": "playwright test -c playwright.visual.config.ts",
+    "benchmark:opening": "node scripts/benchmark-opening.mjs",
+    "test:guards": "node scripts/test-production-guards.mjs",
+    "performance:gate": "node scripts/performance-gate.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.2.0",
+    "@fontsource/be-vietnam-pro": "^5.2.0",
+    "exceljs": "^4.4.0",
+    "gsap": "^3.13.0",
+    "jsqr": "^1.4.0",
+    "lenis": "^1.3.0",
+    "lucide-react": "^0.468.0",
+    "motion": "^12.23.0",
+    "next": "^16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "0.35.6",
+    "three": "^0.180.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^24",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.180.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "0.12.5",
+      "uuid": "11.1.1"
+    }
+  }
+}

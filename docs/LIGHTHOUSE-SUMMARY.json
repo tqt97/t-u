@@ -1,48 +1,127 @@
 {
-  "version": "2.0.0",
-  "lighthouse": "13.9.1",
-  "run": "2026-12-24T03:30:21.044Z",
-  "environment": "Local optimized Next.js build, Chromium mobile lab emulation, closed Gatefold; isolated after browser tests",
-  "scores": {
-    "performance": 97,
-    "accessibility": 100,
-    "best-practices": 100,
-    "seo": 60
-  },
-  "metrics": {
-    "lcpMs": 2569.6949999999997,
-    "fcpMs": 913.1300000000001,
-    "tbtMs": 46.99999999999977,
-    "speedIndexMs": 913.1300000000001,
-    "cls": 0.0001912925050677714,
-    "transferBytes": 489920
-  },
-  "notes": [
-    "Demo intentionally noindex. Scores apply to entry page, not opening scene FPS or real-device/Vercel latency.",
-    "Two isolated final-build runs were measured; headline metrics describe the most recent run. Performance varies with lab CPU load."
-  ],
-  "repeatRuns": [
+  "version": "2.2.0",
+  "environment": "Local Linux headless Chromium; Lighthouse 13.9.1 default mobile synthetic",
+  "threshold": 96,
+  "passed": false,
+  "runs": [
     {
-      "run": "2026-12-24T03:30:02.890Z",
+      "label": "Pre-correction candidate; before visual review",
+      "fetchTime": "2026-12-24T12:19:02.257Z",
+      "lighthouse": "13.9.1",
       "scores": {
-        "performance": 94,
+        "performance": 67,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 60
       },
-      "tbtMs": 192.99999999999977,
-      "lcpMs": 2575.014
+      "metrics": {
+        "first-contentful-paint": 913.2260000000001,
+        "largest-contentful-paint": 2569.839,
+        "total-blocking-time": 3297.3869999999997,
+        "speed-index": 2921.783962000126,
+        "cumulative-layout-shift": 0.00020819469954133228,
+        "total-byte-weight": 498107
+      },
+      "longTasks": [
+        {
+          "url": "Unattributable",
+          "duration": 3400,
+          "startTime": 777.613
+        },
+        {
+          "url": "http://127.0.0.1:3003/_next/static/chunks/0dnufgab7v2db.js",
+          "duration": 154,
+          "startTime": 4177.613
+        },
+        {
+          "url": "http://127.0.0.1:3003/",
+          "duration": 87,
+          "startTime": 690.613
+        }
+      ]
     },
     {
-      "run": "2026-12-24T03:30:21.044Z",
+      "label": "Final build; concurrent regression load",
+      "fetchTime": "2026-12-24T12:21:03.300Z",
+      "lighthouse": "13.9.1",
       "scores": {
-        "performance": 97,
+        "performance": 63,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 60
       },
-      "tbtMs": 46.99999999999977,
-      "lcpMs": 2569.6949999999997
+      "metrics": {
+        "first-contentful-paint": 938.03,
+        "largest-contentful-paint": 2645.5449999999996,
+        "total-blocking-time": 6929.485000000001,
+        "speed-index": 4809.310143167917,
+        "cumulative-layout-shift": 0.0001130081383203559,
+        "total-byte-weight": 498147
+      },
+      "longTasks": [
+        {
+          "url": "Unattributable",
+          "duration": 6507,
+          "startTime": 1214.0149999999999
+        },
+        {
+          "url": "http://127.0.0.1:3006/_next/static/chunks/1oyrxi90x4jw8.js",
+          "duration": 318,
+          "startTime": 7766.014999999999
+        },
+        {
+          "url": "http://127.0.0.1:3006/",
+          "duration": 308.9999999999999,
+          "startTime": 905.015
+        },
+        {
+          "url": "Unattributable",
+          "duration": 154,
+          "startTime": 621.015
+        }
+      ]
+    },
+    {
+      "label": "Final build, isolated after regression suites",
+      "fetchTime": "2026-12-24T12:23:55.802Z",
+      "lighthouse": "13.9.1",
+      "scores": {
+        "performance": 67,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 60
+      },
+      "metrics": {
+        "first-contentful-paint": 914.858,
+        "largest-contentful-paint": 2572.287,
+        "total-blocking-time": 3704.0709999999995,
+        "speed-index": 2975.56923999992,
+        "cumulative-layout-shift": 0.00020819469954133228,
+        "total-byte-weight": 498147
+      },
+      "longTasks": [
+        {
+          "url": "Unattributable",
+          "duration": 3574,
+          "startTime": 844.429
+        },
+        {
+          "url": "http://127.0.0.1:3007/_next/static/chunks/0dnufgab7v2db.js",
+          "duration": 185,
+          "startTime": 4418.429
+        },
+        {
+          "url": "http://127.0.0.1:3007/_next/static/chunks/0dnufgab7v2db.js",
+          "duration": 180,
+          "startTime": 4629.429
+        },
+        {
+          "url": "http://127.0.0.1:3007/",
+          "duration": 103,
+          "startTime": 660.429
+        }
+      ]
     }
-  ]
+  ],
+  "note": "No real Vercel deployment or device tests. Not a performance improvement guarantee. Unattributable long tasks and concurrent load affect results."
 }

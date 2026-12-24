@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 test:db
+> node scripts/test-db.mjs
+
+PASS: schema + repeatable migration, token/cap verification, atomic upsert, revoke, rate limits, anonymous access denial, v1.2 and v1.3 migration, large pending media metadata, table capacity, single check-in.

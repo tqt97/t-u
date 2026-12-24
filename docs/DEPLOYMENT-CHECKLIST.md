@@ -78,3 +78,13 @@
 - [ ] Reorder storyboard after uploading personal photos; check each focal position and animation.
 - [ ] Capture A/B, apply, publish, export then import the JSON package into a separate browser. Confirm wedding content and guests unchanged.
 - [ ] Test Auto, Premium and Eco on weak devices. Rerun Lighthouse for deployed domain; score is not an FPS benchmark.
+
+## v2.1 Maison de Lumière
+- [ ] Export the currently published theme and copy browser-local storage if changing origin. Verify old settings are retained; select Maison de Lumière manually on existing installs.
+- [ ] Review the TU signature with final names, invitation seal, event cards, RSVP slip, album and all 9 chapters.
+- [ ] Save draft, reload Studio, undo/redo, confirm guests still see the published version, then publish. Reload on stale-base warning; do not treat this as collaborative locking.
+- [ ] Use WebKit on a host with Playwright dependencies; run Chromium and Firefox smoke suites; test actual Safari/iOS, Android and Zalo.
+- [ ] Test all 11 arrival paths and three opt-in GPU meshes, drag release/cancel and keyboard; compare screenshots and lab results.
+- [ ] Test with restricted network and reduced motion, slow devices, and native audio autoplay policy; use licensed music and no opening foley.
+- [ ] Run production guard checks with no credentials, then actual staging Supabase checks with the configured database and storage bucket.
+- [ ] Verify real production Lighthouse and field CWV; local Lighthouse and headless frames are not real-device guarantees.

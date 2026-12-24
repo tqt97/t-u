@@ -1,7 +1,7 @@
 import {z} from "zod";
 import {wedding} from "../config/wedding";
 const str=(max=200)=>z.string().trim().max(max);
-const path=z.string().max(4_100_000).refine(s=>/^\/(?:images|video|music)\/[a-zA-Z0-9_.-]+$/.test(s)||/^\/api\/media\/[a-f0-9-]{36}$/.test(s)||/^local-media:[a-f0-9-]{36}$/.test(s)||/^data:(?:image\/(?:jpeg|png|webp)|video\/mp4|audio\/(?:mpeg|mp4));base64,[A-Za-z0-9+/=]+$/.test(s),"Chỉ chấp nhận media đã tải lên.");
+const path=z.string().max(4_100_000).refine(s=>/^\/(?:images|video|music)\/[a-zA-Z0-9_.-]+$/.test(s)&& !/(?:^|\/)\.{1,2}$/.test(s)||/^\/api\/media\/[a-f0-9-]{36}$/.test(s)||/^local-media:[a-f0-9-]{36}$/.test(s)||/^data:(?:image\/(?:jpeg|png|webp)|video\/mp4|audio\/(?:mpeg|mp4));base64,[A-Za-z0-9+/=]+$/.test(s),"Chỉ chấp nhận media đã tải lên.");
 const iso=z.string().datetime({offset:true});
 import {defaultTimeline} from "./opening-timeline";
 import {themes,themeNames,coverStyles} from "./design-tokens";
@@ -10,6 +10,11 @@ const timelineSchema=z.object({release:z.number().int().min(8).max(60),unfold:z.
 export const shotSchema=z.object({sourceIndex:z.number().int().min(0).max(8),duration:z.number().min(3).max(20),transition:z.number().min(.3).max(2.5),motion:z.enum(["varied","push","pull","pan","glide","reveal","static"]),focus:z.enum(["center","top","bottom"]),dissolve:z.enum(["silk","classic","cut"])});
 export type StoryboardShot=z.infer<typeof shotSchema>;
 export const effectsSchema=z.object({
+ audioFade:z.number().min(0).max(2).default(.45),
+ directorLoop:z.boolean().default(true),
+ atelierDetail:z.enum(["heritage","realistic"]).default("realistic"),
+ atelierReturn:z.number().min(100).max(600).default(280),
+ atelierLight:z.number().min(0).max(100).default(70),
  material:z.enum(["cotton","satin","velvet","vellum"]).default("cotton"),
  performancePolicy:z.enum(["auto","premium","eco"]).default("auto"),
  timeline:timelineSchema.default(defaultTimeline),
@@ -23,8 +28,8 @@ export const effectsSchema=z.object({
  petals:z.enum(["rose","ivory","gold","none"]),petalDensity:z.number().int().min(0).max(24),petalSpeed:z.number().min(6).max(24),introPetals:z.boolean(),heroPetals:z.boolean(),
  scrollReveal:z.boolean(),smoothScroll:z.boolean(),musicAutoplay:z.boolean(),musicVolume:z.number().min(0).max(1)
 });
-export const defaultEffects:z.infer<typeof effectsSchema>={material:"cotton",performancePolicy:"auto",timeline:defaultTimeline,storyboard:[],opening:"atelier",coverStyle:"gatefold",stageSurface:"sunlight",stageLighting:"daylight",heroControls:true,heroFocus:"center",materialFinish:"champagne",openingCamera:"dolly",heroDissolve:"silk",motionProfile:"refined",ceremonyStyle:"suite",openingEngine:"auto",webglQuality:"adaptive",webglCamera:"dolly",webglLighting:"warm",webglShadows:true,webglFps:30,openingDuration:2.4,openingGesture:"both",openingSound:false,openingSoundVolume:0,openingSoundStyle:"paper",handoffDuration:.55,hero:"cinematic",shotDuration:9,heroTransition:1.4,heroEntrance:true,heroMotion:"glide",heroIntensity:5,heroVignette:28,heroGrading:"natural",heroLetterbox:false,hoverTilt:true,petals:"rose",petalDensity:8,petalSpeed:13,introPetals:true,heroPetals:true,scrollReveal:true,smoothScroll:false,musicAutoplay:true,musicVolume:.32};
-const invitationSchema=z.object({headline:str(100),subtitle:str(200),button:str(40),seal:str(6).min(1),paper:z.enum(["linen","smooth","gold"]),font:z.enum(["editorial","classic","modern"]),highlightFont:z.enum(["italic","roman","script"]).default("italic"),layout:z.enum(["auto","editorial","classic","modern"]).default("auto"),density:z.enum(["airy","balanced","compact"]).default("balanced"),frame:z.enum(["arch","square","rounded"]).default("arch"),typeScale:z.number().min(.85).max(1.2).default(1),bodySize:z.number().int().min(13).max(18).default(15),bodyFont:z.enum(["beVietnam","system","serif"]).default("beVietnam"),customPalette:z.boolean().default(false),pageColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#f8f5ee"),primaryColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#514331"),accent:z.string().regex(/^#[0-9a-fA-F]{6}$/)});
+export const defaultEffects:z.infer<typeof effectsSchema>={audioFade:.45,directorLoop:true,atelierDetail:"realistic",atelierReturn:280,atelierLight:70,material:"cotton",performancePolicy:"auto",timeline:defaultTimeline,storyboard:[],opening:"atelier",coverStyle:"gatefold",stageSurface:"sunlight",stageLighting:"daylight",heroControls:true,heroFocus:"center",materialFinish:"champagne",openingCamera:"dolly",heroDissolve:"silk",motionProfile:"refined",ceremonyStyle:"suite",openingEngine:"auto",webglQuality:"adaptive",webglCamera:"dolly",webglLighting:"warm",webglShadows:true,webglFps:30,openingDuration:2.4,openingGesture:"both",openingSound:false,openingSoundVolume:0,openingSoundStyle:"paper",handoffDuration:.55,hero:"cinematic",shotDuration:9,heroTransition:1.4,heroEntrance:true,heroMotion:"glide",heroIntensity:5,heroVignette:28,heroGrading:"natural",heroLetterbox:false,hoverTilt:true,petals:"rose",petalDensity:8,petalSpeed:13,introPetals:true,heroPetals:true,scrollReveal:true,smoothScroll:false,musicAutoplay:true,musicVolume:.32};
+const invitationSchema=z.object({identity:z.enum(["signature","heritage","minimal"]).default("signature"),headline:str(100),subtitle:str(200),button:str(40),seal:str(6).min(1),paper:z.enum(["linen","smooth","gold"]),font:z.enum(["editorial","classic","modern"]),highlightFont:z.enum(["italic","roman","script"]).default("italic"),layout:z.enum(["auto","editorial","classic","modern"]).default("auto"),density:z.enum(["airy","balanced","compact"]).default("balanced"),frame:z.enum(["arch","square","rounded"]).default("arch"),typeScale:z.number().min(.85).max(1.2).default(1),bodySize:z.number().int().min(13).max(18).default(15),bodyFont:z.enum(["beVietnam","system","serif"]).default("beVietnam"),customPalette:z.boolean().default(false),pageColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#f8f5ee"),primaryColor:z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#514331"),accent:z.string().regex(/^#[0-9a-fA-F]{6}$/)});
 export const designSchema=z.object({name:str(60).min(1),monogram:str(6).min(1).default("TU"),theme:z.enum(themes),invitation:invitationSchema,effects:effectsSchema});
 export type DesignPreset=z.infer<typeof designSchema>;
 export const segments=["Chưa phân nhóm","Nhà trai","Nhà gái","Bạn bè","Đồng nghiệp"] as const;
@@ -42,7 +47,7 @@ export const settingsSchema=z.object({
  demoQR:z.boolean().default(true),photoWall:z.boolean(),analytics:z.boolean()
 });
 export type Settings=z.infer<typeof settingsSchema>;
-export const defaultSettings:Settings=settingsSchema.parse({...wedding,theme:"sunlit",invitation:{headline:"Trân trọng kính mời",subtitle:"Đến dự lễ cưới của chúng mình",button:"Mở thiệp cưới",seal:"TU",paper:"linen",font:"editorial",accent:"#bf8059"},photoWall:true,analytics:true});
+export const defaultSettings:Settings=settingsSchema.parse({...wedding,theme:"lumiere",invitation:{headline:"Trân trọng kính mời",subtitle:"Đến dự lễ cưới của chúng mình",button:"Mở thiệp cưới",seal:"TU",paper:"linen",font:"editorial",accent:"#b98957"},photoWall:true,analytics:true});
 /** Preserve user-customized v1.2 content; update only the old default branding. */
 export function upgradeSettings(value:unknown):Settings{
  const p=settingsSchema.parse(value);

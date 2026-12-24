@@ -1,0 +1,20 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 test:visual
+> playwright test -c playwright.visual.config.ts --workers=1
+
+[WebServer] (node:415) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:449) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [firefox-visual] › tests/lumiere.visual.ts:3:1 › signature stationery desktop and mobile visual regression (10.3s)
+  ✓  2 [firefox-visual] › tests/lumiere.visual.ts:23:1 › editorial chapter composition at desktop (4.3s)
+
+  2 passed (17.7s)
+VERIFY EXIT=0

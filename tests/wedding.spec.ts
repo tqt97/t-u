@@ -252,7 +252,7 @@ test("Signature drag directly moves paper and opens with no preparation popup",a
 
 test("Rose Couture local live settings, five covers, save and reopen",async({page})=>{
  await page.goto("/");
- await expect(page.locator(".wedding-root")).toHaveClass(/theme-sunlit/);
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-lumiere/);
  await expect(page.locator(".cover-gatefold")).toBeVisible();
  await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
  const panel=page.getByRole("region",{name:"Tinh chỉnh giao diện"});
@@ -284,7 +284,7 @@ test("live mode ignores local settings and hides quick settings",async({page,req
  await page.goto("/");
  await expect(page.getByRole("button",{name:"Mở thiệp cưới"})).toBeEnabled();
  await expect(page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true})).toHaveCount(0);
- await expect(page.locator(".wedding-root")).toHaveClass(/theme-sunlit/);
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-lumiere/);
 });
 test("new folio opens smoothly without foley or WebGL request",async({page})=>{
  await page.emulateMedia({reducedMotion:"no-preference"});
@@ -315,7 +315,7 @@ test("v1.7 no default theme or cover paints before saved settings resolve",async
  await expect(page.locator(".wedding-root")).toHaveClass(/theme-noir/);
  await expect(page.locator(".cover-folio")).toBeVisible();
  const seen=await page.evaluate(()=>(window as typeof window&{__seenThemes?:string[]}).__seenThemes||[]);
- expect(seen.some(c=>c.includes("theme-sunlit"))).toBe(false);
+ expect(seen.some(c=>c.includes("theme-lumiere"))).toBe(false);
  await expect(page.locator(".wedding-bootstrap")).toHaveCount(0);
 });
 
@@ -376,7 +376,7 @@ test("v1.7 failed runtime settings remains neutral with retry, never paints defa
 
 test("v1.8 Sunlit collection, finish and camera persist and expose licensed music catalogue",async({page})=>{
  await page.goto("/");
- await expect(page.locator(".wedding-root")).toHaveClass(/theme-sunlit/);
+ await expect(page.locator(".wedding-root")).toHaveClass(/theme-lumiere/);
  await expect(page.locator(".wedding-root")).toHaveClass(/stage-sunlight/);
  await page.getByRole("button",{name:"Tinh chỉnh giao diện",exact:true}).click();
  const panel=page.getByRole("region",{name:"Tinh chỉnh giao diện"});
@@ -471,7 +471,7 @@ test("v2 Haute Joaillerie timeline, comparison, portable theme and adaptive qual
  await page.getByLabel("Theme",{exact:true}).selectOption("riviera");
  await page.getByRole("button",{name:"Haute Joaillerie",exact:true}).click();
  await page.getByRole("button",{name:"Chụp thiết kế B",exact:true}).click();
- await expect(page.locator(".joaillerie-compare .theme-sunlit")).toBeVisible();
+ await expect(page.locator(".joaillerie-compare .theme-lumiere")).toBeVisible();
  await expect(page.locator(".joaillerie-compare .theme-riviera")).toBeVisible();
  await page.getByRole("button",{name:"Áp dụng A",exact:true}).click();
  const download=page.waitForEvent("download");await page.getByRole("button",{name:"Xuất Wedding Theme v2"}).click();

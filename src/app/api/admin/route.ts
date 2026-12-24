@@ -1,3 +1,4 @@
+import {BodyTooLarge,readJson} from "@/lib/request-body";
 import {audit} from "@/lib/studio-server";
 import {z} from "zod";
 import {configured,db} from "@/lib/storage";
@@ -32,8 +33,7 @@ export async function POST(req:Request){
  if(!sameOrigin(req))return reply({error:"Yêu cầu không hợp lệ."},403);
  if(!authConfigured())return reply({error:"Chưa cấu hình khóa quản trị."},503);
  try{
-  const raw=await req.text();if(raw.length>8192)return reply({error:"Dữ liệu quá lớn."},413);
-  const parsed=actions.safeParse(JSON.parse(raw));if(!parsed.success)return reply({error:"Dữ liệu không hợp lệ."},400);
+  const parsed=actions.safeParse(await readJson(req,8192));if(!parsed.success)return reply({error:"Dữ liệu không hợp lệ."},400);
   const body=parsed.data;
   if(body.action==="login"){
    if(!await limit(req,"admin-login",5))return reply({error:"Quá nhiều lần thử. Hãy đợi đến phút tiếp theo."},429);
@@ -57,5 +57,5 @@ export async function POST(req:Request){
   if(body.action==="moderate")await db("wishes?id=eq."+body.id,{method:"PATCH",body:JSON.stringify({approved:body.approved})});
   if(body.action==="deleteWish")await db("wishes?id=eq."+body.id,{method:"DELETE"});
   await audit(body.action);return reply({ok:true});
- }catch(e){return reply({error:e instanceof SyntaxError?"Dữ liệu không hợp lệ.":"Không thể thực hiện yêu cầu."},e instanceof SyntaxError?400:503)}
+ }catch(e){if(e instanceof BodyTooLarge)return reply({error:"Dữ liệu quá lớn."},413);return reply({error:e instanceof SyntaxError?"Dữ liệu không hợp lệ.":"Không thể thực hiện yêu cầu."},e instanceof SyntaxError?400:503)}
 }

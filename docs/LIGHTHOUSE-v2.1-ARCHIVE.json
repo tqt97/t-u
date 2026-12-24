@@ -1,0 +1,106 @@
+{
+  "version": "2.1.0",
+  "environment": "Chromium 158 headless local build; Lighthouse default mobile lab emulation",
+  "runs": [
+    {
+      "label": "v2.1 pre-signature accessibility fix",
+      "run": "2026-12-24T12:01:02.165Z",
+      "lighthouse": "13.9.1",
+      "scores": {
+        "performance": 67,
+        "accessibility": 95,
+        "best-practices": 100,
+        "seo": 60
+      },
+      "metrics": {
+        "lcpMs": 2568.7695,
+        "fcpMs": 908.3420000000001,
+        "tbtMs": 3545.329,
+        "speedIndexMs": 3003.7789260000695,
+        "cls": 0.00020819469954133228,
+        "transferBytes": 495452
+      }
+    },
+    {
+      "label": "v2.1 after signature accessibility fix",
+      "run": "2026-12-24T12:01:56.643Z",
+      "lighthouse": "13.9.1",
+      "scores": {
+        "performance": 65,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 60
+      },
+      "metrics": {
+        "lcpMs": 2575.7084999999997,
+        "fcpMs": 911.4259999999999,
+        "tbtMs": 4370.787,
+        "speedIndexMs": 4416.06164026781,
+        "cls": 0.00020819469954133228,
+        "transferBytes": 495461
+      }
+    },
+    {
+      "label": "v2.1 repeat after signature accessibility fix",
+      "run": "2026-12-24T12:02:04.801Z",
+      "lighthouse": "13.9.1",
+      "scores": {
+        "performance": 66,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 60
+      },
+      "metrics": {
+        "lcpMs": 2560.251,
+        "fcpMs": 906.8340000000001,
+        "tbtMs": 3138.583,
+        "speedIndexMs": 3828.6254525353806,
+        "cls": 0.0000951865612209764,
+        "transferBytes": 495461
+      }
+    },
+    {
+      "label": "v2.1 after audio source-state fix",
+      "run": "2026-12-24T12:03:52.062Z",
+      "lighthouse": "13.9.1",
+      "scores": {
+        "performance": 65,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 60
+      },
+      "metrics": {
+        "lcpMs": 2573.913,
+        "fcpMs": 915.942,
+        "tbtMs": 3802.5289999999995,
+        "speedIndexMs": 4038.9231806260373,
+        "cls": 0.0001130081383203559,
+        "transferBytes": 495469
+      }
+    }
+  ],
+  "notes": [
+    "Demo intentional robots noindex: SEO 60.",
+    "Both v2.0 control and v2.1 runs show similar large unattributed long task in this environment. Historical v2.0 94/97 was measured in a different session. Do not claim 95+ in this session.",
+    "Accessibility 100 after semantic role fix; best practices 100. These are local lab measurements of closed entry."
+  ],
+  "control": {
+    "label": "v2.0 untouched source control, same environment",
+    "run": "2026-12-24T12:03:42.740Z",
+    "lighthouse": "13.9.1",
+    "scores": {
+      "performance": 67,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 60
+    },
+    "metrics": {
+      "lcpMs": 2572.3499999999995,
+      "fcpMs": 914.9000000000001,
+      "tbtMs": 3842.0499999999997,
+      "speedIndexMs": 3100.7746700000034,
+      "cls": 0.0001912925050677714,
+      "transferBytes": 489919
+    }
+  }
+}

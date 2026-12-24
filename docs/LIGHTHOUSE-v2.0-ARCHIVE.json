@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "lighthouse": "13.9.1",
+  "run": "2026-12-24T03:30:21.044Z",
+  "environment": "Local optimized Next.js build, Chromium mobile lab emulation, closed Gatefold; isolated after browser tests",
+  "scores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "lcpMs": 2569.6949999999997,
+    "fcpMs": 913.1300000000001,
+    "tbtMs": 46.99999999999977,
+    "speedIndexMs": 913.1300000000001,
+    "cls": 0.0001912925050677714,
+    "transferBytes": 489920
+  },
+  "notes": [
+    "Demo intentionally noindex. Scores apply to entry page, not opening scene FPS or real-device/Vercel latency.",
+    "Two isolated final-build runs were measured; headline metrics describe the most recent run. Performance varies with lab CPU load."
+  ],
+  "repeatRuns": [
+    {
+      "run": "2026-12-24T03:30:02.890Z",
+      "scores": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 60
+      },
+      "tbtMs": 192.99999999999977,
+      "lcpMs": 2575.014
+    },
+    {
+      "run": "2026-12-24T03:30:21.044Z",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 60
+      },
+      "tbtMs": 46.99999999999977,
+      "lcpMs": 2569.6949999999997
+    }
+  ]
+}

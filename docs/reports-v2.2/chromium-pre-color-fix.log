@@ -1,0 +1,82 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 test:e2e
+> playwright test --workers=2
+
+[WebServer] (node:31) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:44) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 60 tests using 2 workers
+
+(node:66) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/lumiere.spec.ts:2:1 › Studio draft, undo, redo, publish and quick visual editing (6.4s)
+  ✓   2 [desktop] › tests/atelier.spec.ts:2:1 › Atelier controls persist and Performance Lab produces measured frames (6.6s)
+  ✓   3 [desktop] › tests/lumiere.spec.ts:19:1 › audio fade, track switch and silent entry preserve explicit playback intent (3.9s)
+(node:304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [desktop] › tests/wedding.spec.ts:9:1 › invitation, gallery, music, RSVP and guestbook demo (4.3s)
+  ✓   6 [desktop] › tests/wedding.spec.ts:38:1 › API validation and demo mode (88ms)
+  ✓   5 [mobile] › tests/atelier.spec.ts:2:1 › Atelier controls persist and Performance Lab produces measured frames (7.0s)
+  ✓   7 [desktop] › tests/wedding.spec.ts:44:1 › admin creates QR, token RSVP is capped, updated, revoked; wish moderation (6.5s)
+  ✓   8 [mobile] › tests/lumiere.spec.ts:2:1 › Studio draft, undo, redo, publish and quick visual editing (3.2s)
+  ✓   9 [desktop] › tests/wedding.spec.ts:87:1 › Studio publishes fullscreen invitation, imports guests, seats and check-in (6.0s)
+  ✓  10 [mobile] › tests/lumiere.spec.ts:19:1 › audio fade, track switch and silent entry preserve explicit playback intent (3.1s)
+  ✓  11 [desktop] › tests/wedding.spec.ts:128:1 › Studio media upload and moderated photo wall (4.0s)
+  ✓  12 [mobile] › tests/wedding.spec.ts:9:1 › invitation, gallery, music, RSVP and guestbook demo (4.4s)
+  ✓  14 [mobile] › tests/wedding.spec.ts:38:1 › API validation and demo mode (107ms)
+  ✓  13 [desktop] › tests/wedding.spec.ts:154:1 › Excel XLSX import (2.4s)
+  ✓  15 [mobile] › tests/wedding.spec.ts:44:1 › admin creates QR, token RSVP is capped, updated, revoked; wish moderation (5.6s)
+  ✓  16 [desktop] › tests/wedding.spec.ts:163:1 › TU physical envelope, theme presets, effects and no early portraits (7.7s)
+  ✓  17 [mobile] › tests/wedding.spec.ts:87:1 › Studio publishes fullscreen invitation, imports guests, seats and check-in (4.0s)
+  ✓  19 [mobile] › tests/wedding.spec.ts:128:1 › Studio media upload and moderated photo wall (3.4s)
+  ✓  18 [desktop] › tests/wedding.spec.ts:179:1 › local media larger than 2MB persists outside localStorage (4.0s)
+  ✓  20 [mobile] › tests/wedding.spec.ts:154:1 › Excel XLSX import (996ms)
+  ✓  22 [mobile] › tests/wedding.spec.ts:163:1 › TU physical envelope, theme presets, effects and no early portraits (7.1s)
+  ✓  23 [mobile] › tests/wedding.spec.ts:179:1 › local media larger than 2MB persists outside localStorage (1.9s)
+  ✓  21 [desktop] › tests/wedding.spec.ts:190:1 › real motion opens via wax seal and cinematic shot changes (10.9s)
+  ✓  24 [mobile] › tests/wedding.spec.ts:190:1 › real motion opens via wax seal and cinematic shot changes (10.9s)
+  ✓  25 [desktop] › tests/wedding.spec.ts:205:1 › Three.js loads only on opening, renders real canvas and releases it (12.7s)
+  ✓  27 [desktop] › tests/wedding.spec.ts:223:1 › WebGL unsupported falls back to CSS and still opens (9.7s)
+  ✓  26 [mobile] › tests/wedding.spec.ts:205:1 › Three.js loads only on opening, renders real canvas and releases it (12.9s)
+  ✓  28 [desktop] › tests/wedding.spec.ts:234:1 › Signature theme changes full page layout, type, color and demo QR (5.5s)
+  ✓  29 [mobile] › tests/wedding.spec.ts:223:1 › WebGL unsupported falls back to CSS and still opens (7.1s)
+  ✓  31 [mobile] › tests/wedding.spec.ts:234:1 › Signature theme changes full page layout, type, color and demo QR (3.6s)
+  ✓  32 [mobile] › tests/wedding.spec.ts:241:1 › Signature drag directly moves paper and opens with no preparation popup (4.0s)
+  ✓  30 [desktop] › tests/wedding.spec.ts:241:1 › Signature drag directly moves paper and opens with no preparation popup (10.1s)
+  ✓  33 [mobile] › tests/wedding.spec.ts:253:1 › Rose Couture local live settings, five covers, save and reopen (7.1s)
+  ✓  35 [mobile] › tests/wedding.spec.ts:280:1 › live mode ignores local settings and hides quick settings (634ms)
+  ✓  34 [desktop] › tests/wedding.spec.ts:253:1 › Rose Couture local live settings, five covers, save and reopen (9.4s)
+  ✓  36 [mobile] › tests/wedding.spec.ts:289:1 › new folio opens smoothly without foley or WebGL request (2.6s)
+  ✓  37 [desktop] › tests/wedding.spec.ts:280:1 › live mode ignores local settings and hides quick settings (687ms)
+  ✓  38 [mobile] › tests/wedding.spec.ts:303:1 › v1.7 no default theme or cover paints before saved settings resolve (2.2s)
+  ✓  39 [desktop] › tests/wedding.spec.ts:289:1 › new folio opens smoothly without foley or WebGL request (3.2s)
+  ✓  41 [desktop] › tests/wedding.spec.ts:303:1 › v1.7 no default theme or cover paints before saved settings resolve (3.2s)
+  ✓  40 [mobile] › tests/wedding.spec.ts:322:1 › v1.9 all ten interactive arrivals animate and hand off to decoded hero (25.8s)
+  ✓  43 [mobile] › tests/wedding.spec.ts:338:1 › v1.7 direct entry skips invitation and never starts autoplay (1.7s)
+  ✓  44 [mobile] › tests/wedding.spec.ts:350:1 › v1.7 Quick Settings new scene and motion controls persist in Studio (2.2s)
+  ✓  45 [mobile] › tests/wedding.spec.ts:369:1 › v1.7 failed runtime settings remains neutral with retry, never paints defaults (309ms)
+  ✓  46 [mobile] › tests/wedding.spec.ts:377:1 › v1.8 Sunlit collection, finish and camera persist and expose licensed music catalogue (2.8s)
+  ✓  47 [mobile] › tests/wedding.spec.ts:405:1 › v1.9 Maison recipe persists and Studio previews mobile invitations and hero (2.7s)
+  ✓  42 [desktop] › tests/wedding.spec.ts:322:1 › v1.9 all ten interactive arrivals animate and hand off to decoded hero (33.4s)
+  ✓  48 [mobile] › tests/wedding.spec.ts:428:1 › v1.9 paper drag opens a physical accordion and manual hero navigation works (3.2s)
+  ✓  49 [desktop] › tests/wedding.spec.ts:338:1 › v1.7 direct entry skips invitation and never starts autoplay (1.4s)
+  ✓  51 [desktop] › tests/wedding.spec.ts:350:1 › v1.7 Quick Settings new scene and motion controls persist in Studio (2.6s)
+  ✓  52 [desktop] › tests/wedding.spec.ts:369:1 › v1.7 failed runtime settings remains neutral with retry, never paints defaults (259ms)
+  ✓  53 [desktop] › tests/wedding.spec.ts:377:1 › v1.8 Sunlit collection, finish and camera persist and expose licensed music catalogue (3.0s)
+  ✓  50 [mobile] › tests/wedding.spec.ts:457:1 › v2 Haute Joaillerie timeline, comparison, portable theme and adaptive quality (8.7s)
+  ✓  54 [desktop] › tests/wedding.spec.ts:405:1 › v1.9 Maison recipe persists and Studio previews mobile invitations and hero (2.8s)
+  ✓  55 [mobile] › tests/wedding.spec.ts:501:1 › v2 storyboard changes actual Hero sequence and per-shot camera (2.7s)
+  ✓  56 [desktop] › tests/wedding.spec.ts:428:1 › v1.9 paper drag opens a physical accordion and manual hero navigation works (6.5s)
+  ✓  57 [mobile] › tests/wedding.spec.ts:525:1 › v2 Gatefold and Heirloom render separate Three.js mesh scenes (11.3s)
+  ✓  58 [desktop] › tests/wedding.spec.ts:457:1 › v2 Haute Joaillerie timeline, comparison, portable theme and adaptive quality (13.0s)
+  ✓  59 [desktop] › tests/wedding.spec.ts:501:1 › v2 storyboard changes actual Hero sequence and per-shot camera (3.3s)
+  ✓  60 [desktop] › tests/wedding.spec.ts:525:1 › v2 Gatefold and Heirloom render separate Three.js mesh scenes (11.6s)
+
+  60 passed (3.2m)
+E2E EXIT=0

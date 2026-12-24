@@ -1,0 +1,24 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 test:cross
+> playwright test -c playwright.cross.config.ts --workers=1 --project=chromium --project=firefox
+
+[WebServer] (node:673) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:686) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:707) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/lumiere.cross.ts:3:1 › first themed frame, invitation, ceremony and gallery (3.6s)
+  ✓  2 [chromium] › tests/lumiere.cross.ts:19:1 › mobile layout, old settings preserved, all seven CSS covers (5.2s)
+(node:831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [firefox] › tests/lumiere.cross.ts:3:1 › first themed frame, invitation, ceremony and gallery (2.3s)
+  ✓  4 [firefox] › tests/lumiere.cross.ts:19:1 › mobile layout, old settings preserved, all seven CSS covers (3.8s)
+
+  4 passed (18.7s)
+CROSS EXIT=0

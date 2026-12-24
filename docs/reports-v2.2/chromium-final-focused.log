@@ -1,0 +1,36 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 test:e2e
+> playwright test --workers=2 --grep Atelier controls|no default theme|failed runtime settings|paper drag opens|all ten interactive arrivals|real motion opens
+
+[WebServer] (node:98) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 2 workers
+
+(node:132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:133) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/atelier.spec.ts:2:1 › Atelier controls persist and Performance Lab produces measured frames (7.2s)
+  ✓   2 [desktop] › tests/wedding.spec.ts:190:1 › real motion opens via wax seal and cinematic shot changes (10.3s)
+  ✓   3 [desktop] › tests/atelier.spec.ts:19:1 › Atelier controls: short pull returns to closed invitation without opening (5.8s)
+(node:348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [desktop] › tests/wedding.spec.ts:303:1 › v1.7 no default theme or cover paints before saved settings resolve (6.9s)
+  ✓   5 [mobile] › tests/atelier.spec.ts:2:1 › Atelier controls persist and Performance Lab produces measured frames (6.4s)
+  ✓   7 [mobile] › tests/atelier.spec.ts:19:1 › Atelier controls: short pull returns to closed invitation without opening (4.3s)
+  ✓   8 [mobile] › tests/wedding.spec.ts:190:1 › real motion opens via wax seal and cinematic shot changes (11.1s)
+  ✓   9 [mobile] › tests/wedding.spec.ts:303:1 › v1.7 no default theme or cover paints before saved settings resolve (4.2s)
+  ✓   6 [desktop] › tests/wedding.spec.ts:322:1 › v1.9 all ten interactive arrivals animate and hand off to decoded hero (30.7s)
+  ✓  11 [desktop] › tests/wedding.spec.ts:369:1 › v1.7 failed runtime settings remains neutral with retry, never paints defaults (352ms)
+  ✓  12 [desktop] › tests/wedding.spec.ts:428:1 › v1.9 paper drag opens a physical accordion and manual hero navigation works (4.8s)
+  ✓  10 [mobile] › tests/wedding.spec.ts:322:1 › v1.9 all ten interactive arrivals animate and hand off to decoded hero (21.4s)
+  ✓  13 [mobile] › tests/wedding.spec.ts:369:1 › v1.7 failed runtime settings remains neutral with retry, never paints defaults (314ms)
+  ✓  14 [mobile] › tests/wedding.spec.ts:428:1 › v1.9 paper drag opens a physical accordion and manual hero navigation works (2.7s)
+
+  14 passed (1.1m)
+E2E EXIT=0

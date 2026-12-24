@@ -1,0 +1,13 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 test:guards
+> node scripts/test-production-guards.mjs
+
+PASS /api/settings 503
+PASS /api/studio 401
+PASS /api/admin 401
+PASS /api/studio 403
+PASS /api/admin 403
+PASS /api/media/upload 403
+Production fail-closed checks passed without real Supabase credentials.
+GUARDS EXIT=0

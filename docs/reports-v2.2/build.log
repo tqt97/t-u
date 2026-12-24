@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 69ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 12.0s
+  Running TypeScript ...
+  Finished TypeScript in 8.9s ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/12) ...
+  Generating static pages using 8 workers (3/12) 
+  Generating static pages using 8 workers (6/12) 
+  Generating static pages using 8 workers (9/12) 
+✓ Generating static pages using 8 workers (12/12) in 747ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ƒ /api/admin
+├ ƒ /api/analytics
+├ ƒ /api/checkin
+├ ƒ /api/guestbook
+├ ƒ /api/invitation
+├ ƒ /api/media
+├ ƒ /api/media/[id]
+├ ƒ /api/media/upload
+├ ƒ /api/rsvp
+├ ƒ /api/settings
+├ ƒ /api/studio
+├ ○ /check-in
+├ ○ /studio
+└ ○ /thank-you
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

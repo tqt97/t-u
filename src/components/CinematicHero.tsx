@@ -24,7 +24,8 @@ export function CinematicHero({w,paused,reduced,visible,onReady}:{w:Settings;pau
  const nextSlot=reel.active===0?1:0;
  const nextIndex=reel.slots[nextSlot],currentIndex=reel.slots[reel.active];
  const current=plan[currentIndex]??plan[0];
- const transition=current.dissolve==="cut"?.12:current.transition;
+ const transitionShot=reel.fading?plan[nextIndex]??current:current;
+ const transition=transitionShot.dissolve==="cut"?.12:transitionShot.transition;
  useEffect(()=>{const f=()=>setHidden(document.hidden);document.addEventListener("visibilitychange",f);return()=>document.removeEventListener("visibilitychange",f)},[]);
  const mark=useCallback((slot:0|1,index:number)=>{
   if(index===0)onReady?.();
@@ -53,17 +54,18 @@ export function CinematicHero({w,paused,reduced,visible,onReady}:{w:Settings;pau
    return()=>clearTimeout(timer)
   }
   if(!running&&!reel.manual||hidden||!visible)return;
+  if(!w.effects.directorLoop&&!reel.manual&&currentIndex===shots.length-1)return;
   if(nextIndex===currentIndex||reel.ready[nextSlot]!==nextIndex||!(reel.ready[reel.active]===currentIndex||reel.failed.includes(currentIndex)))return;
   const timer=setTimeout(()=>setReel(old=>({...old,active:nextSlot,fading:true})),reel.manual||reel.failed.includes(currentIndex)?0:current.duration*1000);
   return()=>clearTimeout(timer);
- },[cinematic,running,hidden,visible,reel,nextSlot,nextIndex,currentIndex,shots.length,current.duration,transition]);
+ },[cinematic,running,hidden,visible,reel,nextSlot,nextIndex,currentIndex,shots.length,current.duration,transition,w.effects.directorLoop]);
  const intensity=w.effects.heroIntensity/100*(w.effects.motionProfile==="refined"?.65:1);
  const style={"--shot-duration":(current.duration+transition)+"s","--crossfade":transition+"s","--cam-scale":1.025+intensity,"--cam-drift":Math.min(2.1,intensity*15)+"%","--hero-vignette":w.effects.heroVignette/100,"--hero-focus":heroFocusStyle(cinematic?current.focus:w.effects.heroFocus)} as React.CSSProperties;
 
- return <><div className={"cinema-stage dissolve-"+current.dissolve+" grade-"+w.effects.heroGrading+(w.effects.heroLetterbox?" cinema-letterbox":"")+(!running?" paused":"")} style={style} aria-hidden="true">
+ return <><div className={"cinema-stage dissolve-"+transitionShot.dissolve+" grade-"+w.effects.heroGrading+(w.effects.heroLetterbox?" cinema-letterbox":"")+(!running?" paused":"")} style={style} aria-hidden="true">
   {!cinematic&&<Image src={w.hero} alt="" fill sizes="100vw" priority className="cinema-base object-cover" onLoad={e=>{void e.currentTarget.decode().catch(()=>{}).then(()=>onReady?.())}} onError={()=>onReady?.()}/>}
-  {cinematic&&reel.slots.map((i,slot)=><div key={slot} className={"cinema-shot shot-"+(i%4)+" motion-"+(plan[i]?.motion??w.effects.heroMotion)+(reel.active===slot?" current"+(reel.fading?" fading":""):reel.fading?" outgoing":"")} style={{zIndex:reel.active===slot?2:1,"--hero-focus":heroFocusStyle(plan[i]?.focus??w.effects.heroFocus),"--shot-duration":((plan[i]?.duration??w.effects.shotDuration)+(plan[i]?.transition??w.effects.heroTransition))+"s"} as React.CSSProperties}>
-   <Image key={shots[i]} src={shots[i]} alt="" fill sizes="100vw" className="object-cover" loading="eager" fetchPriority={slot===reel.active?"high":"low"} onLoad={e=>{void e.currentTarget.decode().catch(()=>{}).then(()=>mark(slot as 0|1,i))}} onError={()=>error(i)}/>
+  {cinematic&&reel.slots.map((i,slot)=><div key={slot} className={"cinema-shot shot-"+(i%4)+" motion-"+(plan[i]?.motion??w.effects.heroMotion)+(reel.active===slot?" current"+(reel.fading?" fading":""):reel.fading?" outgoing":"")} style={{zIndex:reel.active===slot?2:1,"--hero-focus":heroFocusStyle(plan[i]?.focus??w.effects.heroFocus),"--shot-duration":((plan[i]?.duration??w.effects.shotDuration)+(plan[i]?.transition??w.effects.heroTransition))+"s","--cam-scale":1.025+intensity,"--cam-drift":Math.min(2.1,intensity*15)+"%"} as React.CSSProperties}>
+   {(slot===reel.active||reel.ready[reel.active]===currentIndex||reel.failed.includes(currentIndex)||reel.fading)&&<Image key={shots[i]} src={shots[i]} alt="" fill sizes="100vw" className="object-cover" loading="eager" fetchPriority={slot===reel.active?"high":"low"} onLoad={e=>{void e.currentTarget.decode().catch(()=>{}).then(()=>mark(slot as 0|1,i))}} onError={()=>error(i)}/> }
   </div>)}
   {film&&src&&<Film src={src} poster={poster} running={running} onError={()=>setVideoError(true)}/>}
   <div className="cinema-vignette"/>

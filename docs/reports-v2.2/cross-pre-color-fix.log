@@ -1,0 +1,70 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 test:cross
+> playwright test -c playwright.cross.config.ts --workers=1
+
+[WebServer] (node:31) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:44) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:65) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/lumiere.cross.ts:3:1 › first themed frame, invitation, ceremony and gallery (4.5s)
+  ✓  2 [chromium] › tests/lumiere.cross.ts:19:1 › mobile layout, old settings preserved, all seven CSS covers (11.5s)
+(node:204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [firefox] › tests/lumiere.cross.ts:3:1 › first themed frame, invitation, ceremony and gallery (3.3s)
+  ✓  4 [firefox] › tests/lumiere.cross.ts:19:1 › mobile layout, old settings preserved, all seven CSS covers (6.2s)
+(node:501) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 [webkit] › tests/lumiere.cross.ts:3:1 › first themed frame, invitation, ceremony and gallery (3ms)
+(node:782) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 [webkit] › tests/lumiere.cross.ts:19:1 › mobile layout, old settings preserved, all seven CSS covers (2ms)
+
+
+  1) [webkit] › tests/lumiere.cross.ts:3:1 › first themed frame, invitation, ceremony and gallery ──
+
+    Error: browserType.launch: 
+    ╔══════════════════════════════════════════════════════╗
+    ║ Host system is missing dependencies to run browsers. ║
+    ║ Please install them with the following command:      ║
+    ║                                                      ║
+    ║     sudo npx playwright install-deps                 ║
+    ║                                                      ║
+    ║ Alternatively, use apt:                              ║
+    ║     sudo apt-get install libgtk-4-1\                 ║
+    ║         libgraphene-1.0-0                            ║
+    ║                                                      ║
+    ║ <3 Playwright Team                                   ║
+    ╚══════════════════════════════════════════════════════╝
+
+    Error Context: test-results/lumiere.cross.ts-first-the-1d87c-tation-ceremony-and-gallery-webkit/error-context.md
+
+  2) [webkit] › tests/lumiere.cross.ts:19:1 › mobile layout, old settings preserved, all seven CSS covers 
+
+    Error: browserType.launch: 
+    ╔══════════════════════════════════════════════════════╗
+    ║ Host system is missing dependencies to run browsers. ║
+    ║ Please install them with the following command:      ║
+    ║                                                      ║
+    ║     sudo npx playwright install-deps                 ║
+    ║                                                      ║
+    ║ Alternatively, use apt:                              ║
+    ║     sudo apt-get install libgtk-4-1\                 ║
+    ║         libgraphene-1.0-0                            ║
+    ║                                                      ║
+    ║ <3 Playwright Team                                   ║
+    ╚══════════════════════════════════════════════════════╝
+
+    Error Context: test-results/lumiere.cross.ts-mobile-la-d10a7-served-all-seven-CSS-covers-webkit/error-context.md
+
+  2 failed
+    [webkit] › tests/lumiere.cross.ts:3:1 › first themed frame, invitation, ceremony and gallery ───
+    [webkit] › tests/lumiere.cross.ts:19:1 › mobile layout, old settings preserved, all seven CSS covers 
+  4 passed (32.8s)
+CROSS EXIT=1

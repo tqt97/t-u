@@ -1,6 +1,7 @@
 "use client";
 import type {Settings} from "@/lib/studio";
 import {useRef} from "react";
+import {SignatureMark} from "./SignatureMark";
 import {useOpeningTimeline} from "./useOpeningTimeline";
 import type {CSSProperties} from "react";
 export function Petals({effects,paused=false}:{effects:Settings["effects"];paused?:boolean}){
@@ -14,7 +15,7 @@ export function InvitationEnvelope({w,opening=false,progress=0,scrub}:{w:Setting
   <div className="envelope-camera">
    <div className="envelope-body">
     <div className="paper-back"/><div className="paper-liner"/>
-    <div className="invitation-card"><div className="invite-card-frame"><span className="card-crown">✧</span><span className="card-monogram">{w.monogram}</span><small>THE WEDDING OF</small><strong>{w.groom}<em>&amp;</em>{w.bride}</strong><small>{w.dateLabel}</small><span className="card-crown">✧</span></div></div>
+    <div className="invitation-card"><div className="invite-card-frame"><span className="card-crown">✧</span><SignatureMark w={w}/><small>THE WEDDING OF</small><strong>{w.groom}<em>&amp;</em>{w.bride}</strong><small>{w.dateLabel}</small><span className="card-crown">✧</span></div></div>
     <div className="paper-pocket pocket-left"/><div className="paper-pocket pocket-right"/><div className="paper-pocket pocket-bottom"/>
     <div className="paper-fold-edge"/>
     <div className="physical-flap"><div className="flap-face"/><div className="flap-inner"/></div>

@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tu-wedding-experience@2.2.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /workspace/scratch/b3a507d37baa/atelier22-final/tu-wedding
+
+
+ Test Files  11 passed (11)
+      Tests  66 passed (66)
+   Start at  19:22:17
+   Duration  1.61s (transform 1.66s, setup 0ms, import 4.88s, tests 418ms, environment 2ms)
+

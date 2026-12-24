@@ -1,7 +1,7 @@
 import {putMedia,removeMedia,MAX_LOCAL_MEDIA,MAX_WALL_MEDIA} from "./local-media";
 import {defaultStudio,upgradeSettings,type StudioData,type Settings,type Asset} from "./studio";
 const key="qu-studio-v12";
-export function studioDemo():StudioData{try{const raw=localStorage.getItem(key);if(!raw)return defaultStudio();const d=JSON.parse(raw);return {...d,settings:upgradeSettings(d.settings)}}catch{return defaultStudio()}}
+export function studioDemo():StudioData{try{const raw=localStorage.getItem(key);if(!raw)return defaultStudio();const d=JSON.parse(raw);return {...defaultStudio(),...d,settings:upgradeSettings(d.settings),assets:Array.isArray(d.assets)?d.assets:[],tables:Array.isArray(d.tables)?d.tables:[],ops:Array.isArray(d.ops)?d.ops:[],audit:Array.isArray(d.audit)?d.audit:[],analytics:Array.isArray(d.analytics)?d.analytics:[]}}catch{return defaultStudio()}}
 export function saveStudio(d:StudioData){localStorage.setItem(key,JSON.stringify(d))}
 export function demoSettings():Settings{return studioDemo().settings}
 export function logDemo(d:StudioData,action:string,role="owner"){d.audit=[{id:crypto.randomUUID(),action,role,created_at:new Date().toISOString()},...d.audit].slice(0,150)}

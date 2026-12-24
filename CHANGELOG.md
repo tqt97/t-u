@@ -1,5 +1,23 @@
 # Changelog
 
+## v2.2.0 — Atelier Motion
+
+- Seven CSS invitation motion curves, spring-like interrupted return and optical paper/satin/velvet/vellum surfaces respecting palette tint. Existing Three.js light intensity control for three scenes.
+- Local Quick Settings frame scrub and optical controls; Studio Performance Lab with cancellable per-cover rAF statistics and JSON export.
+- Add backwards-compatible effects defaults; no SQL migration or storage-key change. Keep existing music and media without modification.
+- Defer decoration, avoid eager hover imports and unused default texture preload; prioritize chosen arrival texture; begin loading wedding body after animation frame.
+- New unit and E2E tests and separate Firefox visual baseline set. Reports record real lab limits, including Lighthouse >95 target not met if measured below it.
+
+## v2.1.0 — Maison de Lumière
+
+- Four luminous palettes, new default theme, TU signature and coordinated typography, stationery cards and reply slip.
+- Shared directional physical gesture engine with coalesced writes, calibrated material profile, opt-in WebGL crossfade and refined layered paper for all seven CSS paper styles.
+- Native audio fade, source-generation cancellation, director loop and first-frame-aware preloading; deferred lightbox image rendering.
+- Local Quick Settings visual preview and undo/redo. Studio browser-persistent drafts, published-vs-draft status, bounded history, stale-base check.
+- Connection/visibility/reduced-motion runtime budgets and bounded idle frame sampling.
+- Request byte limits, stricter session expiration, dot-segment validation, fail-closed production smoke script and permissions header. Pin patched ExcelJS transitive unzipper/uuid; production npm audit found 0 known entries.
+- New unit, cross-engine, screenshot regression, benchmark and guard suites; no SQL migration or runtime dependency added. All previous configuration keys remain compatible.
+
 ## v2.0.0 — Haute Joaillerie
 - New lit mesh assemblies for gatefold and presentation box, upgraded physical material roughness, sheen, foil and paper edge depth across CSS and WebGL.
 - Timeline editor with validated phase boundaries, scrub, playback and native animation speed mapping. WebGL uses the same piecewise time mapping.

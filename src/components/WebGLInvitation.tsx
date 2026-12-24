@@ -1,4 +1,5 @@
 "use client";
+import {materialProfile} from "@/lib/material-engine";
 import {useEffect,useRef} from "react";
 import * as THREE from "three";
 import type {Settings} from "@/lib/studio";
@@ -50,8 +51,8 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,70);
    const palette=getComputedStyle(target);const color=(key:string,fallback:string)=>palette.getPropertyValue(key).trim()||fallback;
    const grain=own(paperGrain());
-   const material=w.effects.material;
-   const paper=(hex:string,rough=.89)=>own(new THREE.MeshPhysicalMaterial({color:hex,roughness:material==="satin"?.43:material==="velvet"?.95:rough,metalness:0,map:grain,bumpMap:grain,bumpScale:material==="cotton"?.035:material==="velvet"?.022:.009,side:THREE.DoubleSide,sheen:material==="velvet"?1:material==="satin"?.65:0,sheenColor:new THREE.Color(hex),sheenRoughness:.65,clearcoat:material==="satin"?.28:material==="vellum"?.16:0,clearcoatRoughness:.4}));
+   const material=w.effects.material;const optics=materialProfile(material);
+   const paper=(hex:string,rough=.89)=>own(new THREE.MeshPhysicalMaterial({color:hex,roughness:rough===.89?optics.roughness:rough,metalness:0,map:grain,bumpMap:grain,bumpScale:optics.bump,side:THREE.DoubleSide,sheen:optics.sheen,sheenColor:new THREE.Color(hex),sheenRoughness:.65,clearcoat:optics.coat,clearcoatRoughness:.4}));
    const foil=own(new THREE.MeshPhysicalMaterial({color:color("--gold","#b88959"),metalness:.74,roughness:.31,clearcoat:.25}));
    const cover=w.effects.coverStyle,box=cover==="heirloom",gate=cover==="gatefold",standard=!box&&!gate;
    const back=paper(color("--env-mid","#e4d3b4")),light=paper(color("--env-light","#f5ead5")),middle=paper(color("--env-dark","#c1a77f")),liner=paper(color("--env-mid","#e4d3b4"),.72);
@@ -111,10 +112,11 @@ export default function WebGLInvitation({w,onFinish,onFallback}:WebGLInvitationP
    mesh(new THREE.TorusGeometry(.345,.025,12,48),waxDark,seal,0,0,.115);
    const stamp=own(new THREE.MeshStandardMaterial({map:own(stampPrint(w.invitation.seal)),transparent:true,depthWrite:false,roughness:.4,metalness:.15}));
    mesh(new THREE.PlaneGeometry(.76,.76),stamp,seal,0,0,.142).castShadow=false;
-   const floorMat=own(new THREE.ShadowMaterial({opacity:.20}));const floor=mesh(new THREE.PlaneGeometry(30,30),floorMat,scene,0,0,-.22);floor.castShadow=false;floor.receiveShadow=shadow;
+   const floorMat=own(new THREE.ShadowMaterial({opacity:w.effects.atelierDetail==="realistic"?.25:.20}));const floor=mesh(new THREE.PlaneGeometry(30,30),floorMat,scene,0,0,-.22);floor.castShadow=false;floor.receiveShadow=shadow;
    const warm=w.effects.webglLighting!=="neutral",dramatic=w.effects.webglLighting==="dramatic";
    scene.add(new THREE.HemisphereLight(warm?0xfff0dc:0xffffff,0x847569,dramatic ? .95 : 1.35));
-   const key=new THREE.DirectionalLight(warm?0xffdfb2:0xffffff,dramatic?3.5:2.35);key.position.set(-3.5,4.5,8);key.castShadow=shadow;
+   const opticalLight=w.effects.atelierDetail==="realistic"?.72+w.effects.atelierLight/100*.4:1;
+   const key=new THREE.DirectionalLight(warm?0xffdfb2:0xffffff,(dramatic?3.5:2.35)*opticalLight);key.position.set(-3.5,4.5,8);key.castShadow=shadow;
    key.shadow.mapSize.set(low?512:1024,low?512:1024);key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-.001;key.shadow.normalBias=.025;key.shadow.radius=3;scene.add(key);
    const rim=new THREE.DirectionalLight(0xffffff,.75);rim.position.set(4,-2,4);scene.add(rim);
    // Fit the complete unfolded object rather than zooming into clipped wings.

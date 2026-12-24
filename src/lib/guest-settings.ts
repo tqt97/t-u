@@ -47,9 +47,9 @@ export async function warmArrivalMaterial(settings:Settings){
  if(settings.effects.coverStyle==="direct")return;
  const portrait=matchMedia("(max-width:600px) and (orientation:portrait)").matches;
  const surface=settings.effects.stageSurface;
- const urls=surface==="sunlight"?[portrait?"/textures/sunlit-stage-mobile.webp":"/textures/sunlit-stage.webp"]:surface==="silk"?[portrait?"/textures/haute-silk-mobile.webp":"/textures/haute-silk.webp"]:surface==="linen"?["/textures/linen-stage.webp"]:[];
- if(["gatefold","ribbon","vellum","folio","envelope","heirloom","accordion"].includes(settings.effects.coverStyle))urls.push("/textures/paper-grain.webp");
+ const urls=surface==="sunlight"?[portrait?"/textures/sunlit-stage-mobile.webp":"/textures/sunlit-stage.webp"]:surface==="silk"?[portrait?"/textures/haute-silk-mobile.webp":"/textures/haute-silk.webp"]:surface==="linen"?[portrait?"/textures/linen-mobile.webp":"/textures/linen-stage.webp"]:[];
+ if(["gatefold","ribbon","vellum","folio","envelope","heirloom","accordion"].includes(settings.effects.coverStyle)){const grain=new Image();grain.src="/textures/paper-grain.webp";void grain.decode().catch(()=>{})}
  if(!urls.length)return;
  let timeout:ReturnType<typeof setTimeout>|undefined;
- try{await Promise.race([Promise.all(urls.map(url=>{const img=new Image();img.src=url;return img.decode().catch(()=>{})})),new Promise<void>(resolve=>{timeout=setTimeout(resolve,450)})])}finally{if(timeout)clearTimeout(timeout)}
+ try{await Promise.race([Promise.all(urls.map(url=>{const img=new Image();img.fetchPriority="high";img.src=url;return img.decode().catch(()=>{})})),new Promise<void>(resolve=>{timeout=setTimeout(resolve,200)})])}finally{if(timeout)clearTimeout(timeout)}
 }

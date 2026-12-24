@@ -19,7 +19,7 @@ export async function sessionRole():Promise<"owner"|"staff"|null>{
  if(!authConfigured())return null;
  const raw=(await cookies()).get(COOKIE)?.value;if(!raw)return null;
  const [expires,nonce,role,signature,...rest]=raw.split(".");
- if(rest.length||!nonce||!signature||Number(expires)<=Date.now()||(role!=="owner"&&role!=="staff"))return null;
+ if(rest.length||!nonce||!signature||!/^\d{13}$/.test(expires)||Number(expires)<=Date.now()||(role!=="owner"&&role!=="staff"))return null;
  return equal(sign(expires+"."+nonce+"."+role),signature)?role:null;
 }
 export async function authorized(){return await sessionRole()==="owner"}
